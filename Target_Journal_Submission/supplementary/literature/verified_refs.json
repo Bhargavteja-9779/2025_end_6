@@ -2027,5 +2027,13 @@
   "status": "verified_local",
   "note": "Data file corn.mat downloaded from eigenvector.com; checksum in code/data/checksums.json",
   "url": "https://eigenvector.com/wp-content/uploads/2019/06/corn.mat_.zip"
+ },
+ {
+  "key": "iso12099",
+  "status": "verified_web",
+  "title": "ISO 12099:2017 Animal feeding stuffs, cereals and milled cereal products \u2014 Guidelines for the application of near infrared spectrometry",
+  "year": 2017,
+  "url": "https://www.iso.org/standard/67352.html",
+  "note": "Standard page and table of contents checked: bias correction, slope adjustment, control charts of reference\u2212NIR differences, running performance check"
  }
 ]

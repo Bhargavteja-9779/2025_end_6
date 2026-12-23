@@ -13,6 +13,7 @@ REFS = {r["key"]: r for r in json.load(open(os.path.join(SUB, "supplementary", "
 VOLPAGE = {"holm1979": ("6", "65-70"), "demsar2006": ("7", "1-30")}   # bibliographic details missing from the metadata record
 PRINT_YEAR = {"waudbysmith2024betting": 2024, "workman2018transfer": 2018, "orgiazzi2018lucas": 2018}   # print-volume year (Crossref 'issued' = online)
 GREY = {
+    "iso12099": "ISO 12099:2017, Animal feeding stuffs, cereals and milled cereal products — Guidelines for the application of near infrared spectrometry, International Organization for Standardization, Geneva, 2017.",
     "ville1939": "J. Ville, Étude critique de la notion de collectif, Gauthier-Villars, Paris, 1939.",
     "usp1220": "United States Pharmacopeia, General Chapter <1220> Analytical Procedure Life Cycle, USP–NF, United States Pharmacopeial Convention, Rockville, MD, official 1 May 2022.",
     "ichq14": "International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use, ICH Q14: Analytical Procedure Development, Step 4, 2023.",

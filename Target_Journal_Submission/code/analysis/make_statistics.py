@@ -49,6 +49,12 @@ VTYPE = {"AV-U": "anytime-valid", "B1-binom": "invalid (no multiplicity control)
          "B6-QT2-cusum": "label-free (does not test H0)", "B7-CTM": "label-free (does not test H0)"}
 st["comparator_error_control"] = st.comparator.map(VTYPE)
 md(st, "table_main_tests"); S["main_AV-A_vs_baselines_rmd"] = st.to_dict("records")
+# sensitivity (added in review round 7): exclude near-boundary units (p1 < 0.15), where every valid monitor saturates at 1,500
+clear = scen.loc[scen.rate_tgt >= 0.15, "unit"].tolist()
+sens = across_scenarios(main, "AV-A", base, "rmd", clear); sens["comparator_error_control"] = sens.comparator.map(VTYPE)
+md(sens, "table_main_tests_sensitivity_p1ge015"); S["sensitivity_main_p1ge015"] = sens.to_dict("records")
+# power (secondary metric) across harmful units
+stp = across_scenarios(main.assign(miss=1 - main.power), "AV-A", ["AV-U", "B4-cusum", "B4-cusum-50k"], "miss", harmful); S["main_miss_rate_tests"] = stp.to_dict("records")
 st2 = across_scenarios(main, "AV-U", ["B4-cusum", "B4-cusum-50k"], "rmd", harmful); S["main_AV-U_vs_cusum_rmd"] = st2.to_dict("records")
 # within-scenario paired bootstrap for AV-A vs AV-U and AV-A vs B4-cusum-50k
 pr = per_rep_change(raw("exp_main")); ws = []

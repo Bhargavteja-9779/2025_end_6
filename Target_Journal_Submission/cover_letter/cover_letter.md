@@ -1,0 +1,33 @@
+[Date]
+
+The Editor-in-Chief
+*Talanta*
+Elsevier
+
+Dear Editor,
+
+Please consider our manuscript, "Anytime-valid ongoing performance verification of multivariate spectroscopic calibrations with a reference-analysis budget", for publication in *Talanta* as a research article.
+
+Validated NIR and MIR calibrations are used for months or years, and the analytical procedure life-cycle framework (USP <1220>, ICH Q14) requires ongoing performance verification (OPV) throughout. In practice, OPV relies on periodic reference analyses assessed with tests or control charts. These keep their false-alarm guarantee only for the horizon they were designed for. Spectral Q/T² diagnostics need no reference values, but they react to harmless changes in the spectra.
+
+We formulate OPV as a sequential test of a total-error requirement, in which at most a fraction p₀ of predictions may fall outside an acceptance limit ±λ. We give a monitor whose false-alarm probability stays below α for any deployment length. It uses reference analyses taken with known probabilities, which PLS diagnostics can steer. In a pre-registered benchmark on 21 calibration-transfer units from public soil, pharmaceutical-tablet and corn data:
+
+- the pooled false-alarm rate over 20,000 in-control samples was 3.2 %, while a CUSUM designed for 2,000 samples reached 51.9 %;
+- label-free spectral monitors alarmed on benign transfers;
+- the monitor was faster than a long-horizon CUSUM in 15 of 19 harmful units, and slower than charts calibrated to a known horizon.
+
+We also report negative results. Diagnostic-guided sampling did not help at the pre-registered 5 % budget. It helped under strict limits, and not when laboratory bias, which spectral diagnostics cannot see, caused the failure.
+
+We believe the work suits *Talanta*'s readership in chemometrics and quality assurance of analytical methods. It addresses a regulatory requirement with a practical procedure (16 µs per sample, eight stored numbers) and is fully reproducible: all data are public, and one command regenerates every number, table and figure.
+
+The statistical building blocks (betting e-processes, inverse-probability weighting) are known and are credited. The contribution is their formulation for chemometric OPV and the first real-data evaluation of long-horizon validity and specificity in this setting.
+
+[Disclosure to be completed by the authors: the manuscript cites P.N. Bhargav Teja and S. Divya Meena, Talanta 314 (2027) 130941. If any author of the present manuscript is an author of that article, state it here. Explain that the earlier work concerns conformal prediction intervals and this one concerns sequential verification with reference analyses, with no overlapping results.]
+
+The manuscript has not been published and is not under consideration elsewhere. All authors approved the submission. The authors declare no competing interests. Generative AI assistance is declared in the manuscript.
+
+Suggested reviewers: [to be completed by the authors; avoid conflicts of interest].
+
+Sincerely,
+
+[Corresponding author name, affiliation, e-mail, on behalf of all authors]

@@ -23,6 +23,7 @@ N.update(n_units=str(len(sc)), n_harm=str(len(harm)), n_benign=str(len(ben)), be
          nlv_min=str(sc.n_lv.min()), nlv_max=str(sc.n_lv.max()), ncal_ossl_min=f0(sc[sc.kind.isin(["visnir", "mir"])].n_cal.min()),
          ncal_ossl_max=f0(sc[sc.kind.isin(["visnir", "mir"])].n_cal.max()), ntgt_min=f0(sc.n_tgt.min()), ntgt_max=f0(sc.n_tgt.max()),
          rate_in_min=f3(sc[sc.kind.isin(["visnir", "mir", "tablets"])].rate_in.min()), rate_in_max=f3(sc[sc.kind.isin(["visnir", "mir", "tablets"])].rate_in.max()))
+for u in ("S08", "S13", "S14-oil"): N[f"ntgt_{u.replace('-', '_')}"] = f0(sc.set_index("unit").loc[u, "n_tgt"])
 for u in ("S01", "S11", "S02", "S03", "S08", "S13", "S04"):
     N[f"rate_{u}"] = f3(sc.set_index("unit").loc[u, "rate_tgt"])
 # validity
@@ -58,6 +59,9 @@ for r in S["main_AV-A_vs_baselines_rmd"]:
     k = r["comparator"].replace("-", "_")
     N[f"t_{k}_better"] = str(r["n_ref_better"]); N[f"t_{k}_worse"] = str(r["n_ref_worse"]); N[f"t_{k}_ties"] = str(r["n_ties"])
     N[f"t_{k}_hl"] = f0(r["hl_diff"]); N[f"t_{k}_ci"] = f"{round(r['hl_ci_lo'])} to {round(r['hl_ci_hi'])}"; N[f"t_{k}_p"] = pv(r["holm_p"]); N[f"t_{k}_rb"] = f2(r["rank_biserial"])
+for r in S["sensitivity_main_p1ge015"]:
+    k = f"sens_{r['comparator'].replace('-', '_')}"; N[k + "_better"] = str(r["n_ref_better"]); N[k + "_worse"] = str(r["n_ref_worse"]); N[k + "_n"] = str(r["n_scenarios"])
+    N[k + "_hl"] = f0(r["hl_diff"]); N[k + "_ci"] = f"{round(r['hl_ci_lo'])} to {round(r['hl_ci_hi'])}"; N[k + "_p"] = pv(r["holm_p"])
 ws = {r["comparator"]: r for r in S["within_scenario_counts"]}
 for c in ("AV-U", "B4-cusum-50k", "B4-cusum"):
     N[f"ws_{c.replace('-', '_')}_faster"] = str(ws[c]["sig_faster"]); N[f"ws_{c.replace('-', '_')}_slower"] = str(ws[c]["sig_slower"])
@@ -138,6 +142,9 @@ for u in ("S04", "S05", "S10", "S08", "S01", "S02", "S03", "S09", "S12", "S06", 
     N[f"biasshare_{u}"] = pct(1 - e.loc[u, "rate_after_bias_removal"] / e.loc[u, "rate_tgt"], 0)
     N[f"pdu_{u}"] = f0(e.loc[u, "pred_delay_uniform"]) if np.isfinite(e.loc[u, "pred_delay_uniform"]) else "∞"
     N[f"pda_{u}"] = f0(e.loc[u, "pred_delay_adaptive"]) if np.isfinite(e.loc[u, "pred_delay_adaptive"]) else "∞"
+cl = e.loc[["S04", "S05", "S09", "S10", "S12"]]; N["auc_clay_min"] = f2(cl.proxy_auc.min()); N["auc_clay_max"] = f2(cl.proxy_auc.max())
+so = e.loc[["S01", "S02", "S03", "S08"]]; N["auc_soc_min"] = f2(so.proxy_auc.min()); N["auc_soc_max"] = f2(so.proxy_auc.max())
+gu = lhu[(lhu.method == "AV-U") & (lhu.horizon == 20000)]; N["lh_AV_U_unitmax"] = pct(gu.fa.max(), 1); N["lh_AV_U_units_above"] = str(int((gu.fa > 0.05).sum()))
 eh = e[e.harmful & e.proxy_auc.notna() & (e.rate_tgt < 0.95)]
 N["auc_min"] = f2(eh.proxy_auc.min()); N["auc_max"] = f2(eh.proxy_auc.max()); N["vr_min"] = f2(eh.var_ratio_adaptive.min()); N["vr_max"] = f2(eh.var_ratio_adaptive.max())
 N["vro_min"] = f2(eh.var_ratio_oracle.min()); N["vro_max"] = f2(eh.var_ratio_oracle.max())
@@ -157,4 +164,8 @@ key = lambda m: m.replace("(", "").replace(")", "").replace("=", "").replace(","
 for k in [k for k in N if k.startswith(("hs_", "hsd_"))]: N[key(k)] = N.pop(k)
 # leakage
 la = rd("leakage_audit.csv"); N["leak_overlap_total"] = str(int(la[[c for c in la.columns if c.startswith("overlap")]].fillna(0).values.sum())); N["leak_neardup_total"] = str(int(la.n_target_near_dup_same_y.sum()))
+tot = 0.0
+for f in os.listdir(R):
+    if f.startswith("run_info_full"): tot += sum(json.load(open(os.path.join(R, f)))["timings_s"].values())
+N["runtime_min"] = f0(tot / 60)
 save_json(N, os.path.join(R, "manuscript_numbers.json")); print(len(N), "numbers")
