@@ -3479,8 +3479,27 @@
    "rmd": 1500.0,
    "refs_to_detect_median": NaN,
    "refs_total_mean": 100.13,
-   "sec_per_stream": 0.0001979579499999,
+   "sec_per_stream": 0.000269032365,
    "alarm_any": 0.0
+  },
+  {
+   "scenario": "S01",
+   "method": "AV-A-lab",
+   "n": 200,
+   "fa_pre": 0.0,
+   "fa_pre_lo": 0.0,
+   "fa_pre_hi": 0.0182753403551362,
+   "power": 0.005,
+   "power_lo": 0.000126581027867,
+   "power_hi": 0.0275418984572056,
+   "delay_median": 1308.0,
+   "delay_q25": 1308.0,
+   "delay_q75": 1308.0,
+   "rmd": 1499.04,
+   "refs_to_detect_median": 68.0,
+   "refs_total_mean": 100.13,
+   "sec_per_stream": 0.00026334821,
+   "alarm_any": 0.005
   },
   {
    "scenario": "S01",
@@ -3498,7 +3517,7 @@
    "rmd": 1500.0,
    "refs_to_detect_median": NaN,
    "refs_total_mean": 100.475,
-   "sec_per_stream": 0.0001344473100004,
+   "sec_per_stream": 0.0001870459100001,
    "alarm_any": 0.0
   },
   {
@@ -3517,7 +3536,7 @@
    "rmd": 1500.0,
    "refs_to_detect_median": NaN,
    "refs_total_mean": 100.475,
-   "sec_per_stream": 0.0001270420349999,
+   "sec_per_stream": 0.0001755868499998,
    "alarm_any": 0.0
   },
   {
@@ -3536,7 +3555,7 @@
    "rmd": 1500.0,
    "refs_to_detect_median": NaN,
    "refs_total_mean": 100.475,
-   "sec_per_stream": 0.0001271285000001,
+   "sec_per_stream": 0.0001767417799999,
    "alarm_any": 0.0
   },
   {
@@ -3555,7 +3574,7 @@
    "rmd": 1351.6377551020407,
    "refs_to_detect_median": 45.0,
    "refs_total_mean": 100.475,
-   "sec_per_stream": 0.0004892877050002,
+   "sec_per_stream": 0.0008140563500001,
    "alarm_any": 0.22499999999999995
   },
   {
@@ -3574,7 +3593,7 @@
    "rmd": 1500.0,
    "refs_to_detect_median": NaN,
    "refs_total_mean": 100.475,
-   "sec_per_stream": 0.0003127198949999,
+   "sec_per_stream": 0.0004652419399999,
    "alarm_any": 0.0
   },
   {
@@ -3593,7 +3612,26 @@
    "rmd": 1500.0,
    "refs_to_detect_median": NaN,
    "refs_total_mean": 100.155,
-   "sec_per_stream": 0.0001969798699997,
+   "sec_per_stream": 0.0004391633150001,
+   "alarm_any": 0.0
+  },
+  {
+   "scenario": "S11",
+   "method": "AV-A-lab",
+   "n": 200,
+   "fa_pre": 0.0,
+   "fa_pre_lo": 0.0,
+   "fa_pre_hi": 0.0182753403551362,
+   "power": 0.0,
+   "power_lo": 0.0,
+   "power_hi": 0.0182753403551362,
+   "delay_median": NaN,
+   "delay_q25": NaN,
+   "delay_q75": NaN,
+   "rmd": 1500.0,
+   "refs_to_detect_median": NaN,
+   "refs_total_mean": 100.155,
+   "sec_per_stream": 0.0004342466149998,
    "alarm_any": 0.0
   },
   {
@@ -3612,7 +3650,7 @@
    "rmd": 1500.0,
    "refs_to_detect_median": NaN,
    "refs_total_mean": 98.815,
-   "sec_per_stream": 0.0001334774500003,
+   "sec_per_stream": 0.0002982056649997,
    "alarm_any": 0.0
   },
   {
@@ -3631,7 +3669,7 @@
    "rmd": 1500.0,
    "refs_to_detect_median": NaN,
    "refs_total_mean": 98.815,
-   "sec_per_stream": 0.0001286732850002,
+   "sec_per_stream": 0.00029073844,
    "alarm_any": 0.0
   },
   {
@@ -3650,7 +3688,7 @@
    "rmd": 1500.0,
    "refs_to_detect_median": NaN,
    "refs_total_mean": 98.815,
-   "sec_per_stream": 0.0001282939349999,
+   "sec_per_stream": 0.0002954032699997,
    "alarm_any": 0.0
   },
   {
@@ -3669,7 +3707,7 @@
    "rmd": 897.4873096446701,
    "refs_to_detect_median": 32.0,
    "refs_total_mean": 98.815,
-   "sec_per_stream": 0.0005116267599998,
+   "sec_per_stream": 0.0009359215750001,
    "alarm_any": 0.77
   },
   {
@@ -3688,13 +3726,18 @@
    "rmd": 1500.0,
    "refs_to_detect_median": NaN,
    "refs_total_mean": 98.815,
-   "sec_per_stream": 0.000304951365,
+   "sec_per_stream": 0.0006554733800001,
    "alarm_any": 0.0
   }
  ],
  "x_fa_pre": [
   {
    "method": "AV-A-g98",
+   "max": 0.0,
+   "mean": 0.0
+  },
+  {
+   "method": "AV-A-lab",
    "max": 0.0,
    "mean": 0.0
   },
@@ -3727,6 +3770,7 @@
  "x_rmd_mean": {
   "AV-A": 741.0481578947368,
   "AV-A-g98": 792.5781578947368,
+  "AV-A-lab": 699.9576315789475,
   "AV-U": 732.6881578947368,
   "AV-U-g98": 771.4586842105263,
   "AV-U-lab": 697.7247368421052,
@@ -4572,5 +4616,110 @@
    "bound_ipw": 3.1090469834839807,
    "eff_any": 0.22595528657423652
   }
- ]
+ ],
+ "x_ablation_all": [
+  {
+   "method": "AV-A-lab",
+   "rmd_mean": 552.3626315789473,
+   "power_mean": 0.7478947368421053,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-U-lab",
+   "rmd_mean": 566.8868421052632,
+   "power_mean": 0.735,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-A-gT2Q",
+   "rmd_mean": 580.5105263157894,
+   "power_mean": 0.726842105263158,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-A-pimin2",
+   "rmd_mean": 580.8865789473684,
+   "power_mean": 0.7276315789473684,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-A",
+   "rmd_mean": 581.8271052631579,
+   "power_mean": 0.7271052631578947,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-A-pimin8",
+   "rmd_mean": 582.1118421052631,
+   "power_mean": 0.726842105263158,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-A-gSpread",
+   "rmd_mean": 582.3134210526316,
+   "power_mean": 0.7323684210526316,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-A-gQ",
+   "rmd_mean": 582.7939473684211,
+   "power_mean": 0.7271052631578947,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-A-gT2",
+   "rmd_mean": 588.1728947368421,
+   "power_mean": 0.7234210526315789,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-A-hedge",
+   "rmd_mean": 588.3552631578947,
+   "power_mean": 0.7244736842105264,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-U",
+   "rmd_mean": 593.2105263157895,
+   "power_mean": 0.7210526315789473,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-A-gRandom",
+   "rmd_mean": 615.125,
+   "power_mean": 0.703421052631579,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-A-g98",
+   "rmd_mean": 636.9534210526316,
+   "power_mean": 0.72,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-A-mix",
+   "rmd_mean": 666.9722210734693,
+   "power_mean": 0.6927152909683986,
+   "fa_pre_max": 0.01
+  },
+  {
+   "method": "AV-A-cum",
+   "rmd_mean": 687.7571052631579,
+   "power_mean": 0.6886842105263158,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-U-DR",
+   "rmd_mean": 857.3834210526315,
+   "power_mean": 0.6284210526315789,
+   "fa_pre_max": 0.0
+  },
+  {
+   "method": "AV-A-DR",
+   "rmd_mean": 859.0921052631579,
+   "power_mean": 0.6289473684210526,
+   "fa_pre_max": 0.0
+  }
+ ],
+ "x_ablation_all_n": 19
 }

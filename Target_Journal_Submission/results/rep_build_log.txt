@@ -1,0 +1,52 @@
+pair mir/cec (cec_usda.a723_cmolc.kg): nLV=17 lambda=16.43 n_cal=12005 fit 31s
+  R12 GEMAS: n=4062 target exceed=0.162
+  R24 ICRAF_ISRIC: n=3652 target exceed=0.125
+  R34 LUCAS: n=589 target exceed=0.289
+  R39 NEON: n=637 target exceed=0.099
+pair mir/clay (clay.tot_usda.a334_w.pct): nLV=24 lambda=12.47 n_cal=12006 fit 36s
+  R31 LUCAS: n=589 target exceed=0.294
+  R36 NEON: n=615 target exceed=0.180
+pair mir/n (n.tot_usda.a623_w.pct): nLV=19 lambda=0.2135 n_cal=12007 fit 36s
+  R02 AFSIS1: n=1902 target exceed=0.057
+  R09 CAF: n=1578 target exceed=0.125
+  R33 LUCAS: n=589 target exceed=0.217
+  R38 NEON: n=588 target exceed=0.105
+pair mir/ph (ph.h2o_usda.a268_index): nLV=23 lambda=1.158 n_cal=12004 fit 54s
+  R08 CAF: n=483 target exceed=0.085
+  R23 ICRAF_ISRIC: n=3774 target exceed=0.152
+  R32 LUCAS: n=589 target exceed=0.115
+  R37 NEON: n=635 target exceed=0.140
+pair mir/sand (sand.tot_usda.c60_w.pct): nLV=20 lambda=22.85 n_cal=12002 fit 45s
+  R03 AFSIS1: n=1891 target exceed=0.563
+  R10 CAF: n=464 target exceed=0.200
+  R25 ICRAF_ISRIC: n=3679 target exceed=0.281
+  R35 LUCAS: n=589 target exceed=0.239
+  R40 NEON: n=615 target exceed=0.109
+pair mir/soc (oc_usda.c729_w.pct): nLV=21 lambda=2.353 n_cal=12000 fit 44s
+  R01 AFSIS1: n=1902 target exceed=0.012
+  R11 GEMAS: n=3856 target exceed=0.181
+  R22 ICRAF_ISRIC: n=3698 target exceed=0.024
+  R30 LUCAS: n=589 target exceed=0.149
+pair visnir/cec (cec_usda.a723_cmolc.kg): nLV=18 lambda=24.91 n_cal=9803 fit 19s
+  R06 BESB: n=6000 target exceed=0.343
+  R20 ICRAF_ISRIC: n=3653 target exceed=0.445
+  R28 LUCAS: n=6000 target exceed=0.693
+pair visnir/clay (clay.tot_usda.a334_w.pct): nLV=7 lambda=21.7 n_cal=7945 fit 9s
+  R26 LUCAS: n=6000 target exceed=0.128
+pair visnir/n (n.tot_usda.a623_w.pct): nLV=18 lambda=0.3558 n_cal=10077 fit 19s
+  R17 HSDOS: n=5488 target exceed=0.011
+  R27 LUCAS: n=6000 target exceed=0.291
+pair visnir/ph (ph.h2o_usda.a268_index): nLV=22 lambda=1.653 n_cal=8385 fit 19s
+  R05 BESB: n=3458 target exceed=0.522
+  R14 Geocradle: n=612 target exceed=0.139
+  R19 ICRAF_ISRIC: n=3775 target exceed=0.229
+pair visnir/sand (sand.tot_usda.c60_w.pct): nLV=20 lambda=41.08 n_cal=8127 fit 18s
+  R07 BESB: n=6000 target exceed=0.339
+  R15 Geocradle: n=1489 target exceed=0.067
+  R21 ICRAF_ISRIC: n=3680 target exceed=0.225
+  R29 LUCAS: n=6000 target exceed=0.353
+pair visnir/soc (oc_usda.c729_w.pct): nLV=9 lambda=8.484 n_cal=9782 fit 12s
+  R04 BESB: n=6000 target exceed=0.012
+  R13 Geocradle: n=1621 target exceed=0.001
+  R16 HSDOS: n=5488 target exceed=0.000
+  R18 ICRAF_ISRIC: n=3699 target exceed=0.007

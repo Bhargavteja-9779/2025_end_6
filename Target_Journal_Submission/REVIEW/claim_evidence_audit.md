@@ -30,6 +30,16 @@ Every quantitative statement in the manuscript is a placeholder filled from `res
 | Planning rule 2–4 × bound | tables/table_x_planning.csv; supplementary/planning_bound.md | AV-U-lab 1.7–3.6, AV-U 2.1–4.4 | Supported for 0.2 ≤ p1 ≤ 0.8 (synthetic) |
 | Information bounds | supplementary/planning_bound.md (derivation) | — | Standard Wald/Lorden argument; first-order |
 
+| Study 2 C1: AV-U-lab and AV-A valid on 40 new units | tables/table_rep_validity.csv | 0.45 % / 0.27 % (40,000 streams each) | Confirmed (pre-registered) |
+| Study 2 C2/C3: AV-U-lab faster than B4-50k and B9 | tables/table_rep_primary.csv; table_rep_cluster.csv | 28/1/0 and 28/1/0, Holm p < 0.001; cluster p < 0.001 | Confirmed (pre-registered); robust to clustering |
+| Study 2 S1: AV-A faster than B4-50k | tables/table_rep_secondary.csv | 20/2/7, Holm p 0.003; per-calibration p 0.102 | Supported per unit, not per calibration; both stated |
+| Study 2 S2: AV-A-lab faster than AV-U-lab | tables/table_rep_secondary.csv | 9/1/19, p 0.081 | Not supported; reported as negative |
+| Study 2 S4: label-free monitors non-specific | tables/table_rep_specificity.csv | Q/T² 0.92, CTM 1.00, B8 0.16, AV-U-lab 0.00 (11 benign units) | Supported |
+| Ablation on 19 units | tables/table_x_ablation_all_tests.csv | random proxy, DR, cum, mix, γ 0.98: 19/0/0 Holm p < 0.001; AV-U 15/0/4 p 0.231 | Supported (exploratory, D15) |
+| Worked example | results/fig8_example.json | alarm at 819 (319 after change, 38 references) | Descriptive |
+
 Claims removed or weakened during review: 'several tens of thousands' → 'between 10,000 and 50,000' (round 9); 'clay and pH' → 'clay' (round 9); abstract condition for the 12/12 result added (round 9). No claim of state-of-the-art accuracy is made.
 
 Round 11: the abstract claim of faster detection than the long-horizon CUSUM now carries its dependence on the discount; 'close to useless' softened to 'of little use'.
+
+Round 12: the AV-U-lab claim moved from exploratory to confirmed (study 2). The conclusions no longer say 'needs prospective confirmation'. The ablation limitation was replaced by an independence limitation.

@@ -14,9 +14,10 @@ We formulate OPV as a sequential test of a total-error requirement, in which at 
 
 - the false-alarm rate over 20,000 in-control samples was 3.2 %, while a CUSUM designed for 2,000 samples reached 51.9 %;
 - in real scan-date order, Q/T² monitors alarmed in 100.0 % of in-control windows and an ISO 12099-type bias chart in 18.1 %, against 0.8 % for our monitor;
-- our monitor was slower than charts calibrated to a known horizon. Against a CUSUM designed for 50,000 samples and against confidence-sequence risk tracking, the variant that bets only on referenced samples was faster in 19 of 19 harmful units.
+- our monitor was slower than charts calibrated to a known horizon. Against a CUSUM designed for 50,000 samples and against confidence-sequence risk tracking, the variant that bets only on referenced samples was faster in 19 of 19 harmful units;
+- because that variant was found during internal review, we tested it in a second pre-registered study on 40 new calibration transfers (6 soil properties, 9 libraries). All three primary hypotheses were confirmed: 0.45 % false alarms, and faster detection than both comparators in 28 of 29 harmful units, also when units sharing a calibration were grouped.
 
-We report the limits openly. The pre-registered variant's speed advantage over the long-horizon CUSUM depends on a tuning parameter fixed after registration. Diagnostic-guided sampling helped only under strict limits, and a bias chart detects bias faster but also flags biases the acceptance limit tolerates.
+We report the limits openly. The originally registered variant's speed advantage over the long-horizon CUSUM depends on a tuning parameter fixed after registration. Diagnostic-guided sampling helped only under strict limits (a guided version of the confirmed variant gave no further gain), and a bias chart detects bias faster but also flags biases the acceptance limit tolerates.
 
 We believe the work suits *Talanta*'s readership in chemometrics and quality assurance of analytical methods. It addresses a regulatory requirement with a practical, budgeted procedure (16 µs per sample, eight stored numbers) and is fully reproducible: all data are public, and one command regenerates every number, table and figure.
 

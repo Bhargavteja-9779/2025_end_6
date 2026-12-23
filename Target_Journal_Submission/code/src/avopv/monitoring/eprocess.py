@@ -106,7 +106,7 @@ def run_av_shared(E, g_est, g_sample, U, p0, alpha, b, **kw):
     raise NotImplementedError("shared sampling implemented for the IPW estimator")
 
 
-def run_av_labelled(E, U, p0, alpha, b, discount=0.90, bet_clip=0.5, mark=None):
+def run_av_labelled(E, U, p0, alpha, b, discount=0.90, bet_clip=0.5, mark=None, return_paths=False):
     """Review-stage variant AV-U-lab (DEVIATIONS.md D11): with uniform sampling the referenced samples are an
     unbiased subsequence, so the bet can be placed on the referenced indicators only: W = prod over referenced s of
     (1 + kappa_s (E_s - p0)). Discounted aGRAPA with per-reference discount gamma. The information-theoretic rate
@@ -115,6 +115,7 @@ def run_av_labelled(E, U, p0, alpha, b, discount=0.90, bet_clip=0.5, mark=None):
     R, T = E.shape; S = U < b
     w0 = np.ones(R); m1 = np.full(R, p0); m2 = np.full(R, p0 * p0 + p0 * (1 - p0))
     logW = np.zeros(R); alarm = np.full(R, -1); refs = np.full(R, -1); spent = np.zeros(R); spent_mark = np.zeros(R)
+    path = np.zeros((R, T)) if return_paths else None
     for t in range(T):
         s = S[:, t]; spent += s
         if s.any():
@@ -124,5 +125,29 @@ def run_av_labelled(E, U, p0, alpha, b, discount=0.90, bet_clip=0.5, mark=None):
             logW = np.where(s, logW + np.log1p(kap * (x - p0)), logW)
             w0 = np.where(s, discount * w0 + 1, w0); m1 = np.where(s, discount * m1 + x, m1); m2 = np.where(s, discount * m2 + x * x, m2)
             new = (alarm < 0) & (logW >= np.log(1 / alpha)); alarm[new] = t; refs[new] = spent[new]
+        if mark is not None and t == mark: spent_mark = spent.copy()
+        if return_paths: path[:, t] = logW
+    return {"alarm": alarm, "refs_at_alarm": refs, "refs_total": spent, "refs_mark": spent_mark, "path": path}
+
+
+def run_av_centred(E, g, U, p0, alpha, b, discount=0.90, bet_clip=0.5, pi_min_factor=0.25, c0=None, spend_window=50, mark=None):
+    """AV-A-lab (PREREGISTRATION_2.md): diagnostic-guided sampling with the centred IPW bet
+    W_t = prod (1 + kappa_t S_t (E_t - p0) / pi_t). kappa_t is F_{t-1}-measurable (it may not depend on x_t) and lies in
+    [0, bet_clip * pi_min / p0], so every factor is non-negative. E[S_t (E_t - p0)/pi_t | F_{t-1}] = P(E_t=1|F_{t-1}) - p0 <= 0
+    under H0, hence W is a test supermartingale. aGRAPA on Y_t = S_t (E_t - p0)/pi_t with per-sample discount gamma^b."""
+    R, T = E.shape; pi_min = pi_min_factor * b; kmax = bet_clip * pi_min / p0
+    hs = np.sqrt(g); c_sum = np.full(R, c0 if c0 is not None else float(np.mean(hs))); c_cnt = np.ones(R)
+    d = discount ** b; w0 = np.ones(R); m1 = np.zeros(R); m2 = np.full(R, p0 * (1 - p0) / b)
+    logW = np.zeros(R); spent = np.zeros(R); alarm = np.full(R, -1); refs = np.full(R, -1); spent_mark = np.zeros(R)
+    for t in range(T):
+        pi = b * hs[:, t] / (c_sum / c_cnt)
+        ctrl = np.clip((b * (t + 1) - spent + b * spend_window) / (b * spend_window), 0.0, 2.0)
+        pi = np.clip(pi * ctrl, pi_min, 1.0); S = U[:, t] < pi; spent += S
+        Y = S * (E[:, t] - p0) / pi
+        mu = m1 / w0; var = np.maximum(m2 / w0 - mu * mu, 1e-12)
+        kap = np.clip(mu / (var + mu * mu), 0.0, kmax)
+        logW = logW + np.log1p(kap * Y)
+        w0 = d * w0 + 1; m1 = d * m1 + Y; m2 = d * m2 + Y * Y; c_sum += hs[:, t]; c_cnt += 1
+        new = (alarm < 0) & (logW >= np.log(1 / alpha)); alarm[new] = t; refs[new] = spent[new]
         if mark is not None and t == mark: spent_mark = spent.copy()
     return {"alarm": alarm, "refs_at_alarm": refs, "refs_total": spent, "refs_mark": spent_mark}

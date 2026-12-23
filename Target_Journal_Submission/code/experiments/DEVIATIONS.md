@@ -38,3 +38,13 @@ streams and sampling uniforms as the corresponding pre-registered experiments (i
 | D12 | Pre-registered discount γ = 0.98 (AV-A-g98, AV-U-g98) run on all 21 units of the main design. | Removes the dependence of the primary conclusions on deviation D4. |
 | D13 | Real chronological order (Exp-X3): windows of 2,000 consecutive KSSL vis-NIR scans ordered by scan date. | Streams in the main study are random permutations. |
 | D14 | Sensitivity analysis excluding units whose target pool (< 1,500 samples) is resampled with replacement. | Reviewer concern about repeated samples. |
+
+## D15–D16 — further review-stage additions to study 1 (exploratory)
+| # | Addition | Why |
+|---|---|---|
+| D15 | Ablation (Exp-A) repeated on all 19 harmful units, not only the 7 proxy-development units (Exp-X5). | Seven units were too few for corrected significance. |
+| D16 | AV-A-lab (centred IPW bet with diagnostic-guided sampling, defined in PREREGISTRATION_2.md before any of its real-data results) run on the study-1 units. | It is the adaptive counterpart of AV-U-lab. |
+
+## Study 2 (PREREGISTRATION_2.md, commit 7a3bc21)
+No registered setting, unit, seed or analysis was changed. One analysis was added:
+- D17 (addition, exploratory). After the primary results were seen, a cluster-level sensitivity analysis was added: paired RMD differences averaged within each calibration (11 clusters with harmful units) and within each target library (8), then an exact Wilcoxon signed-rank test across clusters. Reason: units sharing a calibration or a library are not independent.

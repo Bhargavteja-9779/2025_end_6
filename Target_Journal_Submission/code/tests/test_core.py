@@ -77,3 +77,14 @@ def test_review_stage_monitors_valid_at_boundary():
 def test_cmeb_mixture_normalised():
     from avopv.monitoring import baselines as bl
     assert abs(bl._log_gamma_exp_mixture(np.array([0.0]), np.array([0.0]), 2.5)[0]) < 1e-9
+
+
+def test_centred_guided_bet_valid_at_boundary():
+    """AV-A-lab: diagnostic-guided sampling with the centred IPW bet stays below alpha at p = p0, even when the
+    proxy g is informative about E (sampling is then deliberately biased towards exceedances)."""
+    from avopv.monitoring import eprocess as ep
+    rng = np.random.default_rng(11); R, T, p0 = 3000, 1500, 0.10
+    g = rng.uniform(0.0, 0.3, (R, T)); g = g * (p0 / g.mean())
+    E = (rng.random((R, T)) < g).astype(np.int8); U = rng.random((R, T))
+    r = ep.run_av_centred(E, g, U, p0, 0.05, 0.05)
+    assert np.mean(r["alarm"] >= 0) <= 0.05

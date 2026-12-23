@@ -100,6 +100,9 @@ def run_methods(bundle, cfg, methods, R, b, pre, post, seed, alpha=None, p0=None
             pf = float(np.mean((val["q"] > q95) | (val["t2"] > t95)))
             F = ((gather(pools, idx, "q") > q95) | (gather(pools, idx, "t2") > t95)).astype(np.int8)
             res = bl.run_spectral_cusum(F, pf, alpha, cfg["baselines"]["cusum_ratio"], h=_cached_h("cusum", T, pf, 1.0, alpha, cfg))
+        elif m == "AV-A-lab":
+            res = ep.run_av_centred(E, gather(pools, idx, "g"), U, p0, alpha, b, discount=cfg["monitor"]["discount"], bet_clip=cfg["monitor"]["bet_clip"],
+                                    pi_min_factor=cfg["monitor"]["pi_min_factor"], c0=c0, spend_window=cfg["monitor"]["spend_window"], mark=mark)
         elif m in ("AV-U-lab", "AV-U-lab-g98"):
             res = ep.run_av_labelled(E, U, p0, alpha, b, discount=0.98 if m.endswith("g98") else cfg["monitor"]["discount"], bet_clip=cfg["monitor"]["bet_clip"], mark=mark)
         elif m in ("B8-bias-cusum", "B8-bias-cusum-2k"):

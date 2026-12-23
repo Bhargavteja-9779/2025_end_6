@@ -117,7 +117,6 @@ M["scenarios"] = scen.to_dict("records"); M["leakage_audit"] = rd("leakage_audit
 M["synthetic_design"] = rd("design_study_synthetic_summary.csv").to_dict("records")
 # raw results (main experiment, one row per method x replication x scenario)
 raw("exp_main").to_csv(os.path.join(R, "raw_results.csv"), index=False)
-save_json(S, os.path.join(R, "statistics.json")); save_json(M, os.path.join(R, "metrics.json"))
 print("main tests:\n", st.round(4).to_string()); print(ws_sum); print(S["varratio_vs_gain_spearman_b005"]); print(lt.round(3).to_string())
 
 
@@ -163,4 +162,12 @@ if os.path.exists(os.path.join(R, "exp_x_temporal_summary.csv")):
     md(rd("exp_x_temporal_pools.csv"), "table_x_temporal_pools", 3)
 if os.path.exists(os.path.join(R, "exp_x_planning.csv")):
     pl = rd("exp_x_planning.csv"); pl["eff_any"] = pl.bound_any_test / pl.refs_mean; md(pl, "table_x_planning", 3); M["x_planning"] = pl.to_dict("records")
+save_json(S, os.path.join(R, "statistics.json")); save_json(M, os.path.join(R, "metrics.json"))
+if os.path.exists(os.path.join(R, "exp_x_ablation_all_summary.csv")):
+    xa = rd("exp_x_ablation_all_summary.csv"); hx = [u for u in harmful if u in set(xa.scenario)]
+    at2 = xa[xa.scenario.isin(hx)].groupby("method").agg(rmd_mean=("rmd", "mean"), power_mean=("power", "mean"), fa_pre_max=("fa_pre", "max")).reset_index().sort_values("rmd_mean")
+    md(at2, "table_x_ablation_all"); M["x_ablation_all"] = at2.to_dict("records"); M["x_ablation_all_n"] = len(hx)
+    comps = ["AV-U", "AV-A-gRandom", "AV-A-DR", "AV-A-cum", "AV-A-mix", "AV-A-g98", "AV-A-hedge", "AV-A-gT2", "AV-A-gQ", "AV-A-gSpread", "AV-A-pimin8", "AV-A-pimin2", "AV-U-lab", "AV-A-lab"]
+    xt = across_scenarios(xa, "AV-A", comps, "rmd", hx); md(xt, "table_x_ablation_all_tests"); S["x_ablation_all_tests"] = xt.to_dict("records")
+    xt2 = across_scenarios(xm if "xm" in dir() else xa, "AV-A-lab", ["AV-U-lab", "AV-A"], "rmd", harmful); md(xt2, "table_x_avalab_main"); S["x_avalab_main"] = xt2.to_dict("records")
 save_json(S, os.path.join(R, "statistics.json")); save_json(M, os.path.join(R, "metrics.json"))

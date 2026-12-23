@@ -287,3 +287,85 @@
 2026-12-23 08:53:27,790 experiments INFO Exp-X2 S12
 2026-12-23 08:53:28,901 experiments INFO Exp-X2 S13
 2026-12-23 08:53:29,411 experiments INFO x_validity done in 19s
+2026-12-23 11:46:00,684 experiments INFO Exp-X1 S01
+2026-12-23 11:46:01,176 experiments INFO Exp-X1 S02
+2026-12-23 11:46:01,648 experiments INFO Exp-X1 S03
+2026-12-23 11:46:02,105 experiments INFO Exp-X1 S04
+2026-12-23 11:46:02,690 experiments INFO Exp-X1 S05
+2026-12-23 11:46:03,422 experiments INFO Exp-X1 S06
+2026-12-23 11:46:04,245 experiments INFO Exp-X1 S07
+2026-12-23 11:46:04,943 experiments INFO Exp-X1 S08
+2026-12-23 11:46:05,669 experiments INFO Exp-X1 S09
+2026-12-23 11:46:06,388 experiments INFO Exp-X1 S10
+2026-12-23 11:46:07,084 experiments INFO Exp-X1 S11
+2026-12-23 11:46:07,804 experiments INFO Exp-X1 S12
+2026-12-23 11:46:08,487 experiments INFO Exp-X1 S13
+2026-12-23 11:46:09,182 experiments INFO Exp-X1 S14-moisture
+2026-12-23 11:46:09,890 experiments INFO Exp-X1 S14-oil
+2026-12-23 11:46:10,569 experiments INFO Exp-X1 S14-protein
+2026-12-23 11:46:11,281 experiments INFO Exp-X1 S14-starch
+2026-12-23 11:46:12,015 experiments INFO Exp-X1 S15-moisture
+2026-12-23 11:46:12,723 experiments INFO Exp-X1 S15-oil
+2026-12-23 11:46:13,425 experiments INFO Exp-X1 S15-protein
+2026-12-23 11:46:14,140 experiments INFO Exp-X1 S15-starch
+2026-12-23 11:46:14,827 experiments INFO x_main done in 15s
+2026-12-23 11:46:16,197 experiments INFO Exp-X5 S02
+2026-12-23 11:46:17,859 experiments INFO Exp-X5 S03
+2026-12-23 11:46:19,558 experiments INFO Exp-X5 S04
+2026-12-23 11:46:21,216 experiments INFO Exp-X5 S05
+2026-12-23 11:46:22,859 experiments INFO Exp-X5 S06
+2026-12-23 11:46:24,485 experiments INFO Exp-X5 S07
+2026-12-23 11:46:26,155 experiments INFO Exp-X5 S08
+2026-12-23 11:46:27,809 experiments INFO Exp-X5 S09
+2026-12-23 11:46:29,449 experiments INFO Exp-X5 S10
+2026-12-23 11:46:31,092 experiments INFO Exp-X5 S12
+2026-12-23 11:46:32,728 experiments INFO Exp-X5 S13
+2026-12-23 11:46:34,383 experiments INFO Exp-X5 S14-moisture
+2026-12-23 11:46:36,017 experiments INFO Exp-X5 S14-oil
+2026-12-23 11:46:37,661 experiments INFO Exp-X5 S14-protein
+2026-12-23 11:46:39,296 experiments INFO Exp-X5 S14-starch
+2026-12-23 11:46:40,954 experiments INFO Exp-X5 S15-moisture
+2026-12-23 11:46:42,592 experiments INFO Exp-X5 S15-oil
+2026-12-23 11:46:44,230 experiments INFO Exp-X5 S15-protein
+2026-12-23 11:46:45,843 experiments INFO Exp-X5 S15-starch
+2026-12-23 11:46:47,411 experiments INFO x_ablation_all done in 33s
+2026-12-23 11:52:27,648 experiments INFO Study 2 R01 done in 5s
+2026-12-23 11:52:31,192 experiments INFO Study 2 R02 done in 4s
+2026-12-23 11:52:35,220 experiments INFO Study 2 R03 done in 4s
+2026-12-23 11:52:39,562 experiments INFO Study 2 R04 done in 4s
+2026-12-23 11:52:44,117 experiments INFO Study 2 R05 done in 5s
+2026-12-23 11:52:48,908 experiments INFO Study 2 R06 done in 5s
+2026-12-23 11:52:53,492 experiments INFO Study 2 R07 done in 5s
+2026-12-23 11:52:56,997 experiments INFO Study 2 R08 done in 4s
+2026-12-23 11:52:58,920 experiments INFO Study 2 R09 done in 2s
+2026-12-23 11:53:01,451 experiments INFO Study 2 R10 done in 3s
+2026-12-23 11:53:03,588 experiments INFO Study 2 R11 done in 2s
+2026-12-23 11:53:08,258 experiments INFO Study 2 R12 done in 5s
+2026-12-23 11:53:10,693 experiments INFO Study 2 R13 done in 2s
+2026-12-23 11:53:13,284 experiments INFO Study 2 R14 done in 3s
+2026-12-23 11:53:15,924 experiments INFO Study 2 R15 done in 3s
+2026-12-23 11:53:18,920 experiments INFO Study 2 R16 done in 3s
+2026-12-23 11:53:23,834 experiments INFO Study 2 R17 done in 5s
+2026-12-23 11:53:26,256 experiments INFO Study 2 R18 done in 2s
+2026-12-23 11:53:29,132 experiments INFO Study 2 R19 done in 3s
+2026-12-23 11:53:32,001 experiments INFO Study 2 R20 done in 3s
+2026-12-23 11:53:34,846 experiments INFO Study 2 R21 done in 3s
+2026-12-23 11:53:37,560 experiments INFO Study 2 R22 done in 3s
+2026-12-23 11:53:40,110 experiments INFO Study 2 R23 done in 3s
+2026-12-23 11:53:42,785 experiments INFO Study 2 R24 done in 3s
+2026-12-23 11:53:45,263 experiments INFO Study 2 R25 done in 2s
+2026-12-23 11:53:48,502 experiments INFO Study 2 R26 done in 3s
+2026-12-23 11:53:50,459 experiments INFO Study 2 R27 done in 2s
+2026-12-23 11:53:52,247 experiments INFO Study 2 R28 done in 2s
+2026-12-23 11:53:53,957 experiments INFO Study 2 R29 done in 2s
+2026-12-23 11:53:56,357 experiments INFO Study 2 R30 done in 2s
+2026-12-23 11:54:00,851 experiments INFO Study 2 R31 done in 4s
+2026-12-23 11:54:03,329 experiments INFO Study 2 R32 done in 2s
+2026-12-23 11:54:06,053 experiments INFO Study 2 R33 done in 3s
+2026-12-23 11:54:08,034 experiments INFO Study 2 R34 done in 2s
+2026-12-23 11:54:10,005 experiments INFO Study 2 R35 done in 2s
+2026-12-23 11:54:11,948 experiments INFO Study 2 R36 done in 2s
+2026-12-23 11:54:13,874 experiments INFO Study 2 R37 done in 2s
+2026-12-23 11:54:15,893 experiments INFO Study 2 R38 done in 2s
+2026-12-23 11:54:17,935 experiments INFO Study 2 R39 done in 2s
+2026-12-23 11:54:19,939 experiments INFO Study 2 R40 done in 2s

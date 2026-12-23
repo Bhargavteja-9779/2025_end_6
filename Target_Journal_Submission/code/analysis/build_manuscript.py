@@ -118,9 +118,16 @@ def tables():
     desc = {"AV-A": "Full method (adaptive, IPW, discounted aGRAPA γ = 0.90)", "AV-U": "Uniform sampling", "AV-A-DR": "Doubly robust increment",
             "AV-U-DR": "Uniform + doubly robust", "AV-A-cum": "Undiscounted aGRAPA", "AV-A-mix": "Mixture over fixed bets", "AV-A-hedge": "Hedge over 5 discounts",
             "AV-A-g98": "Discount 0.98 (pre-registered value)", "AV-A-pimin8": "π_min = b/8", "AV-A-pimin2": "π_min = b/2", "AV-A-gT2": "Proxy: T² only",
-            "AV-A-gQ": "Proxy: Q only", "AV-A-gSpread": "Proxy: bagged spread only", "AV-A-gT2Q": "Proxy: T² + Q", "AV-A-gRandom": "Random proxy"}
-    t3 = pd.DataFrame({"Variant": ab.method.map(desc), "Mean RMD": ab.rmd_mean.map(lambda v: f"{v:.0f}"), "Mean power": ab.power_mean.map(lambda v: f"{v:.2f}"),
-                       "Max pre-change FA": ab.fa_pre_max.map(lambda v: f"{v:.3f}")})
+            "AV-A-gQ": "Proxy: Q only", "AV-A-gSpread": "Proxy: bagged spread only", "AV-A-gT2Q": "Proxy: T² + Q", "AV-A-gRandom": "Random proxy",
+            "AV-U-lab": "Uniform, bet on referenced samples (AV-U-lab)", "AV-A-lab": "Adaptive, centred bet (AV-A-lab)"}
+    a19 = pd.read_csv(os.path.join(SUB, "tables", "table_x_ablation_all.csv")).set_index("method")
+    t19 = pd.read_csv(os.path.join(SUB, "tables", "table_x_ablation_all_tests.csv")).set_index("comparator")
+    ab = ab.set_index("method").reindex(a19.index).reset_index()
+    t3 = pd.DataFrame({"Variant": ab.method.map(desc), "Mean RMD, 7 units": ab.rmd_mean.map(lambda v: "–" if pd.isna(v) else f"{v:.0f}"),
+                       "Mean RMD, 19 units": ab.method.map(lambda m: f"{a19.loc[m, 'rmd_mean']:.0f}"),
+                       "AV-A better/tie/worse (19)": ab.method.map(lambda m: "–" if m not in t19.index else f"{t19.loc[m, 'n_ref_better']}/{t19.loc[m, 'n_ties']}/{t19.loc[m, 'n_ref_worse']}"),
+                       "p (Holm, 19)": ab.method.map(lambda m: "–" if m not in t19.index else ("<0.001" if t19.loc[m, "holm_p"] < 0.001 else f"{t19.loc[m, 'holm_p']:.3f}")),
+                       "Max pre-change FA (19)": ab.method.map(lambda m: f"{a19.loc[m, 'fa_pre_max']:.3f}")})
     # Table 4: review-stage comparisons (exploratory; separate Holm families)
     xm = mm | json.load(open(os.path.join(PATHS["results"], "metrics.json"))).get("x_rmd_mean", {})
     g = pd.read_csv(os.path.join(SUB, "tables", "table_x_prereg_gamma.csv")); g = g[g.comparator.isin(["AV-U-g98", "B4-cusum", "B4-cusum-50k"])]
@@ -135,18 +142,30 @@ def tables():
                        "Ref better/tie/worse": [f"{a}/{b}/{c}" for a, b, c in zip(t4.n_ref_better, t4.n_ties, t4.n_ref_worse)],
                        "HL Δ (95 % CI)": [f"{h:.0f} ({round(l)} to {round(u)})" for h, l, u in zip(t4.hl_diff, t4.hl_ci_lo, t4.hl_ci_hi)],
                        "p (Holm)": t4.holm_p.map(lambda p: "<0.001" if p < 0.001 else f"{p:.3f}")})
-    return {k: v.to_markdown(index=False) for k, v in {"TABLE1": t1, "TABLE2": t2, "TABLE3": t3, "TABLE4": t4}.items()}
+    # Table 5: confirmatory replication (study 2)
+    Q = json.load(open(os.path.join(PATHS["results"], "replication_statistics.json"))); rm = Q["mean_rmd_harmful"]
+    cl = {(r["reference"], r["comparator"]): r for r in Q["cluster"] if r["cluster"] == "cal"}
+    rows = [("C2 (primary)", r) for r in Q["primary"] if r["comparator"] == "B4-cusum-50k"] + [("C3 (primary)", r) for r in Q["primary"] if r["comparator"] == "B9-PR-CMEB"] + \
+           [({"B4-cusum-50k": "S1", "AV-U-lab": "S2", "B4-cusum": "S3"}[r["comparator"]] + " (secondary)", r) for r in Q["secondary"]]
+    lab5 = lab4 | {"AV-A-lab": "AV-A-lab", "AV-U-lab": "AV-U-lab", "AV-A": "AV-A"}
+    t5 = pd.DataFrame({"Hypothesis": [h for h, _ in rows], "Reference vs comparator": [f"{lab5[r['reference']]} vs {lab5[r['comparator']]}" for _, r in rows],
+                       "Mean RMD (ref / comp)": [f"{rm[r['reference']]:.0f} / {rm[r['comparator']]:.0f}" for _, r in rows],
+                       "Ref better/tie/worse": [f"{r['n_ref_better']}/{r['n_ties']}/{r['n_ref_worse']}" for _, r in rows],
+                       "HL Δ (95 % CI)": [f"{r['hl_diff']:.0f} ({round(r['hl_ci_lo'])} to {round(r['hl_ci_hi'])})" for _, r in rows],
+                       "p (Holm)": ["<0.001" if r["holm_p"] < 0.001 else f"{r['holm_p']:.3f}" for _, r in rows],
+                       "p, clustered by calibration": [("–" if (r["reference"], r["comparator"]) not in cl else ("<0.001" if cl[(r["reference"], r["comparator"])]["p"] < 0.001 else f"{cl[(r['reference'], r['comparator'])]['p']:.3f}")) for _, r in rows]})
+    return {k: v.to_markdown(index=False) for k, v in {"TABLE1": t1, "TABLE2": t2, "TABLE3": t3, "TABLE4": t4, "TABLE5": t5}.items()}
 
 
 def main():
     tpl = open(os.path.join(MS, "manuscript_template.md")).read()
-    missing = sorted({m for m in re.findall(r"\{\{(.+?)\}\}", tpl) if m not in N and m not in ("REFERENCES", "TABLE1", "TABLE2", "TABLE3", "TABLE4")})
+    missing = sorted({m for m in re.findall(r"\{\{(.+?)\}\}", tpl) if m not in N and m not in ("REFERENCES", "TABLE1", "TABLE2", "TABLE3", "TABLE4", "TABLE5")})
     if missing: raise KeyError(f"numbers missing: {missing}")
     txt = re.sub(r"\{\{(.+?)\}\}", lambda m: N[m.group(1)] if m.group(1) in N else m.group(0), tpl)
     for k, v in tables().items(): txt = txt.replace("{{" + k + "}}", v)
     txt, refs, order = cite(txt); txt = txt.replace("{{REFERENCES}}", refs)
     # figures: embed after captions
-    figs = {"Fig. 1.": "fig1_workflow", "Fig. 2.": "fig2_validity", "Fig. 3.": "fig3_delay", "Fig. 4.": "fig4_specificity", "Fig. 5.": "fig5_adaptive_budget", "Fig. 6.": "fig6_error_analysis", "Fig. 7.": "fig7_planning_chronological"}
+    figs = {"Fig. 1.": "fig1_workflow", "Fig. 2.": "fig2_validity", "Fig. 3.": "fig3_delay", "Fig. 4.": "fig4_specificity", "Fig. 5.": "fig5_adaptive_budget", "Fig. 6.": "fig6_error_analysis", "Fig. 7.": "fig7_planning_chronological", "Fig. 8.": "fig8_worked_example"}
     for cap, f in figs.items():
         txt = txt.replace(f"**{cap}**", f"![](../figures/{f}.png){{width=16cm}}\n\n**{cap}**", 1)
     open(os.path.join(MS, "manuscript.md"), "w").write(txt)

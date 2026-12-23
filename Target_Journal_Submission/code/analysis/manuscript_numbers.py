@@ -198,6 +198,33 @@ if "x_prereg_gamma" in S:
     for m in ("AV-U", "AV-U-lab", "B9-PR-CMEB"):
         e = q[q.method == m].eff_any; N[f"pleff_{K(m)}_min"] = f2(e.min()); N[f"pleff_{K(m)}_max"] = f2(e.max())
         N[f"plinv_{K(m)}_min"] = f1(1 / e.max()); N[f"plinv_{K(m)}_max"] = f1(1 / e.min())
+if "x_ablation_all_tests" in S:
+    tests("xab", S["x_ablation_all_tests"]); N["xab_n"] = str(M["x_ablation_all_n"])
+    for r in M["x_ablation_all"]: N[f"xab_rmd_{K(r['method'])}"] = f0(r["rmd_mean"])
+    tests("avl", S["x_avalab_main"])
+if os.path.exists(os.path.join(R, "fig8_example.json")):
+    for k, v in json.load(open(os.path.join(R, "fig8_example.json"))).items(): N[f"ex_{k}"] = f1(v) if isinstance(v, float) else str(v)
+    N["ex_alarm_lab_after"] = str(int(N["ex_alarm_lab"]) - 500); N["ex_alarm_ava_after"] = str(int(N["ex_alarm_ava"]) - 500)
+if os.path.exists(os.path.join(R, "replication_statistics.json")):
+    Q = json.load(open(os.path.join(R, "replication_statistics.json"))); ru = rd("rep_units.csv")
+    N.update(rep_n=str(Q["n_units"]), rep_harm=str(Q["n_harmful"]), rep_ben=str(Q["n_benign"]), rep_props=str(ru.prop.nunique()), rep_libs=str(ru.target.nunique()),
+             rep_rate_min=f3(ru.rate_tgt.min()), rep_rate_max=f3(ru.rate_tgt.max()))
+    for r in Q["C1"]:
+        k = f"rep_v_{K(r['method'])}"; N[k] = pct(r["fa"], 2); N[k + "_hi"] = pct(r["hi"], 2); N[k + "_max"] = pct(r["max_unit"], 1); N[k + "_n"] = f0(r["n"])
+    N["rep_C1"] = "met" if Q["C1_pass"] else "not met"
+    for key in ("primary", "secondary"):
+        for r in Q.get(key, []):
+            k = f"rep_{K(r['reference'])}__{K(r['comparator'])}"
+            N[k + "_better"] = str(r["n_ref_better"]); N[k + "_worse"] = str(r["n_ref_worse"]); N[k + "_ties"] = str(r["n_ties"]); N[k + "_n"] = str(r["n_scenarios"])
+            N[k + "_hl"] = f0(r["hl_diff"]); N[k + "_ci"] = f"{round(r['hl_ci_lo'])} to {round(r['hl_ci_hi'])}"; N[k + "_p"] = pv(r["holm_p"]); N[k + "_rb"] = f2(r["rank_biserial"])
+    N["rep_C2"] = {True: "confirmed", False: "not confirmed", None: "not tested"}[Q["C2_pass"]]; N["rep_C3"] = {True: "confirmed", False: "not confirmed", None: "not tested"}[Q["C3_pass"]]
+    for m, v in Q["mean_rmd_harmful"].items(): N[f"rep_rmd_{K(m)}"] = f0(v)
+    for m, v in Q["S4_mean_alarm_benign"].items(): N[f"rep_spec_{K(m)}"] = f2(v)
+    for m, v in Q["fa_pre_max"].items(): N[f"rep_fapre_{K(m)}"] = f3(v)
+    for r in Q.get("cluster", []):
+        k = f"repcl_{r['cluster']}_{K(r['reference'])}__{K(r['comparator'])}"; N[k + "_n"] = str(r["n_clusters"]); N[k + "_better"] = str(r["n_ref_better"])
+        N[k + "_p"] = pv(r["p"]); N[k + "_d"] = f0(r["mean_diff"])
+    N["rep_ncal"] = str(ru.assign(c=ru.kind + ru.prop).c.nunique()); N["rep_harm_lt20"] = str(int(((ru.rate_tgt < 0.2) & ru.harmful).sum()))
 tot = 0.0
 for f in os.listdir(R):
     if f.startswith("run_info_full"): tot += sum(json.load(open(os.path.join(R, f)))["timings_s"].values())

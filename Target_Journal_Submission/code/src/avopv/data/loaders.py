@@ -11,6 +11,11 @@ TARGETS = {  # first existing column wins (harmonised OSSL names; reference meth
     "clay": ["clay.tot_usda.a334_w.pct", "clay.tot_iso.11277_w.pct"],
     "ph": ["ph.h2o_usda.a268_index", "ph.h2o_iso.10390_index"],
 }
+# study 2 (PREREGISTRATION_2.md): candidate reference columns; the one with most non-missing values is used per library
+TARGETS2 = {"soc": ["oc_usda.c729_w.pct", "oc_iso.10694_w.pct", "oc_usda.c1059_w.pct", "oc_wb1934_w.pct"],
+            "clay": ["clay.tot_usda.a334_w.pct", "clay.tot_iso.11277_w.pct"], "ph": ["ph.h2o_usda.a268_index", "ph.h2o_iso.10390_index"],
+            "n": ["n.tot_usda.a623_w.pct", "n.tot_iso.11261_w.pct"], "cec": ["cec_usda.a723_cmolc.kg", "cec_iso.11260_cmolc.kg"],
+            "sand": ["sand.tot_usda.c60_w.pct", "sand.tot_usda.c405_w.pct", "sand.tot_iso.11277_w.pct"]}
 
 
 def _spec_cols(names, kind):
@@ -20,7 +25,7 @@ def _spec_cols(names, kind):
     return [c for _, c in cols], np.array([w for w, _ in cols], dtype=float)
 
 
-def load_ossl(dataset: str, kind: str, prop: str, raw=None):
+def load_ossl(dataset: str, kind: str, prop: str, raw=None, col=None):
     """Return dict(X, y, groups, meta, wl) for one OSSL source dataset, spectra type and property.
     Rows without the property or failing QC are dropped."""
     raw = raw or os.path.join(PATHS["raw"], "ossl")
@@ -30,7 +35,7 @@ def load_ossl(dataset: str, kind: str, prop: str, raw=None):
     meta_cols = [c for c in names if not c.startswith("scan_") and not c.isdigit()]
     df = pd.read_parquet(f, columns=meta_cols + scols)
     lab = pd.read_parquet(os.path.join(raw, dataset, "ossl_soillab_v1.3.parquet"))
-    tcol = next((c for c in TARGETS[prop] if c in lab.columns), None)
+    tcol = col if col is not None else next((c for c in TARGETS[prop] if c in lab.columns), None)
     if tcol is None:
         raise KeyError(f"{dataset} has no column for {prop}")
     lab = lab[["id.layer_local_c", tcol]].dropna().drop_duplicates("id.layer_local_c")

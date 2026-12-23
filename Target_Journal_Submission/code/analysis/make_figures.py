@@ -17,7 +17,7 @@ NAME = {"AV-A": "AV-OPV, adaptive sampling", "AV-U": "AV-OPV, uniform sampling",
         "B4-cusum-50k": "Bernoulli CUSUM (50,000 design)", "B4-cusum-2k": "Bernoulli CUSUM (2,000 design)", "B5-ewma": "EWMA (oracle horizon)",
         "B5-ewma-2k": "EWMA (2,000 design)", "B3-pchart": "p-chart / Bonferroni binomial", "B1-binom": "Periodic binomial test",
         "B6-QT2-cusum": "Q/T\u00b2 CUSUM (label-free)", "B7-CTM": "Conformal test martingale (label-free)", "AV-A-DR": "AV-OPV, doubly robust"}
-COL.update({"AV-U-lab": "#1757ac", "B9-PR-CMEB": "#6a4ce2"})
+COL.update({"AV-U-lab": "#00b894", "AV-A-lab": "#1757ac", "B9-PR-CMEB": "#6a4ce2"})  # AV-U-lab shares aqua with B4; they never share a figure
 NAME.update({"AV-U-lab": "AV-OPV, referenced-subsequence bet", "B9-PR-CMEB": "Risk tracking (CM-EB)", "B8-bias-cusum": "Bias CUSUM"})
 TXT, TXT2, GRID = "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": TXT2, "axes.labelcolor": TXT, "xtick.color": TXT2,
@@ -225,5 +225,47 @@ def fig7():
     save(fig, "fig7_planning_chronological")
 
 
+# ------------------------------------------------------------------ Fig 8: worked example on one real stream
+def fig8():
+    """Unit S04 (KSSL vis-NIR -> ICRAF-ISRIC, clay), stream 0 of Exp-M (fixed rule, not selected by outcome)."""
+    import yaml
+    from avopv.data.scenarios import load_bundle
+    from avopv.monitoring.streams import make_streams, gather
+    from avopv.monitoring import eprocess as ep
+    cfg = yaml.safe_load(open(os.path.join(os.path.dirname(__file__), "..", "config", "default.yaml")))
+    b = load_bundle(os.path.join(PATHS["processed"], "pls", "S04_clay.npz")); P = b["pools"]
+    idx, U, _ = make_streams(len(P["indomain"]["y"]), len(P["target"]["y"]), 200, 500, 1500, cfg["seed"] + 1000 * 3)
+    idx, U = idx[:1], U[:1]; E = (gather(P, idx, "abs_err") > b["lambda"]).astype(np.int8); g = gather(P, idx, "g"); bb = cfg["budget"]
+    lab = ep.run_av_labelled(E, U, cfg["p0"], ALPHA, bb, discount=cfg["monitor"]["discount"], return_paths=True)
+    ava = ep.run_av(E, g, U, cfg["p0"], ALPHA, bb, policy="adaptive", discount=cfg["monitor"]["discount"], bet_clip=cfg["monitor"]["bet_clip"],
+                    pi_min_factor=cfg["monitor"]["pi_min_factor"], c0=float(np.mean(np.sqrt(P["validation"]["g"]))), spend_window=cfg["monitor"]["spend_window"], return_paths=True)
+    t = np.arange(E.shape[1])
+    fig, (a, c) = plt.subplots(1, 2, figsize=(7.2, 2.9), gridspec_kw=dict(wspace=0.3))
+    for m, r in (("AV-U-lab", lab), ("AV-A", ava)):
+        a.plot(t, np.exp(r["path"][0]), color=COL[m], lw=1.3, label=NAME[m]); al = int(r["alarm"][0])
+        if al >= 0: a.plot([al], [np.exp(r["path"][0][al])], "o", color=COL[m], ms=5, mec="white", mew=0.8, zorder=4)
+    a.text(1990, 290, f"first alarm: referenced-subsequence bet at sample {int(lab['alarm'][0])}\n({int(lab['alarm'][0]) - 500} after the change, {int(lab['refs_at_alarm'][0])} references in total);\n"
+           f"adaptive sampling at sample {int(ava['alarm'][0])}", fontsize=5.8, color=TXT, ha="right", va="top")
+    a.set_yscale("log"); refline(a, 1 / ALPHA, ""); a.text(20, 1 / ALPHA * 1.15, "threshold 1/\u03b1", fontsize=6, color=TXT2)
+    a.set_ylim(0.3, 300); refline(a, 500, "", horizontal=False); a.text(520, 0.36, "transfer to ICRAF-ISRIC", fontsize=6, color=TXT2)
+    a.set_xlabel("Routine sample"); a.set_ylabel("Wealth $W_t$ (log scale)"); a.legend(fontsize=6.0, loc="upper left", bbox_to_anchor=(0, 0.86))
+    a.set_title("(a) Betting e-process, one stream (S04, clay)", fontsize=8, loc="left", color=TXT)
+    S = U[0] < bb; cum = np.cumsum(S * E[0]); nref = np.cumsum(S)
+    c.plot(t, cum, color=COL["AV-U-lab"], lw=1.3, label="exceedances among referenced samples")
+    c.plot(t, cfg["p0"] * nref, color=TXT2, lw=1.0, ls=(0, (6, 4)), label="tolerated: p\u2080 \u00d7 references")
+    c.plot(t[S], np.full(S.sum(), -0.8), "|", color=TXT2, ms=4, mew=0.6); c.set_ylim(-1.5, None)
+    c.yaxis.get_major_locator().set_params(integer=True)
+    refline(c, 500, "", horizontal=False)
+    c.set_xlabel("Routine sample"); c.set_ylabel("Count"); c.legend(fontsize=6.3, loc="upper left")
+    c.set_title("(b) Reference results (b = 0.05; ticks: references)", fontsize=8, loc="left", color=TXT)
+    save(fig, "fig8_worked_example")
+    ex = {"alarm_lab": int(lab["alarm"][0]), "alarm_ava": int(ava["alarm"][0]), "refs_lab": int(lab["refs_at_alarm"][0]), "refs_ava": int(ava["refs_at_alarm"][0]),
+          "refs_mark": int(np.sum(S[:500])), "lam": float(b["lambda"]), "exc_post_refs": int(np.sum((S * E[0])[500:int(lab["alarm"][0]) + 1])),
+          "refs_post": int(np.sum(S[500:int(lab["alarm"][0]) + 1]))}
+    import json; json.dump(ex, open(os.path.join(R, "fig8_example.json"), "w"), indent=1)
+    return {"alarm_lab": int(lab["alarm"][0]), "alarm_ava": int(ava["alarm"][0]), "refs_lab": int(lab["refs_at_alarm"][0]), "refs_ava": int(ava["refs_at_alarm"][0]),
+            "refs_mark": int(np.sum(S[:500]))}
+
+
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, graphical_abstract): f(); print("done", f.__name__)
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, graphical_abstract): f(); print("done", f.__name__)

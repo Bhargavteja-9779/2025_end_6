@@ -1,0 +1,7 @@
+cluster,reference,comparator,n_clusters,n_ref_better,mean_diff,p
+cal,AV-U-lab,B4-cusum-50k,11,11,-93.47011671996346,0.0009765625
+cal,AV-U-lab,B9-PR-CMEB,11,11,-234.38210156844832,0.0009765625
+cal,AV-A,B4-cusum-50k,11,8,-15.114985762144078,0.1015625
+target,AV-U-lab,B4-cusum-50k,8,8,-76.93990316164155,0.0078125
+target,AV-U-lab,B9-PR-CMEB,8,8,-198.18460107830825,0.0078125
+target,AV-A,B4-cusum-50k,8,7,-25.24372063442213,0.015625

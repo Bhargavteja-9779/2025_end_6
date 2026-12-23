@@ -16,7 +16,7 @@ from avopv.evaluation.runner import run_methods
 from avopv.evaluation.metrics import summarize_change, summarize_null
 from avopv.monitoring import eprocess as ep, baselines as bl
 
-X_MAIN = ["AV-A-g98", "AV-U-g98", "AV-U-lab", "AV-U-lab-g98", "B8-bias-cusum", "B9-PR-CMEB"]
+X_MAIN = ["AV-A-g98", "AV-U-g98", "AV-U-lab", "AV-U-lab-g98", "AV-A-lab", "B8-bias-cusum", "B9-PR-CMEB"]
 
 
 def exp_x_main(B, R):
@@ -125,15 +125,28 @@ def exp_x_planning(R, T=20000):
     s = pd.DataFrame(rows); s.to_csv(os.path.join(PATHS["results"], "exp_x_planning.csv"), index=False); return s
 
 
+def exp_x_ablation_all(B, R, b_abl=0.10):
+    """Ablation extended from the 7 proxy-development units to all harmful units (review stage, D15)."""
+    from experiments import ABLATION
+    dfs = []
+    for i, ((sid, prop), b) in enumerate(B.items()):
+        if not b["pools"]["target"]["exceed"].mean() > CFG["p0"]: continue
+        d = run_methods(b, CFG, ABLATION + ["AV-U-lab", "AV-A-lab"], R, b_abl, CFG["stream"]["pre_change"], CFG["stream"]["post_change"], CFG["seed"] + 1000 * i)
+        d["scenario"] = unit(sid, prop); dfs.append(d); log.info(f"Exp-X5 {unit(sid, prop)}")
+    df = pd.concat(dfs); _save(df, "exp_x_ablation_all")
+    s = summarize_change(df); s.to_csv(os.path.join(PATHS["results"], "exp_x_ablation_all_summary.csv"), index=False); return s
+
+
 def run(mode="full", only=None):
     R = CFG["replications"]["quick"] if mode == "quick" else CFG["replications"]["main"]
     Rv = CFG["replications"]["quick"] if mode == "quick" else CFG["replications"]["validity"]
-    B = bundles(); todo = only or ["x_main", "x_validity", "x_temporal", "x_planning"]; tm = {}
+    B = bundles(); todo = only or ["x_main", "x_validity", "x_temporal", "x_planning", "x_ablation_all"]; tm = {}
     for name in todo:
         t0 = time.time()
         if name == "x_main": exp_x_main(B, R)
         if name == "x_validity": exp_x_validity(B, Rv, R, T_h=2000 if mode == "quick" else 20000)
         if name == "x_temporal": exp_x_temporal(B, R)
+        if name == "x_ablation_all": exp_x_ablation_all(B, R)
         if name == "x_planning": exp_x_planning(100 if mode == "quick" else 1000, T=5000 if mode == "quick" else 20000)
         tm[name] = time.time() - t0; log.info(f"{name} done in {tm[name]:.0f}s")
     return tm

@@ -27,7 +27,11 @@ def main():
     t["synthetic_design"] = sh(["experiments/exp_design_synthetic.py"] + q, env)
     t["synthetic_horizon"] = sh(["experiments/exp_horizon_synthetic.py"] + q, env)
     t["experiments"] = sh(["experiments/experiments.py", a.mode], env)
-    t["review_experiments"] = sh(["experiments/review_additions.py", a.mode], env)   # exploratory, DEVIATIONS D10-D14
+    t["review_experiments"] = sh(["experiments/review_additions.py", a.mode], env)   # exploratory, DEVIATIONS D10-D16
+    # study 2: confirmatory replication (PREREGISTRATION_2.md); quick mode builds only the first calibration pair
+    if not a.skip_build: t["build_replication"] = sh(["scripts/build_replication.py"] + q, env)
+    t["replication"] = sh(["experiments/replication.py", a.mode], env)
+    t["replication_stats"] = sh(["analysis/replication_stats.py"], env)
     if a.mode == "full":
         t["leakage_audit"] = sh(["scripts/audit_leakage.py"], env)
         t["statistics"] = sh(["analysis/make_statistics.py"], env)
