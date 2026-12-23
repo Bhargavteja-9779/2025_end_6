@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 .venv/
 *.egg-info/
+Target_Journal_Submission/results/quick_run/

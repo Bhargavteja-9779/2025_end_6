@@ -1,0 +1,200 @@
+"""All manuscript figures (PNG 600 dpi + PDF) and the graphical abstract, generated from results files only."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+import numpy as np, pandas as pd, matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+from avopv.utils import PATHS
+
+R, F = PATHS["results"], PATHS["figures"]; os.makedirs(F, exist_ok=True)
+rd = lambda n: pd.read_csv(os.path.join(R, n))
+# fixed entity -> colour mapping (validated default categorical order; colour follows the method, never its rank)
+COL = {"AV-A": "#257de0", "AV-U": "#f47230", "B4-cusum": "#00b894", "B4-cusum-50k": "#f2a600", "B5-ewma": "#ee7fac",
+       "B3-pchart": "#008a17", "B7-CTM": "#6a4ce2", "B1-binom": "#ec4647", "B6-QT2-cusum": "#7a7a7a",
+       "B4-cusum-2k": "#00b894", "B5-ewma-2k": "#ee7fac"}
+NAME = {"AV-A": "AV-OPV, adaptive sampling", "AV-U": "AV-OPV, uniform sampling", "B4-cusum": "Bernoulli CUSUM (oracle horizon)",
+        "B4-cusum-50k": "Bernoulli CUSUM (50,000 design)", "B4-cusum-2k": "Bernoulli CUSUM (2,000 design)", "B5-ewma": "EWMA (oracle horizon)",
+        "B5-ewma-2k": "EWMA (2,000 design)", "B3-pchart": "p-chart / Bonferroni binomial", "B1-binom": "Periodic binomial test",
+        "B6-QT2-cusum": "Q/T\u00b2 CUSUM (label-free)", "B7-CTM": "Conformal test martingale (label-free)", "AV-A-DR": "AV-OPV, doubly robust"}
+TXT, TXT2, GRID = "#191919", "#666666", "#e6e6e6"
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": TXT2, "axes.labelcolor": TXT, "xtick.color": TXT2,
+                     "ytick.color": TXT2, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
+                     "grid.linewidth": 0.6, "axes.axisbelow": True, "legend.frameon": False, "lines.linewidth": 1.6, "savefig.dpi": 600})
+P0, ALPHA = 0.10, 0.05
+
+
+def save(fig, name):
+    fig.savefig(os.path.join(F, f"{name}.png"), bbox_inches="tight", facecolor="white")
+    fig.savefig(os.path.join(F, f"{name}.pdf"), bbox_inches="tight", facecolor="white"); plt.close(fig)
+
+
+def spread(ys, gap):
+    """Return label y-positions (same order) moved apart by at least `gap`, preserving order."""
+    o = np.argsort(ys); out = np.array(ys, float)[o]
+    for i in range(1, len(out)): out[i] = max(out[i], out[i - 1] + gap)
+    res = np.empty_like(out); res[o] = out; return res
+
+
+def refline(ax, y, label, horizontal=True):
+    (ax.axhline if horizontal else ax.axvline)(y, color=TXT2, lw=1.0, ls=(0, (6, 4)), zorder=1)
+
+
+# ------------------------------------------------------------------ Fig 1: workflow schematic
+def fig1():
+    fig, ax = plt.subplots(figsize=(7.2, 3.0)); ax.set_axis_off(); ax.set_xlim(0, 100); ax.set_ylim(0, 40)
+    fs = 6.6
+    boxes = [(0.5, 23, 17, 13, "Routine spectrum\n$x_t$ (every sample)"), (20.5, 23, 18, 13, "PLS prediction $\\hat y_t$;\nT\u00b2, Q, bagged\nspread"),
+             (41.5, 23, 18, 13, "Exceedance proxy $g_t$\n\u2192 sampling\nprobability $\\pi_t$"), (62.5, 23, 15, 13, "Reference\nanalysis with\nprobability $\\pi_t$"),
+             (80.5, 23, 19, 13, "Error indicator\n$E_t=1\\{|\\hat y_t-y_t|>\\lambda\\}$"),
+             (41.5, 2, 36, 14, "Betting e-process\n$W_t=W_{t-1}\\,\\{1+\\kappa_t(Z_t-p_0)\\}$, $W_0=1$\n$Z_t=S_tE_t/\\pi_t$, $\\kappa_t$ predictable"),
+             (80.5, 2, 19, 14, "Alarm as soon as\n$W_t\\geq 1/\\alpha$")]
+    for x, y, w, h, t in boxes:
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25,rounding_size=1.2", fc="#f3f7fd", ec="#257de0", lw=1))
+        ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=fs, color=TXT, linespacing=1.35)
+    arr = lambda a, b: ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=8, color=TXT2, lw=1))
+    arr((17.8, 29.5), (20.2, 29.5)); arr((38.8, 29.5), (41.2, 29.5)); arr((59.8, 29.5), (62.2, 29.5)); arr((77.8, 29.5), (80.2, 29.5))
+    arr((90, 22.6), (72, 16.4)); arr((77.8, 9), (80.2, 9)); arr((50.5, 22.6), (50.5, 16.4))
+    ax.text(0.5, 9, "H\u2080: P(|error| > \u03bb | past) \u2264 p\u2080 at every time\n"
+            "Guarantee: P(false alarm ever) \u2264 \u03b1\n(Ville's inequality), for any deployment\nlength and any proxy quality", fontsize=fs, color=TXT, va="center", linespacing=1.35)
+    save(fig, "fig1_workflow")
+
+
+# ------------------------------------------------------------------ Fig 2: validity
+def fig2():
+    v = rd("exp_validity_summary.csv"); v = v[v.null == "iid_boundary"]
+    order = ["AV-A", "AV-U", "B3-pchart", "B4-cusum", "B5-ewma", "B4-cusum-50k", "B1-binom"]
+    lp = rd("../tables/table_long_horizon.csv") if False else None
+    h = rd("exp_long_horizon_summary.csv")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw=dict(width_ratios=[1, 1.15]))
+    rng = np.random.default_rng(0)
+    for i, m in enumerate(order):
+        g = v[v.method == m]; y = np.full(len(g), i) + rng.uniform(-0.18, 0.18, len(g))
+        a.scatter(g.fa, y, s=14, color=COL[m], edgecolor="white", linewidth=0.6, zorder=3)
+        a.plot([g.fa.mean()] * 2, [i - 0.3, i + 0.3], color=TXT, lw=1.4, zorder=4)
+    a.set_yticks(range(len(order))); a.set_yticklabels([NAME[m] for m in order]); a.invert_yaxis()
+    a.axvline(ALPHA, color=TXT2, lw=1.0, ls=(0, (6, 4))); a.text(ALPHA + 0.004, len(order) - 0.45, "\u03b1 = 0.05", color=TXT2, ha="left", fontsize=7)
+    a.set_xlabel("False-alarm rate over 2,000 samples\n(21 units \u00d7 1,000 streams; bar = mean)"); a.set_title("a  Boundary null (p = p\u2080)", loc="left", fontsize=8.5, color=TXT)
+    a.grid(axis="y", visible=False)
+    hz = [2000, 5000, 10000, 20000]
+    lines = [("AV-A", "-"), ("AV-U", "-"), ("B4-cusum-2k", "--"), ("B5-ewma-2k", "--"), ("B3-pchart", "-"), ("B4-cusum-50k", "-")]
+    ends = []
+    for m, ls in lines:
+        g = h[(h.method == m)].groupby("horizon").fa.mean().reindex(hz)
+        b.plot(hz, g.values, color=COL[m], ls=ls, marker="o", ms=3.5, mec="white", mew=0.6); ends.append(g.values[-1])
+    for (m, _), y0, y1 in zip(lines, ends, spread(ends, 0.036)):
+        b.annotate(f"{NAME[m]} ({y0:.3f})", (hz[-1], y0), xytext=(21000, y1), textcoords="data", va="center", fontsize=6.3, color=TXT,
+                   arrowprops=dict(arrowstyle="-", color="#b0b0b0", lw=0.5) if abs(y1 - y0) > 0.005 else None)
+    b.axhline(ALPHA, color=TXT2, lw=1.0, ls=(0, (6, 4))); b.text(2000, ALPHA + 0.012, "\u03b1", color=TXT2, fontsize=7)
+    b.set_xscale("log"); b.set_xticks(hz); b.set_xticklabels(["2k", "5k", "10k", "20k"]); b.minorticks_off()
+    b.set_xlabel("Deployment length (samples)"); b.set_ylabel("Cumulative false-alarm rate (mean of 13 units)")
+    b.set_title("b  Long deployment, boundary null", loc="left", fontsize=8.5, color=TXT); b.set_xlim(1800, 20000)
+    b.set_ylim(0, 0.55)
+    save(fig, "fig2_validity")
+
+
+# ------------------------------------------------------------------ Fig 3: detection delay
+def fig3():
+    s = rd("exp_main_summary.csv"); sc = rd("scenarios.csv").set_index("unit")
+    harm = sc[sc.rate_tgt > P0].sort_values("rate_tgt").index.tolist()
+    ms = ["AV-A", "AV-U", "B4-cusum", "B4-cusum-50k"]
+    fig, ax = plt.subplots(figsize=(7.2, 4.4))
+    off = dict(zip(ms, np.linspace(-0.27, 0.27, len(ms))))
+    for m in ms:
+        g = s[s.method == m].set_index("scenario").reindex(harm)
+        ax.scatter(g.rmd, np.arange(len(harm)) + off[m], s=18, color=COL[m], edgecolor="white", linewidth=0.6, zorder=3, label=NAME[m])
+    ax.set_yticks(range(len(harm))); ax.set_yticklabels([f"{u}  (p\u2081 = {sc.loc[u, 'rate_tgt']:.2f})" for u in harm]); ax.invert_yaxis()
+    ax.set_xlabel("Restricted mean detection delay (samples after the change; 1,500 = not detected)"); ax.grid(axis="y", visible=False)
+    ax.legend(loc="lower right", fontsize=7, handletextpad=0.3); ax.set_xlim(0, 1550)
+    save(fig, "fig3_delay")
+
+
+# ------------------------------------------------------------------ Fig 4: specificity of label-free monitors
+def fig4():
+    s = rd("exp_main_summary.csv"); sc = rd("scenarios.csv").set_index("unit")
+    units = ["S01", "S11", "S02", "S03", "S13"]; ms = ["AV-A", "B4-cusum", "B6-QT2-cusum", "B7-CTM"]
+    fig, ax = plt.subplots(figsize=(7.2, 2.8)); w = 0.18
+    for j, m in enumerate(ms):
+        g = s[s.method == m].set_index("scenario").reindex(units)
+        anyal = g.fa_pre + (1 - g.fa_pre) * g.power.fillna(0)
+        x = np.arange(len(units)) + (j - 1.5) * w
+        ax.bar(x, anyal, width=w * 0.88, color=COL[m], label=NAME[m], zorder=3)
+        for xi, yi in zip(x, anyal):
+            if yi < 0.02: ax.text(xi, 0.012, f"{yi:.2f}", ha="center", va="bottom", fontsize=5.8, color=TXT2)
+    ax.set_xticks(range(len(units)))
+    ax.set_xticklabels([f"{u}\n{'benign' if sc.loc[u, 'rate_tgt'] <= P0 else 'harmful, near p\u2080'}\np\u2081 = {sc.loc[u, 'rate_tgt']:.3f}" for u in units], fontsize=7)
+    ax.set_ylabel("P(alarm within 2,000 samples)"); ax.set_ylim(0, 1.05); ax.grid(axis="x", visible=False)
+    ax.legend(ncol=2, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, 1.22))
+    save(fig, "fig4_specificity")
+
+
+# ------------------------------------------------------------------ Fig 5: when does adaptive sampling help
+def fig5():
+    lim = rd("exp_robustness_limit.csv"); b = rd("exp_budget_summary.csv")
+    fig, (a, c) = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw=dict(wspace=0.45))
+    piv = lim[lim.rate_tgt > lim.p0].pivot_table(index=["scenario", "lam_q"], columns="method", values="rmd").reset_index()
+    piv["ratio"] = piv["AV-A"] / piv["AV-U"]
+    for sc_, g in piv.groupby("scenario"):
+        a.plot(g.lam_q, g.ratio, color="#c9c9c9", lw=0.9, marker="o", ms=2.5, zorder=2)
+    med = piv.groupby("lam_q").ratio.median()
+    a.plot(med.index, med.values, color=COL["AV-A"], lw=2, marker="o", ms=4, mec="white", zorder=3)
+    a.annotate("median over scenarios", (med.index[-1], med.values[-1]), xytext=(-4, -12), textcoords="offset points", ha="right", fontsize=6.5, color=TXT)
+    a.axhline(1, color=TXT2, lw=1.0, ls=(0, (6, 4)))
+    a.set_xticks([0.90, 0.95, 0.99]); a.set_xticklabels(["0.90\n(p\u2080 = 0.20)", "0.95\n(p\u2080 = 0.10)", "0.99\n(p\u2080 = 0.02)"])
+    a.set_xlabel("Acceptance limit \u03bb = validation |error| quantile"); a.set_ylabel("Delay ratio adaptive / uniform\n(< 1: adaptive faster)")
+    a.set_title("a  Adaptive sampling vs uniform (b = 0.10)", loc="left", fontsize=8.5, color=TXT)
+    t = b.groupby(["b", "method"]).rmd.mean().unstack()
+    ms_ = ["AV-A", "AV-U", "B4-cusum", "B4-cusum-50k"]; ends = [t[m].iloc[-1] for m in ms_]
+    for m in ms_: c.plot(t.index, t[m], color=COL[m], marker="o", ms=3.5, mec="white", mew=0.6)
+    for m, y0, y1 in zip(ms_, ends, spread(ends, 34)):
+        c.annotate(NAME[m], (t.index[-1], y0), xytext=(0.215, y1), textcoords="data", va="center", fontsize=6.2, color=TXT)
+    c.set_xscale("log"); c.set_xticks([0.02, 0.05, 0.10, 0.20]); c.set_xticklabels(["2 %", "5 %", "10 %", "20 %"]); c.minorticks_off()
+    c.set_xlabel("Reference budget b (fraction of samples analysed)"); c.set_ylabel("Mean restricted delay (harmful units)")
+    c.set_title("b  Budget", loc="left", fontsize=8.5, color=TXT); c.set_xlim(0.018, 0.2)
+    save(fig, "fig5_adaptive_budget")
+
+
+# ------------------------------------------------------------------ Fig 6: error analysis
+def fig6():
+    e = rd("exp_error_analysis.csv"); e = e[e.proxy_auc.notna() & (e.rate_tgt < 0.95)]
+    fig, (a, c) = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw=dict(wspace=0.4))
+    a.scatter(e.proxy_auc, e.var_ratio_adaptive, s=22, color=COL["AV-A"], edgecolor="white", linewidth=0.6, zorder=3)
+    for r in e.itertuples(): a.annotate(r.unit, (r.proxy_auc, r.var_ratio_adaptive), xytext=(3, 2), textcoords="offset points", fontsize=6, color=TXT)
+    a.axhline(1, color=TXT2, lw=1.0, ls=(0, (6, 4)))
+    a.set_xlabel("Proxy discrimination on target (AUC of g for exceedance)"); a.set_ylabel("Variance ratio, adaptive / uniform IPW\n(< 1: adaptive more efficient)")
+    a.set_title("a  Proxy quality on the target domain", loc="left", fontsize=8.5, color=TXT)
+    c.scatter(e.bias_over_lambda.abs(), 1 - e.rate_after_bias_removal / e.rate_tgt, s=22, color=COL["AV-A"], edgecolor="white", linewidth=0.6, zorder=3)
+    near0 = [r.unit for r in e.itertuples() if abs(r.bias_over_lambda) < 0.05]
+    for r in e.itertuples():
+        if r.unit not in near0: c.annotate(r.unit, (abs(r.bias_over_lambda), 1 - r.rate_after_bias_removal / r.rate_tgt), xytext=(3, 2), textcoords="offset points", fontsize=6, color=TXT)
+    c.annotate(", ".join(near0), (0.03, 0.0), xytext=(0.08, -0.06), textcoords="data", fontsize=6, color=TXT)
+    c.set_xlabel("|Mean bias| / \u03bb on the target domain"); c.set_ylabel("Share of exceedances removed\nby subtracting the mean bias")
+    c.set_title("b  Bias-driven failures", loc="left", fontsize=8.5, color=TXT)
+    save(fig, "fig6_error_analysis")
+
+
+# ------------------------------------------------------------------ graphical abstract (1328 x 531 px minimum, w x h)
+def graphical_abstract():
+    lh = rd("../tables/table_long_horizon_pooled.csv") if os.path.exists(os.path.join(PATHS["tables"], "table_long_horizon_pooled.csv")) else None
+    fig = plt.figure(figsize=(13.28, 5.31), dpi=150); ax = fig.add_axes([0, 0, 1, 1]); ax.set_axis_off(); ax.set_xlim(0, 100); ax.set_ylim(0, 40)
+    ax.text(2, 36.5, "Anytime-valid ongoing performance verification of spectroscopic calibrations", fontsize=17, color=TXT, weight="bold", va="center")
+    items = [(2, "Every routine\nspectrum", "PLS prediction\n+ T\u00b2, Q, spread"), (27, "Reference analysis\nfor ~5 % of samples", "sampled with\nprobability \u03c0\u209c")]
+    for x, t1, t2 in items:
+        ax.add_patch(FancyBboxPatch((x, 18), 21, 12, boxstyle="round,pad=0.4,rounding_size=1.5", fc="#f3f7fd", ec="#257de0", lw=1.5))
+        ax.text(x + 10.5, 26, t1, ha="center", va="center", fontsize=12, color=TXT, weight="bold"); ax.text(x + 10.5, 21, t2, ha="center", va="center", fontsize=10, color=TXT2)
+    ax.add_patch(FancyBboxPatch((52, 18), 21, 12, boxstyle="round,pad=0.4,rounding_size=1.5", fc="#f3f7fd", ec="#257de0", lw=1.5))
+    ax.text(62.5, 26, "Betting e-process", ha="center", va="center", fontsize=12, color=TXT, weight="bold")
+    ax.text(62.5, 21, "alarm when W\u209c \u2265 1/\u03b1", ha="center", va="center", fontsize=10, color=TXT2)
+    for x in (23.5, 48.5, 73.5): ax.add_patch(FancyArrowPatch((x, 24), (x + 3, 24), arrowstyle="-|>", mutation_scale=18, color=TXT2, lw=1.5))
+    ax.text(77.5, 28, "P(false alarm ever) \u2264 \u03b1", fontsize=12, color=TXT, weight="bold", va="center")
+    ax.text(77.5, 24, "for any deployment length", fontsize=10.5, color=TXT2, va="center")
+    ax.text(77.5, 20.5, "tests a total-error limit \u03bb", fontsize=10.5, color=TXT2, va="center")
+    lh = pd.read_csv(os.path.join(PATHS["tables"], "table_long_horizon_pooled.csv")); q = lambda m: lh[(lh.method == m) & (lh.horizon == 20000)].fa_pooled.iloc[0]
+    msg = (f"21 calibration-transfer units (soil vis-NIR / MIR, tablets, corn) \u2022 in-control false-alarm rate after 20,000 samples: {100*q('AV-A'):.1f} % (\u03b1 = 5 %),\n"
+           f"versus {100*q('B4-cusum-2k'):.0f} % for a Bernoulli CUSUM designed for 2,000 samples \u2022 label-free Q/T\u00b2 and conformal monitors also alarm on benign shifts")
+    ax.text(2, 8, msg, fontsize=11, color=TXT, va="center")
+    fig.savefig(os.path.join(F, "graphical_abstract.png"), dpi=150, facecolor="white"); fig.savefig(os.path.join(F, "graphical_abstract.pdf"), facecolor="white"); plt.close(fig)
+
+
+if __name__ == "__main__":
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, graphical_abstract): f(); print("done", f.__name__)

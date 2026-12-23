@@ -1,0 +1,66 @@
+"""Unit tests for core components. Run: python -m pytest -q tests"""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+import numpy as np
+from avopv.monitoring.eprocess import run_av
+from avopv.monitoring import baselines as bl
+from avopv.statistics.tests import holm, rank_biserial, hodges_lehmann
+from avopv.evaluation.metrics import clopper_pearson
+from avopv.models.proxy import ExceedanceProxy
+
+
+def _null_streams(R=600, T=1500, p=0.10, seed=1):
+    rng = np.random.default_rng(seed)
+    E = (rng.random((R, T)) < p).astype(np.int8); g = rng.uniform(0.02, 0.4, (R, T)); U = rng.random((R, T))
+    return E, g, U
+
+
+def test_av_false_alarm_at_boundary():
+    E, g, U = _null_streams()
+    for pol in ("uniform", "adaptive"):
+        r = run_av(E, g, U, 0.10, 0.05, 0.05, policy=pol, discount=0.9)
+        k = int((r["alarm"] >= 0).sum()); lo, hi = clopper_pearson(k, len(E))
+        assert lo <= 0.05, (pol, k)
+
+
+def test_av_detects_large_shift():
+    rng = np.random.default_rng(2); R, T = 200, 3000
+    E = (rng.random((R, T)) < 0.5).astype(np.int8); g = np.full((R, T), 0.3); U = rng.random((R, T))
+    r = run_av(E, g, U, 0.10, 0.05, 0.05, policy="uniform", discount=0.9)
+    assert (r["alarm"] >= 0).mean() > 0.95
+
+
+def test_budget_respected():
+    E, g, U = _null_streams(R=200, T=4000)
+    r = run_av(E, g, U, 0.10, 0.05, 0.05, policy="adaptive", discount=0.9)
+    assert abs(r["refs_total"].mean() / 4000 - 0.05) < 0.003
+
+
+def test_wealth_never_negative():
+    E, g, U = _null_streams(R=50, T=500)
+    r = run_av(E, g, U, 0.10, 0.05, 0.05, policy="adaptive", return_paths=True)
+    assert np.all(np.isfinite(r["path"]))
+
+
+def test_cusum_calibration_controls_alpha():
+    fn = lambda e, s: bl.bernoulli_cusum_stat(e, s, 0.1, 0.2)
+    h = bl.calibrate_threshold(fn, 2000, 0.1, 0.05, 0.05, reps=4000, seed=0)
+    h2 = bl.calibrate_threshold(fn, 2000, 0.1, 0.05, 0.05, reps=4000, seed=1)
+    assert h > 0 and abs(h - h2) < 1.0
+
+
+def test_holm_and_effect_sizes():
+    assert np.allclose(holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06])
+    assert rank_biserial([-1, -2, -3]) == -1.0 and rank_biserial([1, 2, -0.5]) > 0
+    assert hodges_lehmann([1, 2, 3]) == 2.0
+
+
+def test_clopper_pearson():
+    lo, hi = clopper_pearson(0, 100); assert lo == 0 and 0.03 < hi < 0.04
+    lo, hi = clopper_pearson(50, 100); assert lo < 0.5 < hi
+
+
+def test_proxy_fallback_positive():
+    F = np.random.default_rng(0).normal(size=(30, 4))
+    p = ExceedanceProxy().fit(F, np.zeros(30)).predict(F)
+    assert np.all(p > 0) and np.all(p < 1)

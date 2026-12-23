@@ -3,10 +3,12 @@ import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))           # .../code
 SUB = os.path.abspath(os.path.join(ROOT, ".."))                                          # .../Target_Journal_Submission
-PATHS = {k: os.path.join(SUB, k) for k in ["results", "figures", "tables", "supplementary"]}
+_OUT = os.environ.get("AVOPV_OUTPUT_ROOT", SUB)   # quick mode writes under results/quick_run/ so full results are never overwritten
+PATHS = {k: os.path.join(_OUT, k) for k in ["results", "figures", "tables"]}
+PATHS["supplementary"] = os.path.join(SUB, "supplementary")
 PATHS["raw"] = os.path.join(ROOT, "data", "raw")
 PATHS["processed"] = os.path.join(ROOT, "data", "processed")
-PATHS["logs"] = os.path.join(SUB, "results", "experiment_logs")
+PATHS["logs"] = os.path.join(PATHS["results"], "experiment_logs")
 
 
 def ensure_dirs():
