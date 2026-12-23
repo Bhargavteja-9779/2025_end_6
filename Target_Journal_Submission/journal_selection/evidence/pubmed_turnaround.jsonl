@@ -1,0 +1,30 @@
+{"journal": "J Am Med Inform Assoc", "n_ids": 336, "n_with_history": 328, "median_days": 118.0, "p25": 85, "p75": 159, "frac_le_60": 0.137, "frac_le_72": 0.171}
+{"journal": "Bioinformatics", "n_ids": 400, "n_with_history": 400, "median_days": 157.5, "p25": 126, "p75": 205, "frac_le_60": 0.005, "frac_le_72": 0.013}
+{"journal": "Brief Bioinform", "n_ids": 400, "n_with_history": 399, "median_days": 130, "p25": 91, "p75": 176, "frac_le_60": 0.065, "frac_le_72": 0.115}
+{"journal": "Gigascience", "n_ids": 116, "n_with_history": 110, "median_days": 197.5, "p25": 132, "p75": 247, "frac_le_60": 0.091, "frac_le_72": 0.118}
+{"journal": "NAR Genom Bioinform", "n_ids": 267, "n_with_history": 265, "median_days": 152, "p25": 114, "p75": 199, "frac_le_60": 0.038, "frac_le_72": 0.068}
+{"journal": "Eur Heart J Digit Health", "n_ids": 259, "n_with_history": 257, "median_days": 118, "p25": 89, "p75": 158, "frac_le_60": 0.047, "frac_le_72": 0.109}
+{"journal": "JAMIA Open", "n_ids": 326, "n_with_history": 321, "median_days": 152, "p25": 84, "p75": 239, "frac_le_60": 0.093, "frac_le_72": 0.184}
+{"journal": "Comput Biol Med", "n_ids": 400, "n_with_history": 350, "median_days": 123.0, "p25": 79, "p75": 188, "frac_le_60": 0.12, "frac_le_72": 0.203}
+{"journal": "Artif Intell Med", "n_ids": 239, "n_with_history": 239, "median_days": 277, "p25": 169, "p75": 376, "frac_le_60": 0.004, "frac_le_72": 0.004}
+{"journal": "Comput Methods Programs Biomed", "n_ids": 400, "n_with_history": 400, "median_days": 189.5, "p25": 139, "p75": 250, "frac_le_60": 0.007, "frac_le_72": 0.03}
+{"journal": "Biomed Signal Process Control", "n_ids": 10, "n_with_history": 0}
+{"journal": "J Biomed Inform", "n_ids": 247, "n_with_history": 247, "median_days": 148, "p25": 113, "p75": 186, "frac_le_60": 0.012, "frac_le_72": 0.028}
+{"journal": "Int J Med Inform", "n_ids": 400, "n_with_history": 400, "median_days": 92.5, "p25": 58, "p75": 151, "frac_le_60": 0.26, "frac_le_72": 0.355}
+{"journal": "Med Image Anal", "n_ids": 400, "n_with_history": 399, "median_days": 232, "p25": 169, "p75": 315, "frac_le_60": 0.0, "frac_le_72": 0.003}
+{"journal": "IEEE J Biomed Health Inform", "n_ids": 400, "n_with_history": 0}
+{"journal": "IEEE Trans Biomed Eng", "n_ids": 400, "n_with_history": 0}
+{"journal": "Sci Rep", "n_ids": 400, "n_with_history": 373, "median_days": 142, "p25": 96, "p75": 215, "frac_le_60": 0.075, "frac_le_72": 0.123}
+{"journal": "NPJ Digit Med", "n_ids": 400, "n_with_history": 400, "median_days": 195.0, "p25": 136, "p75": 264, "frac_le_60": 0.007, "frac_le_72": 0.022}
+{"journal": "BMC Med Inform Decis Mak", "n_ids": 400, "n_with_history": 399, "median_days": 167, "p25": 104, "p75": 329, "frac_le_60": 0.055, "frac_le_72": 0.098}
+{"journal": "BioData Min", "n_ids": 132, "n_with_history": 132, "median_days": 104.0, "p25": 71, "p75": 147, "frac_le_60": 0.167, "frac_le_72": 0.258}
+{"journal": "J Cheminform", "n_ids": 289, "n_with_history": 288, "median_days": 135.5, "p25": 107, "p75": 174, "frac_le_60": 0.021, "frac_le_72": 0.049}
+{"journal": "Commun Med (Lond)", "n_ids": 400, "n_with_history": 400, "median_days": 260.0, "p25": 199, "p75": 351, "frac_le_60": 0.007, "frac_le_72": 0.013}
+{"journal": "Stat Med", "n_ids": 400, "n_with_history": 400, "median_days": 280.0, "p25": 215, "p75": 372, "frac_le_60": 0.007, "frac_le_72": 0.013}
+{"journal": "Patterns (N Y)", "n_ids": 119, "n_with_history": 118, "median_days": 166.5, "p25": 127, "p75": 208, "frac_le_60": 0.017, "frac_le_72": 0.025}
+{"journal": "Lancet Digit Health", "n_ids": 124, "n_with_history": 124, "median_days": 251.5, "p25": 56, "p75": 385, "frac_le_60": 0.258, "frac_le_72": 0.266}
+{"journal": "Physiol Meas", "n_ids": 260, "n_with_history": 244, "median_days": 127.0, "p25": 98, "p75": 168, "frac_le_60": 0.057, "frac_le_72": 0.107}
+{"journal": "Comput Med Imaging Graph", "n_ids": 294, "n_with_history": 294, "median_days": 153.0, "p25": 107, "p75": 210, "frac_le_60": 0.048, "frac_le_72": 0.071}
+{"journal": "Neural Netw", "n_ids": 400, "n_with_history": 400, "median_days": 221.0, "p25": 168, "p75": 291, "frac_le_60": 0.003, "frac_le_72": 0.005}
+{"journal": "Health Inf Sci Syst", "n_ids": 165, "n_with_history": 165, "median_days": 172, "p25": 98, "p75": 288, "frac_le_60": 0.085, "frac_le_72": 0.109}
+{"journal": "J Imaging Inform Med", "n_ids": 400, "n_with_history": 399, "median_days": 96, "p25": 71, "p75": 121, "frac_le_60": 0.148, "frac_le_72": 0.276}

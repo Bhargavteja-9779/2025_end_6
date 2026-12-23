@@ -1,0 +1,98 @@
+{
+ "Anal Chim Acta": {
+  "n_topic_papers": 106,
+  "n_with_history": 106,
+  "median_days": 86.0,
+  "p25": 60,
+  "p75": 122,
+  "frac_le_60": 0.255,
+  "frac_le_72": 0.377,
+  "abstract_section_labels(top)": [
+   [
+    "RESULTS",
+    81
+   ],
+   [
+    "BACKGROUND",
+    81
+   ],
+   [
+    "SIGNIFICANCE",
+    74
+   ],
+   [
+    "<unlabelled>",
+    25
+   ],
+   [
+    "SIGNIFICANCE AND NOVELTY",
+    6
+   ]
+  ],
+  "n_with_abstract": 106,
+  "example_titles": [
+   "Sub-ppb-level rapid cesium detection for emergency response to nuclear accidents by a portable LIBS.",
+   "An evaluation of lean chemometric methods for late-phase pharmaceutical development and manufacturing - Prediction performance.",
+   "Integrating plasma SERS molecular fingerprints with clinical tumor markers for pulmonary nodule classification.",
+   "Using tabular foundation models for robust calibration of near-infrared chemical sensing data.",
+   "Consensus Projection PLS: a single-step latent-variable framework for multicomponent detection and semi-quantitative screening.",
+   "AI-enabled in situ spectroscopy for real-time tracking and predictive risk warning of corrosion-induced particulates in sustainable operation molten salt reactors.",
+   "Calibration set reduction by iterative alternating reduction of predictive variables and calibration samples subsets.",
+   "Chemically guided ROIMCR optimization for reliable LC-HRMS non-target screening of wastewater.",
+   "Towards cross-instrument LIBS calibration for rare earth element analysis.",
+   "Simultaneous dynamic spectrophotometric determination of coexisting rare earth elements in acidic chloride media using response-specific multivariate calibration.",
+   "Eutectogel-based thin film microextraction coupled with UPLC-PDA for selective detection of diflufenican.",
+   "A comparison of PCA, ASCA, and vASCA for enhancing the interpretability of biological Raman spectroscopy."
+  ]
+ },
+ "Talanta": {
+  "n_topic_papers": 147,
+  "n_with_history": 147,
+  "median_days": 74,
+  "p25": 54,
+  "p75": 105,
+  "frac_le_60": 0.299,
+  "frac_le_72": 0.469,
+  "abstract_section_labels(top)": [
+   [
+    "<unlabelled>",
+    143
+   ],
+   [
+    "RESULTS",
+    4
+   ],
+   [
+    "SIGNIFICANCE",
+    3
+   ],
+   [
+    "BACKGROUND",
+    3
+   ],
+   [
+    "BACKGROUND & AIMS",
+    1
+   ],
+   [
+    "CONCLUSION",
+    1
+   ]
+  ],
+  "n_with_abstract": 147,
+  "example_titles": [
+   "To SIMCA or not to SIMCA: a critical comparison of class modeling and soft discriminant methods for food authentication.",
+   "Substrate-decoupled extended multiplicative signal correction for enhanced chemometric analysis of single-particle FTIR spectra.",
+   "Magnetic-field-driven enhancement of 2,4-dichlorophenol sensing with DES-modified CoFe",
+   "Advances toward high-throughput and accurate mosquito age prediction using surface-enhanced Raman spectroscopy (SERS) and artificial neural networks (ANNs).",
+   "Group-conformal calibration of near-infrared prediction intervals for new seasons, instruments and regions using PLS diagnostics.",
+   "Enrichment characteristics and hyperspectral quantitative retrieval of lithium and rare earth element concentrations in coal.",
+   "Improved SERS detection of tetrahydrocannabinol using 4-aminophenol derivatization and machine learning.",
+   "Chemical discrimination of wild and cultivated Dendrobium devonianum by ATR-FTIR spectroscopy and machine learning with targeted metabolomic analysis.",
+   "Online rapid detection of biomass in avilamycin fermentation process based on near-infrared spectroscopy technology.",
+   "Content of free amino acids and biogenic amines during the maturation of Cas\u00edn cheese: Feasibility of using VIS-NIRS spectroscopy for their quantification.",
+   "Integrated GC-MS, LC-MS/MS and FTIR-deep-learning analysis for chemical differentiation and rapid discrimination of four porcini mushroom species.",
+   "Comparative machine learning-assisted terahertz and ultraviolet-visible spectroscopy for rapid authentication and quantitative assessment of adulteration levels in Chinese medicinal herbs."
+  ]
+ }
+}

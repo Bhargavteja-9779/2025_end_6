@@ -1,0 +1,30 @@
+{"journal": "Sci Total Environ", "n_ids": 400, "n_with_history": 238, "median_days": 143.0, "p25": 96, "p75": 190, "frac_le_60": 0.071, "frac_le_72": 0.113}
+{"journal": "Water Res", "n_ids": 400, "n_with_history": 400, "median_days": 90.0, "p25": 69, "p75": 115, "frac_le_60": 0.155, "frac_le_72": 0.268}
+{"journal": "J Hazard Mater", "n_ids": 400, "n_with_history": 400, "median_days": 108.5, "p25": 85, "p75": 138, "frac_le_60": 0.052, "frac_le_72": 0.128}
+{"journal": "Environ Res", "n_ids": 400, "n_with_history": 377, "median_days": 87, "p25": 69, "p75": 118, "frac_le_60": 0.167, "frac_le_72": 0.297}
+{"journal": "J Environ Manage", "n_ids": 400, "n_with_history": 395, "median_days": 128, "p25": 86, "p75": 185, "frac_le_60": 0.101, "frac_le_72": 0.165}
+{"journal": "Environ Sci Technol", "n_ids": 400, "n_with_history": 393, "median_days": 129, "p25": 101, "p75": 168, "frac_le_60": 0.069, "frac_le_72": 0.089}
+{"journal": "Environ Int", "n_ids": 400, "n_with_history": 399, "median_days": 115, "p25": 89, "p75": 145, "frac_le_60": 0.038, "frac_le_72": 0.098}
+{"journal": "Environ Pollut", "n_ids": 400, "n_with_history": 399, "median_days": 95, "p25": 74, "p75": 130, "frac_le_60": 0.113, "frac_le_72": 0.238}
+{"journal": "Comput Struct Biotechnol J", "n_ids": 400, "n_with_history": 398, "median_days": 91.0, "p25": 62, "p75": 120, "frac_le_60": 0.231, "frac_le_72": 0.352}
+{"journal": "iScience", "n_ids": 400, "n_with_history": 400, "median_days": 203.5, "p25": 137, "p75": 287, "frac_le_60": 0.028, "frac_le_72": 0.033}
+{"journal": "Heliyon", "n_ids": 400, "n_with_history": 9, "median_days": 444, "p25": 352, "p75": 577, "frac_le_60": 0.0, "frac_le_72": 0.0}
+{"journal": "Bioinform Adv", "n_ids": 400, "n_with_history": 399, "median_days": 126, "p25": 94, "p75": 158, "frac_le_60": 0.108, "frac_le_72": 0.143}
+{"journal": "Ecotoxicol Environ Saf", "n_ids": 400, "n_with_history": 398, "median_days": 129.0, "p25": 94, "p75": 178, "frac_le_60": 0.048, "frac_le_72": 0.098}
+{"journal": "Chemosphere", "n_ids": 400, "n_with_history": 376, "median_days": 99.0, "p25": 73, "p75": 132, "frac_le_60": 0.144, "frac_le_72": 0.239}
+{"journal": "Comput Biol Chem", "n_ids": 400, "n_with_history": 399, "median_days": 95, "p25": 68, "p75": 136, "frac_le_60": 0.178, "frac_le_72": 0.293}
+{"journal": "Methods", "n_ids": 208, "n_with_history": 207, "median_days": 90, "p25": 61, "p75": 125, "frac_le_60": 0.237, "frac_le_72": 0.367}
+{"journal": "Anal Chim Acta", "n_ids": 400, "n_with_history": 400, "median_days": 64.5, "p25": 47, "p75": 86, "frac_le_60": 0.445, "frac_le_72": 0.623}
+{"journal": "Talanta", "n_ids": 400, "n_with_history": 400, "median_days": 71.0, "p25": 53, "p75": 101, "frac_le_60": 0.345, "frac_le_72": 0.507}
+{"journal": "Food Chem", "n_ids": 400, "n_with_history": 400, "median_days": 188.5, "p25": 142, "p75": 239, "frac_le_60": 0.005, "frac_le_72": 0.007}
+{"journal": "Bioresour Technol", "n_ids": 400, "n_with_history": 399, "median_days": 77, "p25": 58, "p75": 100, "frac_le_60": 0.271, "frac_le_72": 0.426}
+{"journal": "Int J Biol Macromol", "n_ids": 400, "n_with_history": 395, "median_days": 116, "p25": 87, "p75": 170, "frac_le_60": 0.051, "frac_le_72": 0.139}
+{"journal": "Ultrason Sonochem", "n_ids": 400, "n_with_history": 396, "median_days": 78.0, "p25": 57, "p75": 113, "frac_le_60": 0.295, "frac_le_72": 0.437}
+{"journal": "J Adv Res", "n_ids": 400, "n_with_history": 399, "median_days": 179, "p25": 128, "p75": 240, "frac_le_60": 0.015, "frac_le_72": 0.025}
+{"journal": "Front Public Health", "n_ids": 400, "n_with_history": 400, "median_days": 68.0, "p25": 48, "p75": 98, "frac_le_60": 0.41, "frac_le_72": 0.542}
+{"journal": "Accid Anal Prev", "n_ids": 400, "n_with_history": 400, "median_days": 154.5, "p25": 116, "p75": 194, "frac_le_60": 0.025, "frac_le_72": 0.058}
+{"journal": "Waste Manag", "n_ids": 400, "n_with_history": 400, "median_days": 110.5, "p25": 78, "p75": 159, "frac_le_60": 0.128, "frac_le_72": 0.207}
+{"journal": "Ecol Indic", "n_ids": 5, "n_with_history": 2, "median_days": 157.0, "p25": 62, "p75": 62, "frac_le_60": 0.0, "frac_le_72": 0.5}
+{"journal": "Comput Methods Biomech Biomed Engin", "n_ids": 400, "n_with_history": 0}
+{"journal": "Brief Funct Genomics", "n_ids": 14, "n_with_history": 12, "median_days": 165.0, "p25": 114, "p75": 203, "frac_le_60": 0.083, "frac_le_72": 0.083}
+{"journal": "Database (Oxford)", "n_ids": 80, "n_with_history": 80, "median_days": 167.0, "p25": 130, "p75": 225, "frac_le_60": 0.013, "frac_le_72": 0.013}

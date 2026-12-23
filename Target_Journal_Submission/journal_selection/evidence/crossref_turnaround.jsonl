@@ -1,0 +1,16 @@
+{"journal": "Complex&IntellSyst", "n": 400, "n_hist": 397, "median_days": 143, "p25": 99, "p75": 216, "frac_le_60": 0.035, "frac_le_72": 0.071}
+{"journal": "AIReview", "n": 400, "n_hist": 319, "median_days": 189, "p25": 139, "p75": 264, "frac_le_60": 0.031, "frac_le_72": 0.034}
+{"journal": "AppliedIntell", "n": 400, "n_hist": 331, "median_days": 238, "p25": 173, "p75": 318, "frac_le_60": 0.012, "frac_le_72": 0.027}
+{"journal": "NeuralComputApplic", "n": 400, "n_hist": 394, "median_days": 258.0, "p25": 166, "p75": 366, "frac_le_60": 0.008, "frac_le_72": 0.015}
+{"journal": "JBigData", "n": 400, "n_hist": 396, "median_days": 230.5, "p25": 163, "p75": 342, "frac_le_60": 0.01, "frac_le_72": 0.018}
+{"journal": "MachineLearning", "n": 385, "n_hist": 377, "median_days": 202, "p25": 151, "p75": 309, "frac_le_60": 0.024, "frac_le_72": 0.045}
+{"journal": "DMKD", "n": 177, "n_hist": 173, "median_days": 258, "p25": 153, "p75": 382, "frac_le_60": 0.064, "frac_le_72": 0.075}
+{"journal": "JIntellManuf", "n": 400, "n_hist": 396, "median_days": 159.5, "p25": 121, "p75": 217, "frac_le_60": 0.033, "frac_le_72": 0.066}
+{"journal": "CognitiveComput", "n": 193, "n_hist": 193, "median_days": 269, "p25": 171, "p75": 411, "frac_le_60": 0.031, "frac_le_72": 0.057}
+{"journal": "PrecisionAgric", "n": 226, "n_hist": 205, "median_days": 171, "p25": 126, "p75": 245, "frac_le_60": 0.039, "frac_le_72": 0.059}
+{"journal": "AnalBioanalChem", "n": 400, "n_hist": 382, "median_days": 67.0, "p25": 50, "p75": 91, "frac_le_60": 0.395, "frac_le_72": 0.581}
+{"journal": "JCheminform", "n": 316, "n_hist": 306, "median_days": 137.0, "p25": 107, "p75": 175, "frac_le_60": 0.023, "frac_le_72": 0.052}
+{"journal": "IJMLC", "n": 400, "n_hist": 400, "median_days": 280.0, "p25": 231, "p75": 310, "frac_le_60": 0.005, "frac_le_72": 0.005}
+{"journal": "EarthSciInform", "n": 393, "n_hist": 386, "median_days": 124.5, "p25": 95, "p75": 176, "frac_le_60": 0.034, "frac_le_72": 0.109}
+{"journal": "SERRA", "n": 389, "n_hist": 338, "median_days": 149.5, "p25": 98, "p75": 219, "frac_le_60": 0.056, "frac_le_72": 0.112}
+{"journal": "NpjComputMater", "n": 400, "n_hist": 394, "median_days": 133.0, "p25": 94, "p75": 188, "frac_le_60": 0.051, "frac_le_72": 0.086}

@@ -1,0 +1,22 @@
+{"journal": "Spectrochim Acta A Mol Biomol Spectrosc", "n_ids": 400, "n_with_history": 400, "median_days": 76.0, "p25": 57, "p75": 109, "frac_le_60": 0.305, "frac_le_72": 0.465}
+{"journal": "Anal Chem", "n_ids": 400, "n_with_history": 400, "median_days": 108.5, "p25": 78, "p75": 139, "frac_le_60": 0.133, "frac_le_72": 0.22}
+{"journal": "Analyst", "n_ids": 400, "n_with_history": 0}
+{"journal": "Biosens Bioelectron", "n_ids": 400, "n_with_history": 400, "median_days": 85.0, "p25": 62, "p75": 114, "frac_le_60": 0.245, "frac_le_72": 0.347}
+{"journal": "Anal Bioanal Chem", "n_ids": 400, "n_with_history": 398, "median_days": 70.0, "p25": 51, "p75": 97, "frac_le_60": 0.367, "frac_le_72": 0.543}
+{"journal": "Food Res Int", "n_ids": 400, "n_with_history": 400, "median_days": 99.0, "p25": 68, "p75": 139, "frac_le_60": 0.185, "frac_le_72": 0.29}
+{"journal": "J Pharm Biomed Anal", "n_ids": 400, "n_with_history": 400, "median_days": 82.0, "p25": 66, "p75": 110, "frac_le_60": 0.168, "frac_le_72": 0.347}
+{"journal": "Anal Methods", "n_ids": 400, "n_with_history": 0}
+{"journal": "Food Chem X", "n_ids": 400, "n_with_history": 400, "median_days": 108.0, "p25": 71, "p75": 144, "frac_le_60": 0.163, "frac_le_72": 0.258}
+{"journal": "Meat Sci", "n_ids": 281, "n_with_history": 281, "median_days": 118, "p25": 91, "p75": 162, "frac_le_60": 0.053, "frac_le_72": 0.117}
+{"journal": "Microchem J", "n_ids": 2, "n_with_history": 0}
+{"journal": "Postharvest Biol Technol", "n_ids": 0, "n_with_history": 0}
+{"journal": "Sens Actuators B Chem", "n_ids": 22, "n_with_history": 0}
+{"journal": "Chemometr Intell Lab Syst", "n_ids": 1, "n_with_history": 0}
+{"journal": "J Chromatogr A", "n_ids": 400, "n_with_history": 400, "median_days": 64.0, "p25": 48, "p75": 85, "frac_le_60": 0.443, "frac_le_72": 0.603}
+{"journal": "Anal Chim Acta", "n_ids": 400, "n_with_history": 400, "median_days": 64.5, "p25": 47, "p75": 86, "frac_le_60": 0.445, "frac_le_72": 0.623}
+{"journal": "Talanta", "n_ids": 400, "n_with_history": 400, "median_days": 71.0, "p25": 53, "p75": 101, "frac_le_60": 0.345, "frac_le_72": 0.507}
+{"journal": "Spectrochim Acta B", "n_ids": 0, "n_with_history": 0}
+{"journal": "J Agric Food Chem", "n_ids": 400, "n_with_history": 400, "median_days": 111.0, "p25": 84, "p75": 148, "frac_le_60": 0.098, "frac_le_72": 0.147}
+{"journal": "Plant Methods", "n_ids": 181, "n_with_history": 181, "median_days": 97, "p25": 72, "p75": 147, "frac_le_60": 0.144, "frac_le_72": 0.26}
+{"journal": "Plant Phenomics", "n_ids": 173, "n_with_history": 173, "median_days": 141, "p25": 106, "p75": 176, "frac_le_60": 0.035, "frac_le_72": 0.069}
+{"journal": "Comput Electron Agric", "n_ids": 1, "n_with_history": 0}
