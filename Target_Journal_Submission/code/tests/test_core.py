@@ -64,3 +64,16 @@ def test_proxy_fallback_positive():
     F = np.random.default_rng(0).normal(size=(30, 4))
     p = ExceedanceProxy().fit(F, np.zeros(30)).predict(F)
     assert np.all(p > 0) and np.all(p < 1)
+
+
+def test_review_stage_monitors_valid_at_boundary():
+    from avopv.monitoring import baselines as bl, eprocess as ep
+    rng = np.random.default_rng(7); R, T, p0 = 3000, 1500, 0.10
+    E = (rng.random((R, T)) < p0).astype(np.int8); U = rng.random((R, T))
+    lab = ep.run_av_labelled(E, U, p0, 0.05, 0.05); pr = bl.run_pr_tracking(E, U, 0.05, p0, 0.05)
+    assert np.mean(lab["alarm"] >= 0) <= 0.05 and np.mean(pr["alarm"] >= 0) <= 0.05
+
+
+def test_cmeb_mixture_normalised():
+    from avopv.monitoring import baselines as bl
+    assert abs(bl._log_gamma_exp_mixture(np.array([0.0]), np.array([0.0]), 2.5)[0]) < 1e-9

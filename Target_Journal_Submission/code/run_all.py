@@ -27,6 +27,7 @@ def main():
     t["synthetic_design"] = sh(["experiments/exp_design_synthetic.py"] + q, env)
     t["synthetic_horizon"] = sh(["experiments/exp_horizon_synthetic.py"] + q, env)
     t["experiments"] = sh(["experiments/experiments.py", a.mode], env)
+    t["review_experiments"] = sh(["experiments/review_additions.py", a.mode], env)   # exploratory, DEVIATIONS D10-D14
     if a.mode == "full":
         t["leakage_audit"] = sh(["scripts/audit_leakage.py"], env)
         t["statistics"] = sh(["analysis/make_statistics.py"], env)

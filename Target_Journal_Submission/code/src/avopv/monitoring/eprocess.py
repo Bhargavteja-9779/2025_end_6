@@ -104,3 +104,25 @@ def run_av_shared(E, g_est, g_sample, U, p0, alpha, b, **kw):
     if est == "ipw":
         return run_av(E, g_sample, U, p0, alpha, b, **kw)
     raise NotImplementedError("shared sampling implemented for the IPW estimator")
+
+
+def run_av_labelled(E, U, p0, alpha, b, discount=0.90, bet_clip=0.5, mark=None):
+    """Review-stage variant AV-U-lab (DEVIATIONS.md D11): with uniform sampling the referenced samples are an
+    unbiased subsequence, so the bet can be placed on the referenced indicators only: W = prod over referenced s of
+    (1 + kappa_s (E_s - p0)). Discounted aGRAPA with per-reference discount gamma. The information-theoretic rate
+    per reference rises from p1 log(p1/p0) - p1 + p0 (IPW on all samples) to KL(Bern(p1) || Bern(p0)).
+    Not valid for adaptive (covariate-dependent) sampling."""
+    R, T = E.shape; S = U < b
+    w0 = np.ones(R); m1 = np.full(R, p0); m2 = np.full(R, p0 * p0 + p0 * (1 - p0))
+    logW = np.zeros(R); alarm = np.full(R, -1); refs = np.full(R, -1); spent = np.zeros(R); spent_mark = np.zeros(R)
+    for t in range(T):
+        s = S[:, t]; spent += s
+        if s.any():
+            x = E[:, t].astype(float)
+            mu = m1 / w0; var = np.maximum(m2 / w0 - mu * mu, 1e-12); d = mu - p0
+            kap = np.clip(d / (var + d * d), 0.0, bet_clip / p0)
+            logW = np.where(s, logW + np.log1p(kap * (x - p0)), logW)
+            w0 = np.where(s, discount * w0 + 1, w0); m1 = np.where(s, discount * m1 + x, m1); m2 = np.where(s, discount * m2 + x * x, m2)
+            new = (alarm < 0) & (logW >= np.log(1 / alpha)); alarm[new] = t; refs[new] = spent[new]
+        if mark is not None and t == mark: spent_mark = spent.copy()
+    return {"alarm": alarm, "refs_at_alarm": refs, "refs_total": spent, "refs_mark": spent_mark}

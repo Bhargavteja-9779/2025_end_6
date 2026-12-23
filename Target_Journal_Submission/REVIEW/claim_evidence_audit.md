@@ -1,6 +1,6 @@
 # Claim–evidence audit
 
-Every quantitative statement in the manuscript is a placeholder filled from `results/manuscript_numbers.json` (741 values), which `code/analysis/manuscript_numbers.py` derives from the result files. The build fails if a placeholder has no value. The table maps the main claims to their evidence.
+Every quantitative statement in the manuscript is a placeholder filled from `results/manuscript_numbers.json` (1173 values), which `code/analysis/manuscript_numbers.py` derives from the result files. The build fails if a placeholder has no value. The table maps the main claims to their evidence.
 
 | Claim | Evidence file | Value | Verdict |
 |---|---|---|---|
@@ -22,5 +22,14 @@ Every quantitative statement in the manuscript is a placeholder filled from `res
 | 16 µs/sample, 8 stored numbers | results/exp_compute.csv | us_* / state_AVA | Supported (hardware in run_info) |
 | No leakage | results/leakage_audit.json | 0 site overlaps, 0 near-duplicates | Supported |
 | Novelty: no prior method for chemometric OPV | supplementary/literature/literature_matrix.md (22 works, search log) | — | Hedged ('to our knowledge'); building blocks credited |
+| AV-A advantage over B4-50k depends on γ (review stage) | tables/table_x_prereg_gamma.csv | γ 0.98: 6/10, Holm p 0.233 | Reported as a negative sensitivity result |
+| AV-U-lab faster than B4-50k and B9 | tables/table_x_new_methods.csv | 19/19 and 19/19; γ 0.98: 17/19 | Supported; exploratory (post hoc) |
+| AV-U-lab valid | tables/table_x_validity.csv | 0.50 % (2k), 3.54 % (20k) | Supported; also a theorem |
+| B8 bias chart faster but non-specific | table_x_new_methods, table_x_specificity, table_x_validity, table_x_temporal_pooled | RMD 323; S11 0.77; 20k 50.23 % | Supported |
+| Real chronological order: label-free monitors alarm in most windows | tables/table_x_temporal_pooled.csv | Q/T² 100.0 %, CTM 67.4 %, AV-A 0.8 % | Supported (overlapping windows; descriptive) |
+| Planning rule 2–4 × bound | tables/table_x_planning.csv; supplementary/planning_bound.md | AV-U-lab 1.7–3.6, AV-U 2.1–4.4 | Supported for 0.2 ≤ p1 ≤ 0.8 (synthetic) |
+| Information bounds | supplementary/planning_bound.md (derivation) | — | Standard Wald/Lorden argument; first-order |
 
 Claims removed or weakened during review: 'several tens of thousands' → 'between 10,000 and 50,000' (round 9); 'clay and pH' → 'clay' (round 9); abstract condition for the 12/12 result added (round 9). No claim of state-of-the-art accuracy is made.
+
+Round 11: the abstract claim of faster detection than the long-horizon CUSUM now carries its dependence on the discount; 'close to useless' softened to 'of little use'.

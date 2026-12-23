@@ -25,3 +25,16 @@ reported as a limitation.
 In Exp-H the oracle charts B4/B5 are Monte-Carlo calibrated to the exact stream length (20,000). To show what happens
 when a chart designed for the 2,000-sample study horizon is simply left running (the practical situation), the
 variants B4-cusum-2k and B5-ewma-2k (thresholds calibrated for 2,000 samples) were added to Exp-H after its first run.
+
+## D10–D14 — Review-stage additions (after all pre-registered results had been seen)
+These were added in response to the internal review (REVIEW/review_11.md). They do **not** replace any pre-registered
+analysis. All of them are reported as exploratory, in `experiments/review_additions.py`. They use the same
+streams and sampling uniforms as the corresponding pre-registered experiments (identical seeds).
+
+| # | Addition | Why |
+|---|---|---|
+| D10 | Baselines B8 (two-sided CUSUM on standardised reference-minus-prediction differences, k = 0.5, threshold bootstrap-calibrated from validation residuals, ISO 12099-type bias control) and B9 (Podkopaev–Ramdas risk tracking: CM-EB lower confidence sequence of the exceedance rate from uniformly sampled references, alarm when it exceeds p0). | Reviewers asked for the bias chart used in practice and for the closest prior anytime-valid method. |
+| D11 | Variant AV-U-lab: e-process on the referenced subsequence (bet only when a reference is taken), same discounted aGRAPA (γ = 0.90 per reference). | Derived from the information bound (Exp-X4). With uniform sampling, the IPW increment conflates "not sampled" with "sampled and within limit". The design came from theory; nothing was tuned on real data. |
+| D12 | Pre-registered discount γ = 0.98 (AV-A-g98, AV-U-g98) run on all 21 units of the main design. | Removes the dependence of the primary conclusions on deviation D4. |
+| D13 | Real chronological order (Exp-X3): windows of 2,000 consecutive KSSL vis-NIR scans ordered by scan date. | Streams in the main study are random permutations. |
+| D14 | Sensitivity analysis excluding units whose target pool (< 1,500 samples) is resampled with replacement. | Reviewer concern about repeated samples. |

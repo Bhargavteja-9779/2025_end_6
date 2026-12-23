@@ -164,6 +164,40 @@ key = lambda m: m.replace("(", "").replace(")", "").replace("=", "").replace(","
 for k in [k for k in N if k.startswith(("hs_", "hsd_"))]: N[key(k)] = N.pop(k)
 # leakage
 la = rd("leakage_audit.csv"); N["leak_overlap_total"] = str(int(la[[c for c in la.columns if c.startswith("overlap")]].fillna(0).values.sum())); N["leak_neardup_total"] = str(int(la.n_target_near_dup_same_y.sum()))
+
+# ---- review-stage analyses (D10-D14) ----
+K = lambda m: m.replace("-", "_")
+def tests(prefix, recs, ref=None):
+    for r in recs:
+        if ref and r["reference"] != ref: continue
+        k = f"{prefix}_{K(r['comparator'])}"
+        N[k + "_better"] = str(r["n_ref_better"]); N[k + "_worse"] = str(r["n_ref_worse"]); N[k + "_ties"] = str(r["n_ties"]); N[k + "_n"] = str(r["n_scenarios"])
+        N[k + "_hl"] = f0(r["hl_diff"]); N[k + "_ci"] = f"{round(r['hl_ci_lo'])} to {round(r['hl_ci_hi'])}"; N[k + "_p"] = pv(r["holm_p"])
+if "x_prereg_gamma" in S:
+    tests("g98", S["x_prereg_gamma"])
+    for ref, pre in (("AV-A", "xa"), ("AV-U-lab", "xl"), ("AV-U-lab-g98", "xlg")): tests(pre, S["x_new_methods"], ref)
+    tests("big", S["sensitivity_largepools"])
+    N["big_n"] = str(S["sensitivity_largepools"][0]["n_scenarios"])
+    for m, v in M["x_rmd_mean"].items(): N[f"xrmd_{K(m)}"] = f0(v)
+    for r in M["x_specificity"]: N[f"xsp_{r['scenario']}_{K(r['method'])}"] = f2(r["alarm_any"])
+    for r in M["x_fa_pre"]: N[f"xfapre_{K(r['method'])}_max"] = f3(r["max"])
+    for r in M["x_validity"]:
+        k = f"xv_{r['null']}_{K(r['method'])}_{int(r['horizon'])}"; N[k] = pct(r["fa"], 2); N[k + "_hi"] = pct(r["hi"], 2); N[k + "_max"] = pct(r["max_unit"], 1)
+    for r in M["x_temporal_pooled"]:
+        k = f"xt_{r['order']}_{K(r['method'])}"; N[k] = pct(r["fa"], 1); N[k + "_max"] = pct(r["max_unit"], 1); N[k + "_min"] = pct(r["min_unit"], 1); N[k + "_n"] = f0(r["n"])
+    tp = rd("exp_x_temporal_pools.csv"); ind = tp[~tp.scenario.str.endswith("target")]
+    N.update(xt_units=str(len(ind)), xt_roll_min=pct(ind.max_rolling200_rate.min(), 0), xt_roll_max=pct(ind.max_rolling200_rate.max(), 0),
+             xt_rate_min=pct(ind.rate.min(), 1), xt_rate_max=pct(ind.rate.max(), 1), xt_tgt_roll=pct(tp[tp.scenario.str.endswith("target")].max_rolling200_rate.iloc[0], 0),
+             xt_first=ind["first"].min(), xt_last=ind["last"].max(), xt_ndays_min=str(ind.n_days.min()), xt_ndays_max=str(ind.n_days.max()))
+    pl = pd.DataFrame(M["x_planning"])
+    for _, r in pl.iterrows():
+        k = f"pl_{int(round(r.b * 100))}_{int(round(r.p1 * 100))}_{K(r.method)}"; N[k] = f0(r.refs_mean)
+    for p1 in (0.15, 0.2, 0.3, 0.5, 0.8):
+        r = pl[pl.p1 == p1].iloc[0]; N[f"plb_any_{int(round(p1 * 100))}"] = f0(r.bound_any_test); N[f"plb_ipw_{int(round(p1 * 100))}"] = f0(r.bound_ipw)
+    q = pl[(pl.p1 >= 0.2)]
+    for m in ("AV-U", "AV-U-lab", "B9-PR-CMEB"):
+        e = q[q.method == m].eff_any; N[f"pleff_{K(m)}_min"] = f2(e.min()); N[f"pleff_{K(m)}_max"] = f2(e.max())
+        N[f"plinv_{K(m)}_min"] = f1(1 / e.max()); N[f"plinv_{K(m)}_max"] = f1(1 / e.min())
 tot = 0.0
 for f in os.listdir(R):
     if f.startswith("run_info_full"): tot += sum(json.load(open(os.path.join(R, f)))["timings_s"].values())

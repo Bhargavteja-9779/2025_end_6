@@ -119,3 +119,48 @@ M["synthetic_design"] = rd("design_study_synthetic_summary.csv").to_dict("record
 raw("exp_main").to_csv(os.path.join(R, "raw_results.csv"), index=False)
 save_json(S, os.path.join(R, "statistics.json")); save_json(M, os.path.join(R, "metrics.json"))
 print("main tests:\n", st.round(4).to_string()); print(ws_sum); print(S["varratio_vs_gain_spearman_b005"]); print(lt.round(3).to_string())
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# Review-stage analyses (DEVIATIONS.md D10-D14); exploratory, separate Holm families
+# ------------------------------------------------------------------------------------------------------------------
+if os.path.exists(os.path.join(R, "exp_x_main_summary.csv")):
+    xm = pd.concat([main, rd("exp_x_main_summary.csv")], ignore_index=True)
+    VTYPE.update({"B8-bias-cusum": "tests mean bias, valid only at the known horizon (2,000)", "B9-PR-CMEB": "anytime-valid (CM-EB confidence sequence)",
+                  "AV-U-lab": "anytime-valid", "AV-U-lab-g98": "anytime-valid", "AV-A-g98": "anytime-valid", "AV-U-g98": "anytime-valid", "AV-A": "anytime-valid"})
+    # (a) pre-registered discount: same primary family re-run with AV-A-g98 as reference
+    g98 = across_scenarios(xm, "AV-A-g98", ["AV-U-g98", "B1-binom", "B3-pchart", "B4-cusum", "B4-cusum-50k", "B5-ewma", "B6-QT2-cusum", "B7-CTM"], "rmd", harmful)
+    g98["comparator_error_control"] = g98.comparator.map(VTYPE); md(g98, "table_x_prereg_gamma"); S["x_prereg_gamma"] = g98.to_dict("records")
+    # (b) new baselines and the labelled-subsequence variant
+    xb = across_scenarios(xm, "AV-A", ["B8-bias-cusum", "B9-PR-CMEB", "AV-U-lab"], "rmd", harmful)
+    xb2 = across_scenarios(xm, "AV-U-lab", ["AV-U", "B9-PR-CMEB", "B8-bias-cusum", "B4-cusum", "B4-cusum-50k"], "rmd", harmful)
+    xb3 = across_scenarios(xm, "AV-U-lab-g98", ["AV-U-g98", "B9-PR-CMEB", "B4-cusum", "B4-cusum-50k"], "rmd", harmful)
+    xb2 = pd.concat([xb2, xb3], ignore_index=True)
+    xb = pd.concat([xb, xb2], ignore_index=True); xb["comparator_error_control"] = xb.comparator.map(VTYPE)
+    md(xb, "table_x_new_methods"); S["x_new_methods"] = xb.to_dict("records")
+    # (c) small-pool sensitivity: units whose target pool is resampled with replacement excluded
+    big = scen.loc[(scen.rate_tgt > P0) & (scen.n_tgt >= 1500), "unit"].tolist()
+    sp_ = across_scenarios(main, "AV-A", base, "rmd", big); sp_["comparator_error_control"] = sp_.comparator.map(VTYPE)
+    md(sp_, "table_main_tests_sensitivity_largepools"); S["sensitivity_largepools"] = sp_.to_dict("records")
+    # (d) specificity / pre-change false alarms of the new methods
+    xs = rd("exp_x_main_summary.csv"); xs = xs.assign(alarm_any=lambda d: d.fa_pre + (1 - d.fa_pre) * d.power)
+    md(xs[xs.scenario.isin(benign)], "table_x_specificity"); M["x_specificity"] = xs[xs.scenario.isin(benign)].to_dict("records")
+    M["x_fa_pre"] = xs.groupby("method").fa_pre.agg(["max", "mean"]).reset_index().to_dict("records")
+    mt2 = xm[xm.scenario.isin(harmful)].pivot(index="scenario", columns="method", values="rmd"); M["x_rmd_mean"] = mt2.mean().to_dict()
+if os.path.exists(os.path.join(R, "exp_x_validity_summary.csv")):
+    xv = rd("exp_x_validity_summary.csv"); rows = []
+    for (nl, m, h), g in xv.groupby(["null", "method", "horizon"]):
+        k = int(round((g.fa * g.n).sum())); n = int(g.n.sum()); lo, hi = clopper_pearson(k, n)
+        rows.append(dict(null=nl, method=m, horizon=h, fa=k / n, lo=lo, hi=hi, max_unit=float(g.fa.max()), n=n))
+    xv = pd.DataFrame(rows); md(xv, "table_x_validity", 4); M["x_validity"] = xv.to_dict("records")
+if os.path.exists(os.path.join(R, "exp_x_temporal_summary.csv")):
+    xt = rd("exp_x_temporal_summary.csv"); rows = []
+    for (o, m), g in xt.groupby(["order", "method"]):
+        k = int(round((g.fa * g.n).sum())); n = int(g.n.sum()); lo, hi = clopper_pearson(k, n)
+        rows.append(dict(order=o, method=m, fa=k / n, lo=lo, hi=hi, min_unit=float(g.fa.min()), max_unit=float(g.fa.max()), n=n))
+    xt2 = pd.DataFrame(rows); md(xt2, "table_x_temporal_pooled", 3); M["x_temporal_pooled"] = xt2.to_dict("records")
+    md(xt.pivot_table(index=["scenario", "order"], columns="method", values="fa").reset_index(), "table_x_temporal", 3)
+    md(rd("exp_x_temporal_pools.csv"), "table_x_temporal_pools", 3)
+if os.path.exists(os.path.join(R, "exp_x_planning.csv")):
+    pl = rd("exp_x_planning.csv"); pl["eff_any"] = pl.bound_any_test / pl.refs_mean; md(pl, "table_x_planning", 3); M["x_planning"] = pl.to_dict("records")
+save_json(S, os.path.join(R, "statistics.json")); save_json(M, os.path.join(R, "metrics.json"))

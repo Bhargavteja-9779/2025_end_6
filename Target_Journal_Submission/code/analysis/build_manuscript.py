@@ -121,18 +121,32 @@ def tables():
             "AV-A-gQ": "Proxy: Q only", "AV-A-gSpread": "Proxy: bagged spread only", "AV-A-gT2Q": "Proxy: T² + Q", "AV-A-gRandom": "Random proxy"}
     t3 = pd.DataFrame({"Variant": ab.method.map(desc), "Mean RMD": ab.rmd_mean.map(lambda v: f"{v:.0f}"), "Mean power": ab.power_mean.map(lambda v: f"{v:.2f}"),
                        "Max pre-change FA": ab.fa_pre_max.map(lambda v: f"{v:.3f}")})
-    return {k: v.to_markdown(index=False) for k, v in {"TABLE1": t1, "TABLE2": t2, "TABLE3": t3}.items()}
+    # Table 4: review-stage comparisons (exploratory; separate Holm families)
+    xm = mm | json.load(open(os.path.join(PATHS["results"], "metrics.json"))).get("x_rmd_mean", {})
+    g = pd.read_csv(os.path.join(SUB, "tables", "table_x_prereg_gamma.csv")); g = g[g.comparator.isin(["AV-U-g98", "B4-cusum", "B4-cusum-50k"])]
+    x = pd.read_csv(os.path.join(SUB, "tables", "table_x_new_methods.csv"))
+    x = x[(x.reference == "AV-A") | ((x.reference == "AV-U-lab") & x.comparator.isin(["AV-U", "B9-PR-CMEB", "B4-cusum", "B4-cusum-50k", "B8-bias-cusum"])) |
+          ((x.reference == "AV-U-lab-g98") & x.comparator.isin(["B4-cusum-50k", "B9-PR-CMEB"]))]
+    lab4 = {"AV-A": "AV-A (γ 0.90)", "AV-A-g98": "AV-A (γ 0.98, pre-registered)", "AV-U-g98": "AV-U (γ 0.98)", "AV-U": "AV-U (γ 0.90)", "AV-U-lab": "AV-U-lab (γ 0.90)",
+            "AV-U-lab-g98": "AV-U-lab (γ 0.98)", "B4-cusum": "B4 CUSUM (oracle horizon)", "B4-cusum-50k": "B4-50k CUSUM", "B8-bias-cusum": "B8 bias CUSUM (oracle horizon)", "B9-PR-CMEB": "B9 risk tracking (CM-EB)"}
+    t4 = pd.concat([g, x], ignore_index=True)
+    t4 = pd.DataFrame({"Reference": t4.reference.map(lab4), "Comparator": t4.comparator.map(lab4),
+                       "Mean RMD (ref / comp)": [f"{xm[a]:.0f} / {xm[b]:.0f}" for a, b in zip(t4.reference, t4.comparator)],
+                       "Ref better/tie/worse": [f"{a}/{b}/{c}" for a, b, c in zip(t4.n_ref_better, t4.n_ties, t4.n_ref_worse)],
+                       "HL Δ (95 % CI)": [f"{h:.0f} ({round(l)} to {round(u)})" for h, l, u in zip(t4.hl_diff, t4.hl_ci_lo, t4.hl_ci_hi)],
+                       "p (Holm)": t4.holm_p.map(lambda p: "<0.001" if p < 0.001 else f"{p:.3f}")})
+    return {k: v.to_markdown(index=False) for k, v in {"TABLE1": t1, "TABLE2": t2, "TABLE3": t3, "TABLE4": t4}.items()}
 
 
 def main():
     tpl = open(os.path.join(MS, "manuscript_template.md")).read()
-    missing = sorted({m for m in re.findall(r"\{\{(.+?)\}\}", tpl) if m not in N and m not in ("REFERENCES", "TABLE1", "TABLE2", "TABLE3")})
+    missing = sorted({m for m in re.findall(r"\{\{(.+?)\}\}", tpl) if m not in N and m not in ("REFERENCES", "TABLE1", "TABLE2", "TABLE3", "TABLE4")})
     if missing: raise KeyError(f"numbers missing: {missing}")
     txt = re.sub(r"\{\{(.+?)\}\}", lambda m: N[m.group(1)] if m.group(1) in N else m.group(0), tpl)
     for k, v in tables().items(): txt = txt.replace("{{" + k + "}}", v)
     txt, refs, order = cite(txt); txt = txt.replace("{{REFERENCES}}", refs)
     # figures: embed after captions
-    figs = {"Fig. 1.": "fig1_workflow", "Fig. 2.": "fig2_validity", "Fig. 3.": "fig3_delay", "Fig. 4.": "fig4_specificity", "Fig. 5.": "fig5_adaptive_budget", "Fig. 6.": "fig6_error_analysis"}
+    figs = {"Fig. 1.": "fig1_workflow", "Fig. 2.": "fig2_validity", "Fig. 3.": "fig3_delay", "Fig. 4.": "fig4_specificity", "Fig. 5.": "fig5_adaptive_budget", "Fig. 6.": "fig6_error_analysis", "Fig. 7.": "fig7_planning_chronological"}
     for cap, f in figs.items():
         txt = txt.replace(f"**{cap}**", f"![](../figures/{f}.png){{width=16cm}}\n\n**{cap}**", 1)
     open(os.path.join(MS, "manuscript.md"), "w").write(txt)

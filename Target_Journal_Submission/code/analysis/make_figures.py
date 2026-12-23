@@ -17,6 +17,8 @@ NAME = {"AV-A": "AV-OPV, adaptive sampling", "AV-U": "AV-OPV, uniform sampling",
         "B4-cusum-50k": "Bernoulli CUSUM (50,000 design)", "B4-cusum-2k": "Bernoulli CUSUM (2,000 design)", "B5-ewma": "EWMA (oracle horizon)",
         "B5-ewma-2k": "EWMA (2,000 design)", "B3-pchart": "p-chart / Bonferroni binomial", "B1-binom": "Periodic binomial test",
         "B6-QT2-cusum": "Q/T\u00b2 CUSUM (label-free)", "B7-CTM": "Conformal test martingale (label-free)", "AV-A-DR": "AV-OPV, doubly robust"}
+COL.update({"AV-U-lab": "#1757ac", "B9-PR-CMEB": "#6a4ce2"})
+NAME.update({"AV-U-lab": "AV-OPV, referenced-subsequence bet", "B9-PR-CMEB": "Risk tracking (CM-EB)", "B8-bias-cusum": "Bias CUSUM"})
 TXT, TXT2, GRID = "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": TXT2, "axes.labelcolor": TXT, "xtick.color": TXT2,
                      "ytick.color": TXT2, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
@@ -196,5 +198,32 @@ def graphical_abstract():
     fig.savefig(os.path.join(F, "graphical_abstract.png"), dpi=150, facecolor="white"); fig.savefig(os.path.join(F, "graphical_abstract.pdf"), facecolor="white"); plt.close(fig)
 
 
+# ------------------------------------------------------------------ Fig 7: planning bound and real chronological order
+def fig7():
+    pl = rd("exp_x_planning.csv"); pl = pl[pl.b == 0.05]; tp = pd.read_csv(os.path.join(PATHS["tables"], "table_x_temporal_pooled.csv"))
+    fig, (a, c) = plt.subplots(1, 2, figsize=(7.2, 3.2), gridspec_kw=dict(wspace=0.30, width_ratios=[1, 1.35]))
+    g = pl[pl.method == "AV-U"].sort_values("p1")
+    a.plot(g.p1, g.bound_any_test, color=TXT, lw=1.0, ls=(0, (6, 4)), zorder=2, label="Bound: any valid test")
+    a.plot(g.p1, g.bound_ipw, color=TXT2, lw=1.0, ls=(0, (2, 2)), zorder=2, label="Bound: IPW increments")
+    ys = []
+    for m, mk in (("AV-U", "o"), ("AV-U-lab", "s"), ("B9-PR-CMEB", "^")):
+        h = pl[pl.method == m].sort_values("p1")
+        a.plot(h.p1, h.refs_mean, color=COL[m], marker=mk, ms=4.5, lw=1.4, zorder=3, mec="white", mew=0.6, label=NAME[m])
+    a.set_yscale("log"); a.set_xlabel("Post-change exceedance rate p\u2081 (p\u2080 = 0.10)"); a.set_ylabel("Reference analyses to alarm (mean)")
+    a.set_xlim(0.12, 0.95); a.set_ylim(0.25, 900); a.legend(fontsize=5.8, loc="lower left"); a.set_title("(a) Planning: references needed (b = 0.05)", fontsize=8, loc="left", color=TXT)
+    ms = ["AV-A", "AV-U-lab", "B9-PR-CMEB", "B4-cusum", "B8-bias-cusum", "B7-CTM", "B6-QT2-cusum"]
+    lab = {"AV-A": "AV-A", "AV-U-lab": "AV-U-lab", "B9-PR-CMEB": "Risk\ntracking", "B4-cusum": "Bernoulli\nCUSUM", "B8-bias-cusum": "Bias\nCUSUM", "B7-CTM": "Conformal\nmart.", "B6-QT2-cusum": "Q/T\u00b2\nCUSUM"}
+    t = tp.set_index(["order", "method"]); x = np.arange(len(ms)); w = 0.38
+    for j, (o, colr) in enumerate((("random", "#bdbdbd"), ("chronological", "#666666"))):
+        v = [t.loc[(o, m), "fa"] for m in ms]
+        c.bar(x + (j - 0.5) * w, v, width=w * 0.9, color=colr, label={"random": "random order", "chronological": "scan-date order"}[o], zorder=3)
+        for xi, vi in zip(x + (j - 0.5) * w, v): c.text(xi, vi + 0.015, f"{100 * vi:.0f}" if vi >= 0.01 else "<1", ha="center", va="bottom", fontsize=5.2, color=TXT2)
+    refline(c, ALPHA, "\u03b1")
+    c.set_xticks(x); c.set_xticklabels([lab[m] for m in ms], fontsize=5.8); c.set_ylim(0, 1.12); c.grid(axis="x", visible=False)
+    c.set_ylabel("False-alarm rate, 2,000 in-control samples"); c.legend(fontsize=6.3, loc="upper left")
+    c.set_title("(b) Real chronological order (KSSL, values in %)", fontsize=8, loc="left", color=TXT)
+    save(fig, "fig7_planning_chronological")
+
+
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6, graphical_abstract): f(); print("done", f.__name__)
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, graphical_abstract): f(); print("done", f.__name__)

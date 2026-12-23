@@ -100,6 +100,17 @@ def run_methods(bundle, cfg, methods, R, b, pre, post, seed, alpha=None, p0=None
             pf = float(np.mean((val["q"] > q95) | (val["t2"] > t95)))
             F = ((gather(pools, idx, "q") > q95) | (gather(pools, idx, "t2") > t95)).astype(np.int8)
             res = bl.run_spectral_cusum(F, pf, alpha, cfg["baselines"]["cusum_ratio"], h=_cached_h("cusum", T, pf, 1.0, alpha, cfg))
+        elif m in ("AV-U-lab", "AV-U-lab-g98"):
+            res = ep.run_av_labelled(E, U, p0, alpha, b, discount=0.98 if m.endswith("g98") else cfg["monitor"]["discount"], bet_clip=cfg["monitor"]["bet_clip"], mark=mark)
+        elif m in ("B8-bias-cusum", "B8-bias-cusum-2k"):
+            ev = val["err"]; mu_v, sd_v = float(np.mean(ev)), float(np.std(ev, ddof=1)); zval = (ev - mu_v) / sd_v
+            Th = T if m == "B8-bias-cusum" else 2000
+            key = ("bias", Th, b, alpha, round(mu_v, 10), round(sd_v, 10), len(ev))
+            if key not in _THRESH_CACHE:
+                _THRESH_CACHE[key] = bl.calibrate_bias_threshold(zval, Th, b, alpha, reps=cfg["baselines"]["calib_mc_reps"], seed=cfg["seed"] + 98)
+            res = bl.run_bias_cusum(gather(pools, idx, "err"), U, b, mu_v, sd_v, _THRESH_CACHE[key])
+        elif m == "B9-PR-CMEB":
+            res = bl.run_pr_tracking(E, U, b, p0, alpha)
         elif m == "B7-CTM":
             res = bl.run_ctm(gather(pools, idx, "q"), val["q"], theta, alpha)
         else:

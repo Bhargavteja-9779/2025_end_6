@@ -129,3 +129,80 @@ def run_ctm(A, A_ref, theta, alpha, eps_grid=None):
             if np.logaddexp.reduce(logm) - np.log(len(eps)) >= np.log(1 / alpha):
                 alarm[r] = t; break
     return {"alarm": alarm, "refs_at_alarm": np.zeros(R, int), "refs_total": np.zeros(R)}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Review-stage baselines (DEVIATIONS.md D10): ISO 12099-type bias chart and Podkopaev-Ramdas risk tracking.
+# ---------------------------------------------------------------------------------------------------------------
+def bias_cusum_stat(Zs, S, k=0.5):
+    """Two-sided tabular CUSUM on standardised reference-minus-prediction differences, updated at sampled times."""
+    R, T = Zs.shape; cp = np.zeros(R); cm = np.zeros(R); path = np.zeros((R, T))
+    for t in range(T):
+        z = Zs[:, t]; s = S[:, t]
+        cp = np.where(s, np.maximum(0.0, cp + z - k), cp); cm = np.where(s, np.maximum(0.0, cm - z - k), cm)
+        path[:, t] = np.maximum(cp, cm)
+    return path
+
+
+def calibrate_bias_threshold(zval, T, b, alpha, k=0.5, reps=20000, seed=0):
+    """Bootstrap calibration from standardised validation differences (no target data): P(max stat >= h) <= alpha
+    over a horizon of T samples with uniform sampling at rate b."""
+    rng = np.random.default_rng(seed); mx = []
+    chunk = max(1, int(2e7 // max(int(T * b * 1.5), 1)))
+    for c0 in range(0, reps, chunk):
+        rc = min(chunk, reps - c0); nl = rng.binomial(T, b, size=rc); L = int(nl.max())
+        Zs = zval[rng.integers(0, len(zval), size=(rc, L))]; S = np.arange(L)[None, :] < nl[:, None]
+        mx.append(bias_cusum_stat(Zs, S, k).max(1))
+    mx = np.concatenate(mx); h = float(np.quantile(mx, 1 - alpha, method="higher"))
+    while np.mean(mx >= h) > alpha: h = float(np.min(mx[mx > h]))
+    return h
+
+
+def run_bias_cusum(err, U, b, mu_v, sd_v, h, k=0.5):
+    S = U < b; Zs = (err - mu_v) / sd_v
+    path = bias_cusum_stat(Zs, S, k); t, refs = first_cross(path, h, np.cumsum(S, 1))
+    return {"alarm": t, "refs_at_alarm": refs, "refs_total": S.sum(1), "h": h}
+
+
+def _log_gamma_exp_mixture(s, v, rho, c=1.0):
+    """log of the gamma-exponential mixture (Howard et al. 2021, conjugate-mixture empirical-Bernstein),
+    m(s, v) = (r^r / g(r, r)) * g(a, x) / x^a * exp((c s + v)/c^2), r = rho/c^2, a = (v+rho)/c^2,
+    x = (c s + v + rho)/c^2, g = lower incomplete gamma. m(0, 0) = 1."""
+    from scipy.special import gammaln, gammainc
+    r = rho / c ** 2; a = (v + rho) / c ** 2; x = (c * s + v + rho) / c ** 2
+    lg = lambda aa, xx: gammaln(aa) + np.log(np.maximum(gammainc(aa, xx), 1e-300))
+    return r * np.log(r) - lg(r, r) + lg(a, x) - a * np.log(x) + (c * s + v) / c ** 2
+
+
+def cmeb_boundary(vgrid, alpha, rho, c=1.0):
+    """u(v) = smallest s with m(s, v) >= 1/alpha (vectorised bisection over the grid)."""
+    lo = np.zeros_like(vgrid); hi = np.full_like(vgrid, 10.0) + 10 * np.sqrt(vgrid + 1)
+    while np.any(_log_gamma_exp_mixture(hi, vgrid, rho, c) < np.log(1 / alpha)): hi *= 2
+    for _ in range(60):
+        mid = 0.5 * (lo + hi); ok = _log_gamma_exp_mixture(mid, vgrid, rho, c) >= np.log(1 / alpha)
+        hi = np.where(ok, mid, hi); lo = np.where(ok, lo, mid)
+    return hi
+
+
+def run_pr_tracking(E, U, b, p0, alpha, v_opt=None, c=1.0):
+    """Risk tracking in the style of Podkopaev & Ramdas (ICLR 2022): a time-uniform CM-EB lower confidence sequence
+    for the exceedance rate is computed from the uniformly sampled reference analyses (predictable centring,
+    V_t = sum (X_i - mu_hat_{i-1})^2); alarm when the running maximum of the lower bound exceeds p0
+    (the source upper bound plus tolerance replaced by the fixed limit p0, so the whole alpha goes to the target)."""
+    R, T = E.shape; S = U < b
+    v_opt = v_opt if v_opt is not None else 100 * p0 * (1 - p0)      # tuned to ~100 references (the 5 % budget)
+    rho = v_opt / (2 * np.log(1 / alpha) + np.log(1 + 2 * np.log(1 / alpha)))
+    vmax = float(S.sum(1).max()) + 2.0; step = 0.02
+    vgrid = np.arange(0, vmax + step, step); ub = cmeb_boundary(vgrid, alpha, rho, c)
+    n = np.zeros(R); sx = np.zeros(R); V = np.zeros(R); mu = np.full(R, 0.5); best = np.full(R, -np.inf)
+    alarm = np.full(R, -1); refs = np.full(R, -1)
+    for t in range(T):
+        s = S[:, t]
+        if s.any():
+            x = E[:, t].astype(float)
+            V = np.where(s, V + (x - mu) ** 2, V); sx = np.where(s, sx + x, sx); n = n + s
+            mu = np.where(s, (0.5 + sx) / (n + 1), mu)
+            j = np.minimum(np.ceil(V / step).astype(int), len(vgrid) - 1)          # conservative: u is increasing in v
+            L = np.where(n > 0, (sx - ub[j]) / np.maximum(n, 1), -np.inf); best = np.maximum(best, L)
+            new = (alarm < 0) & (best > p0); alarm[new] = t; refs[new] = n[new]
+    return {"alarm": alarm, "refs_at_alarm": refs, "refs_total": S.sum(1), "rho": rho}

@@ -4,7 +4,7 @@
 |---|---|
 | Figure and table citations | Fig. 1–6 and Tables 1–3 each cited in the text (automatic count). |
 | Citation numbering | Numbered in order of first appearance by the build script; 57 references; every key verified (build fails on an unverified key). |
-| Abstract length | 249 words (≤ 250). |
+| Abstract length | 249 words (≤ 250); 248 after round 11. |
 | Highlights | 5, each ≤ 85 characters. |
 | Keywords | 6. |
 | Declarations | Competing interests, generative-AI declaration, data availability, CRediT and funding (author placeholders) present. |

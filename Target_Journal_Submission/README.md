@@ -7,14 +7,14 @@
 ```
 Target_Journal_Submission/
 ├── manuscript/          manuscript.docx, manuscript.pdf, manuscript.md (generated), manuscript_template.md (source), highlights.md, citation_order.json
-├── figures/             fig1–fig6 (PNG 600 dpi + PDF), graphical_abstract.png/.pdf (1992 × 796 px)
-├── tables/              all result tables (CSV + Markdown), incl. Tables 1–3 sources and the sensitivity analysis
+├── figures/             fig1–fig7 (PNG 600 dpi + PDF), graphical_abstract.png/.pdf (1992 × 796 px)
+├── tables/              all result tables (CSV + Markdown), incl. Tables 1–4 sources, sensitivity and review-stage (table_x_*) analyses
 ├── cover_letter/        cover_letter.docx / .md (placeholders for author details and disclosure)
-├── supplementary/       data_documentation.md; literature/ (literature matrix, novelty map, verified_refs.json, verification script)
+├── supplementary/       data_documentation.md; planning_bound.md (derivation S1); literature/ (literature matrix, novelty map, verified_refs.json, verification script)
 ├── journal_selection/   selected_journal.md, journal_comparison.md, journal_verification.md, evidence/
-├── REVIEW/              review_01–10.md, claim_evidence_audit.md, citation_audit.md, rejection_risk_report.md, final_audit.md
+├── REVIEW/              review_01–11.md, claim_evidence_audit.md, citation_audit.md, rejection_risk_report.md, final_audit.md
 ├── results/             raw and summary results, statistics.json, metrics.json, manuscript_numbers.json, leakage audit
-└── code/                avopv package, experiments (PREREGISTRATION.md, DEVIATIONS.md), analysis scripts, run_all.py, tests
+└── code/                avopv package, experiments (PREREGISTRATION.md, DEVIATIONS.md, review_additions.py), analysis scripts, run_all.py, tests
 ```
 
 ## Rebuild everything
