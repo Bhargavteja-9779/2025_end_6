@@ -267,5 +267,41 @@ def fig8():
             "refs_mark": int(np.sum(S[:500]))}
 
 
+# ------------------------------------------------------------------ Fig 9: confirmatory evidence (studies 1-3)
+def fig9():
+    harm1 = rd("scenarios.csv"); harm1 = set(harm1.loc[harm1.rate_tgt > 0.10, "unit"])
+    m1 = pd.concat([rd("exp_main_summary.csv"), rd("exp_x_main_summary.csv")]);
+    def deltas(df, units):
+        p = df[df.scenario.isin(units)].pivot_table(index="scenario", columns="method", values="rmd")
+        return (p["AV-U-lab"] - p["B4-cusum-50k"]).dropna()
+    u2 = rd("rep_units.csv"); u3 = rd("rep3_units.csv"); m2 = rd("rep_main_summary.csv"); m3 = rd("rep3_main_summary.csv")
+    groups = [("Study 1\n(post hoc)", deltas(m1, harm1)), ("Study 2\nKSSL", deltas(m2, set(u2.loc[u2.harmful, "unit"]))),
+              ("Study 3\nLUCAS, ICRAF", deltas(m3, set(u3.loc[u3.harmful & (u3.part == "soil"), "unit"]))),
+              ("Study 3\nmango", deltas(m3, set(u3.loc[u3.harmful & (u3.part == "mango"), "unit"])))]
+    fig, (a, c) = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw=dict(wspace=0.28, width_ratios=[1, 1.55]))
+    rng = np.random.default_rng(0)
+    for i, (lab, d) in enumerate(groups):
+        x = i + rng.uniform(-0.18, 0.18, len(d))
+        a.scatter(x, d.values, s=11, color=COL["AV-U-lab"] if i else "#9a9a9a", edgecolor="white", linewidth=0.4, zorder=3)
+        a.plot([i - 0.28, i + 0.28], [np.median(d)] * 2, color=TXT, lw=1.4, zorder=4)
+        a.text(i, a.get_ylim()[1] if False else 45, f"{int((d < 0).sum())}/{len(d)}", ha="center", fontsize=6.2, color=TXT)
+    refline(a, 0, ""); a.set_xticks(range(len(groups))); a.set_xticklabels([g[0] for g in groups], fontsize=6)
+    a.set_ylim(None, 70); a.grid(axis="x", visible=False)
+    a.set_ylabel("\u0394 RMD, AV-U-lab \u2212 B4-50k (samples)"); a.set_title("(a) Per harmful unit; counts: AV-U-lab faster", fontsize=8, loc="left", color=TXT)
+    st = pd.read_csv(os.path.join(PATHS["tables"], "table_rep3_chrono_strata.csv")).set_index("method")
+    ms = ["AV-U-lab", "AV-A", "B9-PR-CMEB", "B4-cusum-50k", "B4-cusum", "B8-bias-cusum", "B10-iso12099", "B7-CTM", "B6-QT2-cusum"]
+    lab = {"AV-U-lab": "AV-U-lab", "AV-A": "AV-A", "B9-PR-CMEB": "Risk\ntracking", "B4-cusum-50k": "CUSUM\n50k", "B4-cusum": "CUSUM\noracle",
+           "B8-bias-cusum": "Bias\nCUSUM", "B10-iso12099": "ISO\n12099", "B7-CTM": "Confor-\nmal", "B6-QT2-cusum": "Q/T\u00b2\nCUSUM"}
+    x = np.arange(len(ms)); w = 0.38
+    for j, (k, colr, nm) in enumerate((("no_local_violation", "#bdbdbd", "no 200-sample stretch > 2p\u2080"), ("local_violation", "#666666", "a stretch > 2p\u2080"))):
+        v = [st.loc[m, k] for m in ms]
+        c.bar(x + (j - 0.5) * w, v, width=w * 0.9, color=colr, label=nm, zorder=3)
+        for xi, vi in zip(x + (j - 0.5) * w, v): c.text(xi, vi + 0.015, f"{100 * vi:.0f}", ha="center", va="bottom", fontsize=5.0, color=TXT2)
+    c.set_xticks(x); c.set_xticklabels([lab[m] for m in ms], fontsize=5.4); c.set_ylim(0, 1.15); c.grid(axis="x", visible=False)
+    c.set_ylabel("Alarm rate, 2,000 in-control spectra"); c.legend(fontsize=6.0, loc="upper left", title="windows with", title_fontsize=6.0)
+    c.set_title("(b) Mango, real scan order (values in %)", fontsize=8, loc="left", color=TXT)
+    save(fig, "fig9_confirmation")
+
+
 if __name__ == "__main__":
-    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, graphical_abstract): f(); print("done", f.__name__)
+    for f in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9, graphical_abstract): f(); print("done", f.__name__)

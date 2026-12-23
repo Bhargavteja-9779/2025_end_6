@@ -206,3 +206,22 @@ def run_pr_tracking(E, U, b, p0, alpha, v_opt=None, c=1.0):
             L = np.where(n > 0, (sx - ub[j]) / np.maximum(n, 1), -np.inf); best = np.maximum(best, L)
             new = (alarm < 0) & (best > p0); alarm[new] = t; refs[new] = n[new]
     return {"alarm": alarm, "refs_at_alarm": refs, "refs_total": S.sum(1), "rho": rho}
+
+
+def run_iso_check(err, U, b, sep_val, n_val, m=20, alpha=0.05, mark=None):
+    """B10 (PREREGISTRATION_3.md): ISO 12099-type routine check. After every m reference analyses, alarm if
+    |batch bias| > t(1-alpha/2, m-1) * SEP_val / sqrt(m) or SEP_batch^2 > SEP_val^2 * F(1-alpha, m-1, n_val-1).
+    No correction for repeated checks (routine practice)."""
+    from scipy.stats import t as tdist, f as fdist
+    R, T = err.shape; S = U < b
+    tb = tdist.ppf(1 - alpha / 2, m - 1) * sep_val / np.sqrt(m); fu = sep_val ** 2 * fdist.ppf(1 - alpha, m - 1, n_val - 1)
+    alarm = np.full(R, -1); refs = np.full(R, -1.0); total = S.sum(1).astype(float)
+    for r in range(R):
+        ti = np.flatnonzero(S[r]); e = err[r, ti]; nb = len(e) // m
+        if nb == 0: continue
+        eb = e[: nb * m].reshape(nb, m); bias = eb.mean(1); sep2 = eb.var(1, ddof=1)
+        hit = np.flatnonzero((np.abs(bias) > tb) | (sep2 > fu))
+        if len(hit): k = hit[0]; alarm[r] = ti[(k + 1) * m - 1]; refs[r] = (k + 1) * m
+    out = {"alarm": alarm, "refs_at_alarm": refs, "refs_total": total}
+    if mark is not None: out["refs_mark"] = S[:, : mark + 1].sum(1)
+    return out

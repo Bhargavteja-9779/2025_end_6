@@ -1,6 +1,7 @@
 # Citation audit
 
-Cited keys: 57. In the reference list: 57. Unverified cited keys: none.
+Cited keys: 59. In the reference list: 59. Unverified cited keys: none.
+Round 13 added two: anderson2020mango (Crossref, doi:10.1016/j.postharvbio.2020.111202: Anderson, Walsh, Subedi, Hayes; Postharvest Biol. Technol. 168 (2020) 111202) and mango_data (DataCite, doi:10.17632/46htwnp833.6: Anderson, Walsh, Subedi, Walsh; Mendeley Data; CC BY 4.0).
 Verified records not cited in the manuscript (kept in verified_refs.json for the literature matrix only): angelopoulos2023gentle, ringel2024early, wald1945, wang2022ebh.
 
 Every entry was checked against Crossref/OpenAlex/arXiv or the publisher/standards-body page by `supplementary/literature/verify_new_refs.py` and earlier verification passes. Authors, year, venue, volume, pages and DOI in the reference list are generated from these records; they are not typed by hand. Exceptions: Holm (1979) and Demšar (2006) volume/pages added from the journal record (missing in the metadata); standards and data sets are formatted as grey literature.

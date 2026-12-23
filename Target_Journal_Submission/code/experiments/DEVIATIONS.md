@@ -48,3 +48,10 @@ streams and sampling uniforms as the corresponding pre-registered experiments (i
 ## Study 2 (PREREGISTRATION_2.md, commit 7a3bc21)
 No registered setting, unit, seed or analysis was changed. One analysis was added:
 - D17 (addition, exploratory). After the primary results were seen, a cluster-level sensitivity analysis was added: paired RMD differences averaged within each calibration (11 clusters with harmful units) and within each target library (8), then an exact Wilcoxon signed-rank test across clusters. Reason: units sharing a calibration or a library are not independent.
+
+## Study 3 (PREREGISTRATION_3.md, commit fa587d9)
+No registered unit, seed, setting or test was changed. Implementation notes and one addition:
+- Calibration caps "by whole groups" add whole sites or lots until at least 12,000 spectra are reached, as in studies 1–2; the mango calibration therefore has 12,454 spectra.
+- After the build, the mango unit labels were reformatted (season and instrument printed as integers). This changed no data; the bundle checksum was unchanged.
+- The unused v3 mango file was deleted after download; only v4 (registered) is used and checksummed.
+- D18 (addition, exploratory). After the S6 results had been seen, the chronological windows were stratified by their largest 200-sample exceedance rate (> 0.20 = 2 p0, a local violation of H0, versus ≤ 0.20). The window composition is recomputed deterministically (identical S6 summary; checked).

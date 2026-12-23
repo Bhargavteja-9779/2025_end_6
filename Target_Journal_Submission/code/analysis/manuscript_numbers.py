@@ -225,6 +225,41 @@ if os.path.exists(os.path.join(R, "replication_statistics.json")):
         k = f"repcl_{r['cluster']}_{K(r['reference'])}__{K(r['comparator'])}"; N[k + "_n"] = str(r["n_clusters"]); N[k + "_better"] = str(r["n_ref_better"])
         N[k + "_p"] = pv(r["p"]); N[k + "_d"] = f0(r["mean_diff"])
     N["rep_ncal"] = str(ru.assign(c=ru.kind + ru.prop).c.nunique()); N["rep_harm_lt20"] = str(int(((ru.rate_tgt < 0.2) & ru.harmful).sum()))
+if os.path.exists(os.path.join(R, "replication3_statistics.json")):
+    Q = json.load(open(os.path.join(R, "replication3_statistics.json"))); ru = rd("rep3_units.csv")
+    for k in ("n_units", "n_harmful", "n_benign", "n_harm_soil", "n_harm_mango", "n_soil", "n_mango"): N[f"r3_{k}"] = str(Q[k])
+    soil = ru[ru.part == "soil"]; mg = ru[ru.part == "mango"]
+    N.update(r3_ncal_soil=str(soil.assign(c=soil.source + soil.prop).c.nunique()), r3_libs=str(soil.target.nunique()), r3_minst=str(mg.instrument.nunique()),
+             r3_mseasons=str(mg.season.nunique()), r3_mango_lam=f2(mg.lam.iloc[0]), r3_mango_rate_in=f3(mg.rate_in.iloc[0]),
+             r3_mango_pmin=f3(mg.rate_tgt.min()), r3_mango_pmax=f3(mg.rate_tgt.max()), r3_soil_pmax=f3(soil.rate_tgt.max()),
+             r3_mango_ncal=f0(mg.n_cal.iloc[0]), r3_mango_h_lt15=str(int((mg.harmful & (mg.rate_tgt < 0.15)).sum())), r3_mango_nlv=str(int(mg.n_lv.iloc[0])))
+    for key in ("D1", "S4"):
+        for r in Q[key]:
+            k = f"r3{key.lower()}_{K(r['method'])}"; N[k] = pct(r["fa"], 2); N[k + "_hi"] = pct(r["hi"], 2); N[k + "_lo"] = pct(r["lo"], 2); N[k + "_max"] = pct(r["max_unit"], 1); N[k + "_n"] = f0(r["n"])
+    for c in ("D1_pass", "D2_pass", "D3_pass", "S4_B10_exceeds_alpha"): N[f"r3_{c}"] = {True: "confirmed", False: "not confirmed"}[Q[c]]
+    def tst(prefix, r):
+        k = f"{prefix}_{K(r['comparator'])}"
+        N[k + "_better"] = str(r["n_ref_better"]); N[k + "_worse"] = str(r["n_ref_worse"]); N[k + "_ties"] = str(r["n_ties"]); N[k + "_n"] = str(r["n_scenarios"])
+        N[k + "_hl"] = f0(r["hl_diff"]); N[k + "_p"] = pv(r["holm_p"]) if "holm_p" in r else ""
+        if "hl_ci_lo" in r and r["hl_ci_lo"] == r["hl_ci_lo"]: N[k + "_ci"] = f"{round(r['hl_ci_lo'])} to {round(r['hl_ci_hi'])}"
+    for r in Q["primary"]: tst("r3p", r)
+    for r in Q["secondary"]: tst("r3s_" + r["test"].split()[1], r)
+    for r in Q["b10_vs_avulab"]: tst("r3b10", r)
+    for m, v in Q["mean_rmd_harmful"].items(): N[f"r3_rmd_{K(m)}"] = f0(v)
+    for m, v in Q["S5_mean_alarm_benign"].items(): N[f"r3_spec_{K(m)}"] = f2(v)
+    for r in Q["S6"]: N[f"r3c_chron_{K(r['method'])}"] = pct(r["chronological"], 1); N[f"r3c_rand_{K(r['method'])}"] = pct(r["random"], 1)
+    for r in Q.get("S6_strata", []):
+        N[f"r3st_viol_{K(r['method'])}"] = pct(r["local_violation"], 1); N[f"r3st_ok_{K(r['method'])}"] = pct(r["no_local_violation"], 1)
+    N.update(r3st_n_viol=str(Q["S6_strata_n"]["local_violation"]), r3st_n_ok=str(Q["S6_strata_n"]["no_local_violation"]), r3c_wmax=pct(Q["S6_window_rate_max"], 1))
+    if os.path.exists(os.path.join(R, "replication_statistics.json")):   # studies 2 + 3 combined counts (descriptive)
+        Q2 = json.load(open(os.path.join(R, "replication_statistics.json")))
+        p2 = {r["comparator"]: r for r in Q2["primary"]}; p3 = {r["comparator"]: r for r in Q["primary"]}
+        for c in ("B4-cusum-50k", "B9-PR-CMEB"):
+            N[f"r23_better_{K(c)}"] = str(p2[c]["n_ref_better"] + p3[c]["n_ref_better"]); N[f"r23_worse_{K(c)}"] = str(p2[c]["n_ref_worse"] + p3[c]["n_ref_worse"])
+            N[f"r23_ties_{K(c)}"] = str(p2[c]["n_ties"] + p3[c]["n_ties"])
+        N["r23_harm"] = str(Q2["n_harmful"] + Q["n_harmful"]); N["r23_units"] = str(Q2["n_units"] + Q["n_units"])
+    sp = Q["S6_pool"]; N.update(r3c_days=str(int(sp["n_days"])), r3c_roll=pct(sp["max_rolling200_rate"], 1), r3c_rate=pct(sp["rate"], 1), r3c_n=f0(sp["n_dated"]),
+                                r3c_first=sp["first"], r3c_last=sp["last"])
 tot = 0.0
 for f in os.listdir(R):
     if f.startswith("run_info_full"): tot += sum(json.load(open(os.path.join(R, f)))["timings_s"].values())

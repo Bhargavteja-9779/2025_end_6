@@ -19,6 +19,7 @@ GREY = {
     "ichq14": "International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use, ICH Q14: Analytical Procedure Development, Step 4, 2023.",
     "ichq2r2": "International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use, ICH Q2(R2): Validation of Analytical Procedures, Step 4, 2023.",
     "idrc2002shootout": "International Diffuse Reflectance Conference 2002 shootout data set (pharmaceutical tablets), distributed by Eigenvector Research, https://eigenvector.com/wp-content/uploads/2019/06/nir_shootout_2002.mat_.zip (accessed 23 December 2026).",
+    "mango_data": "N. Anderson, K. Walsh, P. Subedi, J. Walsh, Mango DMC and NIR spectra, Mendeley Data, version 6, file MangoDMC_NIR_Data_v4.csv, https://doi.org/10.17632/46htwnp833.6 (accessed 23 December 2026).",
     "corn_cargill": "Corn NIR data set (Cargill; instruments m5, mp5, mp6), distributed by Eigenvector Research, https://eigenvector.com/wp-content/uploads/2019/06/corn.mat_.zip (accessed 23 December 2026).",
 }
 
@@ -154,18 +155,29 @@ def tables():
                        "HL Δ (95 % CI)": [f"{r['hl_diff']:.0f} ({round(r['hl_ci_lo'])} to {round(r['hl_ci_hi'])})" for _, r in rows],
                        "p (Holm)": ["<0.001" if r["holm_p"] < 0.001 else f"{r['holm_p']:.3f}" for _, r in rows],
                        "p, clustered by calibration": [("–" if (r["reference"], r["comparator"]) not in cl else ("<0.001" if cl[(r["reference"], r["comparator"])]["p"] < 0.001 else f"{cl[(r['reference'], r['comparator'])]['p']:.3f}")) for _, r in rows]})
-    return {k: v.to_markdown(index=False) for k, v in {"TABLE1": t1, "TABLE2": t2, "TABLE3": t3, "TABLE4": t4, "TABLE5": t5}.items()}
+    # Table 6: study 3 (pre-registered)
+    Q3 = json.load(open(os.path.join(PATHS["results"], "replication3_statistics.json"))); rm3 = Q3["mean_rmd_harmful"]
+    lab6 = {"B4-cusum-50k": "B4-50k CUSUM", "B9-PR-CMEB": "B9 risk tracking (CM-EB)"}
+    pfmt = lambda p: "<0.001" if p < 0.001 else f"{p:.3f}"
+    r6 = [("D2 (primary)", "all harmful", r) for r in Q3["primary"] if r["comparator"] == "B4-cusum-50k"] + [("D3 (primary)", "all harmful", r) for r in Q3["primary"] if r["comparator"] == "B9-PR-CMEB"]
+    for r in Q3["secondary"]:
+        r6.append((r["test"].split()[0] + " (secondary)", {"soil": "soil (LUCAS, ICRAF sources)", "mango": "mango", "clusters": "clusters (calibrations, instruments)"}[r["test"].split()[1]], r))
+    t6 = pd.DataFrame({"Hypothesis": [h for h, _, _ in r6], "Units": [u for _, u, _ in r6], "AV-U-lab vs": [lab6[r["comparator"]] for _, _, r in r6],
+                       "n": [r["n_scenarios"] for _, _, r in r6], "Better/tie/worse": [f"{r['n_ref_better']}/{r['n_ties']}/{r['n_ref_worse']}" for _, _, r in r6],
+                       "HL Δ (95 % CI)": [(f"{r['hl_diff']:.0f} ({round(r['hl_ci_lo'])} to {round(r['hl_ci_hi'])})" if r.get("hl_ci_lo") == r.get("hl_ci_lo") and r.get("hl_ci_lo") is not None else f"{r['hl_diff']:.0f} (median)") for _, _, r in r6],
+                       "p (Holm)": [pfmt(r["holm_p"]) for _, _, r in r6]})
+    return {k: v.to_markdown(index=False) for k, v in {"TABLE1": t1, "TABLE2": t2, "TABLE3": t4, "TABLE4": t3, "TABLE5": t5, "TABLE6": t6}.items()}
 
 
 def main():
     tpl = open(os.path.join(MS, "manuscript_template.md")).read()
-    missing = sorted({m for m in re.findall(r"\{\{(.+?)\}\}", tpl) if m not in N and m not in ("REFERENCES", "TABLE1", "TABLE2", "TABLE3", "TABLE4", "TABLE5")})
+    missing = sorted({m for m in re.findall(r"\{\{(.+?)\}\}", tpl) if m not in N and m not in ("REFERENCES", "TABLE1", "TABLE2", "TABLE3", "TABLE4", "TABLE5", "TABLE6")})
     if missing: raise KeyError(f"numbers missing: {missing}")
     txt = re.sub(r"\{\{(.+?)\}\}", lambda m: N[m.group(1)] if m.group(1) in N else m.group(0), tpl)
     for k, v in tables().items(): txt = txt.replace("{{" + k + "}}", v)
     txt, refs, order = cite(txt); txt = txt.replace("{{REFERENCES}}", refs)
     # figures: embed after captions
-    figs = {"Fig. 1.": "fig1_workflow", "Fig. 2.": "fig2_validity", "Fig. 3.": "fig3_delay", "Fig. 4.": "fig4_specificity", "Fig. 5.": "fig5_adaptive_budget", "Fig. 6.": "fig6_error_analysis", "Fig. 7.": "fig7_planning_chronological", "Fig. 8.": "fig8_worked_example"}
+    figs = {"Fig. 1.": "fig1_workflow", "Fig. 2.": "fig2_validity", "Fig. 3.": "fig3_delay", "Fig. 4.": "fig4_specificity", "Fig. 5.": "fig5_adaptive_budget", "Fig. 6.": "fig6_error_analysis", "Fig. 7.": "fig7_planning_chronological", "Fig. 8.": "fig8_worked_example", "Fig. 9.": "fig9_confirmation"}
     for cap, f in figs.items():
         txt = txt.replace(f"**{cap}**", f"![](../figures/{f}.png){{width=16cm}}\n\n**{cap}**", 1)
     open(os.path.join(MS, "manuscript.md"), "w").write(txt)

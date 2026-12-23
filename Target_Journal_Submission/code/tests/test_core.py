@@ -88,3 +88,21 @@ def test_centred_guided_bet_valid_at_boundary():
     E = (rng.random((R, T)) < g).astype(np.int8); U = rng.random((R, T))
     r = ep.run_av_centred(E, g, U, p0, 0.05, 0.05)
     assert np.mean(r["alarm"] >= 0) <= 0.05
+
+
+def test_iso_check_single_batch_rate():
+    """B10: one routine check (bias t-test + SEP F-test, 20 references) has a per-check false-alarm rate near
+    1 - 0.95^2, so repeated unadjusted checks accumulate false alarms."""
+    from avopv.monitoring import baselines as bl
+    rng = np.random.default_rng(5); R, T = 4000, 400
+    err = rng.normal(0, 1, (R, T)); U = np.zeros((R, T)); U[:, 20:] = 1.0     # exactly 20 references, one check
+    r = bl.run_iso_check(err, U, 0.05, 1.0, 100000)
+    assert 0.07 < np.mean(r["alarm"] >= 0) < 0.13
+
+
+def test_mango_loader_columns():
+    import os
+    from avopv.utils import PATHS
+    if not os.path.exists(os.path.join(PATHS["raw"], "mango", "MangoDMC_NIR_Data_v4.csv")): return
+    from avopv.data.loaders import load_mango
+    d = load_mango(); assert d["X"].shape[1] == 103 and len(d["y"]) == len(d["groups"])

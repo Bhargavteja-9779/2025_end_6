@@ -2035,5 +2035,57 @@
   "year": 2017,
   "url": "https://www.iso.org/standard/67352.html",
   "note": "Standard page and table of contents checked: bias correction, slope adjustment, control charts of reference\u2212NIR differences, running performance check"
+ },
+ {
+  "key": "anderson2020mango",
+  "claimed": {
+   "key": "anderson2020mango",
+   "doi": "10.1016/j.postharvbio.2020.111202",
+   "title": "Achieving robustness across season, location and cultivar for a NIRS model for intact mango fruit dry matter content"
+  },
+  "status": "verified_doi",
+  "title": "Achieving robustness across season, location and cultivar for a NIRS model for intact mango fruit dry matter content",
+  "container": "Postharvest Biology and Technology",
+  "year": 2020,
+  "volume": "168",
+  "issue": null,
+  "page": "111202",
+  "article_number": "111202",
+  "authors": [
+   [
+    "N.T.",
+    "Anderson"
+   ],
+   [
+    "K.B.",
+    "Walsh"
+   ],
+   [
+    "P.P.",
+    "Subedi"
+   ],
+   [
+    "C.H.",
+    "Hayes"
+   ]
+  ],
+  "doi": "10.1016/j.postharvbio.2020.111202",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ {
+  "key": "mango_data",
+  "claimed": {
+   "key": "mango_data",
+   "doi": "10.17632/46htwnp833.6",
+   "title": "Mango DMC and NIR spectra"
+  },
+  "status": "verified_web",
+  "title": "Mango DMC and NIR spectra",
+  "container": "Mendeley Data",
+  "year": 2026,
+  "doi": "10.17632/46htwnp833.6",
+  "type": "dataset",
+  "note": "DataCite record: creators Anderson N, Walsh K, Subedi P, Walsh J; file MangoDMC_NIR_Data_v4.csv; CC BY 4.0"
  }
 ]

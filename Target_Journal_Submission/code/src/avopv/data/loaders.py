@@ -25,7 +25,7 @@ def _spec_cols(names, kind):
     return [c for _, c in cols], np.array([w for w, _ in cols], dtype=float)
 
 
-def load_ossl(dataset: str, kind: str, prop: str, raw=None, col=None):
+def load_ossl(dataset: str, kind: str, prop: str, raw=None, col=None, coord_groups=False):
     """Return dict(X, y, groups, meta, wl) for one OSSL source dataset, spectra type and property.
     Rows without the property or failing QC are dropped."""
     raw = raw or os.path.join(PATHS["raw"], "ossl")
@@ -45,6 +45,11 @@ def load_ossl(dataset: str, kind: str, prop: str, raw=None, col=None):
         site = pd.read_parquet(site_f, columns=["id.layer_local_c", "id.dataset.site_ascii_txt"]).drop_duplicates("id.layer_local_c")
         df = df.merge(site, on="id.layer_local_c", how="left")
         df["group"] = df["id.dataset.site_ascii_txt"].fillna(df["id.layer_local_c"]).astype(str)
+    elif coord_groups and os.path.exists(site_f):   # study 3: sites = coordinates rounded to 0.01 degree
+        site = pd.read_parquet(site_f, columns=["id.layer_local_c", "latitude.point_wgs84_dd", "longitude.point_wgs84_dd"]).drop_duplicates("id.layer_local_c")
+        df = df.merge(site, on="id.layer_local_c", how="left")
+        key = df["latitude.point_wgs84_dd"].round(2).astype(str) + "_" + df["longitude.point_wgs84_dd"].round(2).astype(str)
+        df["group"] = key.where(df["latitude.point_wgs84_dd"].notna() & df["longitude.point_wgs84_dd"].notna(), df["id.layer_local_c"].astype(str))
     else:
         df["group"] = df["id.layer_local_c"].astype(str)
     X = df[scols].to_numpy(dtype=np.float64)
@@ -77,3 +82,20 @@ def load_tablets(raw=None):
         for inst in (1, 2):
             out[(part, inst)] = {"X": _ev(d[f"{part}_{inst}"]), "y": Y, "groups": np.array([f"{part}{i}" for i in range(len(Y))])}
     return out
+
+
+def load_mango(raw=None, wl_min=684, wl_max=990):
+    """Mango dry matter (Mendeley Data 10.17632/46htwnp833 v4, CC BY 4.0). Rows with outlier_flag_1 == 0;
+    684-990 nm on the native 3-nm grid. Returns X, y, groups (harvest lot), meta (season, instrument, date)."""
+    raw = raw or os.path.join(PATHS["raw"], "mango")
+    f = os.path.join(raw, "MangoDMC_NIR_Data_v4.csv")
+    head = pd.read_csv(f, nrows=0).columns
+    wl = np.array([int(c) for c in head if c.isdigit() and wl_min <= int(c) <= wl_max]); wcols = [str(w) for w in wl]
+    mcols = ["outlier_flag_1", "season", "instrument", "population", "date", "reference_no", "dry_matter", "region", "physio_stage", "temp"]
+    df = pd.read_csv(f, usecols=mcols + wcols, dtype={c: str for c in mcols}, low_memory=False)
+    df = df[df.outlier_flag_1 == "0"].reset_index(drop=True)
+    X = df[wcols].to_numpy(float); y = df["dry_matter"].astype(float).to_numpy()
+    ok = np.isfinite(X).all(1) & np.isfinite(y); df, X, y = df[ok].reset_index(drop=True), X[ok], y[ok]
+    meta = df[mcols].copy(); meta["season"] = meta.season.astype(int); meta["instrument"] = meta.instrument.astype(int)
+    meta["date"] = pd.to_datetime(meta["date"], errors="coerce", format="%Y-%m-%d")
+    return {"X": X, "y": y, "groups": df["population"].astype(str).to_numpy(), "meta": meta, "wl": wl.astype(float)}

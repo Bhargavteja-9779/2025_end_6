@@ -38,8 +38,17 @@ Every quantitative statement in the manuscript is a placeholder filled from `res
 | Ablation on 19 units | tables/table_x_ablation_all_tests.csv | random proxy, DR, cum, mix, γ 0.98: 19/0/0 Holm p < 0.001; AV-U 15/0/4 p 0.231 | Supported (exploratory, D15) |
 | Worked example | results/fig8_example.json | alarm at 819 (319 after change, 38 references) | Descriptive |
 
+| Study 3 D1: AV-U-lab and AV-A valid on 70 new units | tables/table_rep3_validity.csv | 0.44 % / 0.25 % (70,000 streams each) | Confirmed (pre-registered) |
+| Study 3 D2/D3: AV-U-lab faster than B4-50k and B9 | tables/table_rep3_primary.csv, table_rep3_secondary.csv | 42/4/0 each; soil 30/3/0, mango 12/1/0, clusters 21/0/0; Holm p < 0.001 | Confirmed (pre-registered) |
+| Studies 2+3: 70 of 75 harmful units faster, never slower | replication_statistics.json + replication3_statistics.json | 28+42 better, 1+4 ties, 0 worse | Supported (sum of two pre-registered results) |
+| B10 ISO 12099-type check invalid over long horizons (S4) | tables/table_rep3_long.csv | 92.62 % (CI 92.18–93.05) | Confirmed (pre-registered) |
+| B10, B8, B6, B7 non-specific in benign units (S5) | tables/table_rep3_specificity.csv | 0.69, 0.23, 0.64, 0.89 vs AV-U-lab 0.00 | Supported (descriptive) |
+| Mango real order: e-process alarms only in windows with local violations | tables/table_rep3_chrono_strata.csv | 0.0 % in 87 windows without; 26–90 % for bias chart, B10, label-free | Supported; exploratory stratification (D18) |
+
 Claims removed or weakened during review: 'several tens of thousands' → 'between 10,000 and 50,000' (round 9); 'clay and pH' → 'clay' (round 9); abstract condition for the 12/12 result added (round 9). No claim of state-of-the-art accuracy is made.
 
 Round 11: the abstract claim of faster detection than the long-horizon CUSUM now carries its dependence on the discount; 'close to useless' softened to 'of little use'.
 
 Round 12: the AV-U-lab claim moved from exploratory to confirmed (study 2). The conclusions no longer say 'needs prospective confirmation'. The ablation limitation was replaced by an independence limitation.
+
+Round 13: 'confirmed on soil data only' replaced by 'confirmed with three source libraries and two matrices'; the abstract now reports the ISO 12099-type routine check; the bias-chart sentence was dropped from the abstract for length (kept in §4.6).

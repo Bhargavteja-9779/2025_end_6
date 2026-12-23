@@ -16,6 +16,8 @@ OSSL_FILES = {"KSSL": ["soillab", "soilsite", "visnir", "mir"], "LUCAS": ["soill
               "AFSIS1": ["soillab", "soilsite", "mir"], "CAF": ["soillab", "soilsite", "mir"]}
 EIGEN = {"corn.mat_.zip": "https://eigenvector.com/wp-content/uploads/2019/06/corn.mat_.zip",
          "nir_shootout_2002.mat_.zip": "https://eigenvector.com/wp-content/uploads/2019/06/nir_shootout_2002.mat_.zip"}
+# study 3: mango dry matter, Mendeley Data doi:10.17632/46htwnp833 (v4/v6 record), CC BY 4.0
+MANGO = {"MangoDMC_NIR_Data_v4.csv": "https://data.mendeley.com/public-files/datasets/46htwnp833/files/747b2613-4d0a-4628-8aaf-8fc5547d286e/file_downloaded"}
 
 
 def sha256(p):
@@ -44,6 +46,7 @@ def main():
     for ds, tabs in OSSL_FILES.items():
         for t in tabs: targets[f"ossl/{ds}/ossl_{t}_v1.3.parquet"] = OSSL.format(ds=ds, tab=t)
     for fn, url in EIGEN.items(): targets[f"eigenvector/{fn}"] = url
+    for fn, url in MANGO.items(): targets[f"mango/{fn}"] = url
     if not a.verify_only:
         for rel, url in targets.items():
             print("fetch", rel); fetch(url, os.path.join(RAW, rel))

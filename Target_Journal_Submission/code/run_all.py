@@ -32,6 +32,12 @@ def main():
     if not a.skip_build: t["build_replication"] = sh(["scripts/build_replication.py"] + q, env)
     t["replication"] = sh(["experiments/replication.py", a.mode], env)
     t["replication_stats"] = sh(["analysis/replication_stats.py"], env)
+    # study 3 (PREREGISTRATION_3.md): non-KSSL sources and mango; quick mode builds the first soil pair and the mango calibration
+    if not a.skip_build:
+        t["build_replication3"] = sh(["scripts/build_replication3.py"] + q, env)
+        if a.mode == "quick": t["build_replication3_mango"] = sh(["scripts/build_replication3.py", "--quick", "--mango"], env)
+    t["replication3"] = sh(["experiments/replication3.py", a.mode], env)
+    t["replication3_stats"] = sh(["analysis/replication3_stats.py"], env)
     if a.mode == "full":
         t["leakage_audit"] = sh(["scripts/audit_leakage.py"], env)
         t["statistics"] = sh(["analysis/make_statistics.py"], env)

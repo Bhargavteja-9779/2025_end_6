@@ -7,21 +7,21 @@
 ```
 Target_Journal_Submission/
 ├── manuscript/          manuscript.docx, manuscript.pdf, manuscript.md (generated), manuscript_template.md (source), highlights.md, citation_order.json
-├── figures/             fig1–fig8 (PNG 600 dpi + PDF; fig8 = worked example), graphical_abstract.png/.pdf (1992 × 796 px)
-├── tables/              all result tables (CSV + Markdown), incl. Tables 1–5 sources, sensitivity, review-stage (table_x_*) and study-2 replication (table_rep_*) analyses
+├── figures/             fig1–fig9 (PNG 600 dpi + PDF; fig8 = worked example; fig9 = confirmatory evidence), graphical_abstract.png/.pdf (1992 × 796 px)
+├── tables/              all result tables (CSV + Markdown), incl. Tables 1–6 sources, sensitivity, review-stage (table_x_*) and study-2 and study-3 replication (table_rep_*, table_rep3_*) analyses
 ├── cover_letter/        cover_letter.docx / .md (placeholders for author details and disclosure)
 ├── supplementary/       data_documentation.md; planning_bound.md (derivation S1); literature/ (literature matrix, novelty map, verified_refs.json, verification script)
 ├── journal_selection/   selected_journal.md, journal_comparison.md, journal_verification.md, evidence/
-├── REVIEW/              review_01–12.md, claim_evidence_audit.md, citation_audit.md, rejection_risk_report.md, final_audit.md
+├── REVIEW/              review_01–13.md, claim_evidence_audit.md, citation_audit.md, rejection_risk_report.md, final_audit.md
 ├── results/             raw and summary results, statistics.json, metrics.json, manuscript_numbers.json, leakage audit
-└── code/                avopv package, experiments (PREREGISTRATION.md, PREREGISTRATION_2.md + replication_units.csv for study 2, DEVIATIONS.md, review_additions.py, replication.py), scripts/build_replication.py, analysis scripts, run_all.py, tests
+└── code/                avopv package, experiments (PREREGISTRATION.md, PREREGISTRATION_2.md + replication_units.csv (study 2), PREREGISTRATION_3.md + replication3_units.csv (study 3), DEVIATIONS.md, review_additions.py, replication.py, replication3.py), scripts/build_replication.py, build_replication3.py, analysis scripts, run_all.py, tests
 ```
 
 ## Rebuild everything
 ```bash
 cd code
 pip install -r requirements.txt
-python run_all.py --mode full --download     # data, scenarios, experiments, study-2 replication, statistics, figures
+python run_all.py --mode full --download     # data, scenarios, experiments, study-2 and study-3 replications, statistics, figures
 python analysis/manuscript_numbers.py        # extract every number quoted in the paper
 python analysis/build_manuscript.py          # manuscript.md / .docx / .pdf (needs pandoc and Node Playwright for the PDF)
 ```

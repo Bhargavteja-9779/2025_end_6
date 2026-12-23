@@ -1,0 +1,11 @@
+method,chronological,random
+AV-A,0.245,0.005
+AV-U-lab,0.285,0.0
+AV-U-lab-sys,0.245,0.01
+B10-iso12099,0.955,0.925
+B4-cusum,0.42,0.04
+B4-cusum-50k,0.215,0.0
+B6-QT2-cusum,0.6,0.08
+B7-CTM,0.72,1.0
+B8-bias-cusum,0.915,0.745
+B9-PR-CMEB,0.125,0.0
