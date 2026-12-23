@@ -1,0 +1,74 @@
+"""Loaders for OSSL v1.3 (VisNIR, MIR) and Eigenvector corn / tablet shoot-out data.
+All spectra are returned on a common grid; each sample carries a grouping id used for leakage-free splits."""
+import os, re
+import numpy as np, pandas as pd, pyarrow.parquet as pq, scipy.io as sio
+from ..utils import PATHS
+from ..preprocessing.spectra import resample, qc_mask
+
+GRIDS = {"visnir": np.arange(400, 2497, 4, dtype=float), "mir": np.arange(600, 4001, 4, dtype=float)}
+TARGETS = {  # first existing column wins (harmonised OSSL names; reference method recorded in metadata)
+    "soc": ["oc_usda.c729_w.pct", "oc_iso.10694_w.pct", "oc_usda.c1059_w.pct"],
+    "clay": ["clay.tot_usda.a334_w.pct", "clay.tot_iso.11277_w.pct"],
+    "ph": ["ph.h2o_usda.a268_index", "ph.h2o_iso.10390_index"],
+}
+
+
+def _spec_cols(names, kind):
+    pat = re.compile(r"scan_visnir\.(\d+)_ref" if kind == "visnir" else r"scan_mir\.(\d+)_abs")
+    cols = [(int(m.group(1)), n) for n in names if (m := pat.fullmatch(n))]
+    cols.sort()
+    return [c for _, c in cols], np.array([w for w, _ in cols], dtype=float)
+
+
+def load_ossl(dataset: str, kind: str, prop: str, raw=None):
+    """Return dict(X, y, groups, meta, wl) for one OSSL source dataset, spectra type and property.
+    Rows without the property or failing QC are dropped."""
+    raw = raw or os.path.join(PATHS["raw"], "ossl")
+    f = os.path.join(raw, dataset, f"ossl_{kind}_v1.3.parquet")
+    names = pq.ParquetFile(f).schema.names
+    scols, wl = _spec_cols(names, kind)
+    meta_cols = [c for c in names if not c.startswith("scan_") and not c.isdigit()]
+    df = pd.read_parquet(f, columns=meta_cols + scols)
+    lab = pd.read_parquet(os.path.join(raw, dataset, "ossl_soillab_v1.3.parquet"))
+    tcol = next((c for c in TARGETS[prop] if c in lab.columns), None)
+    if tcol is None:
+        raise KeyError(f"{dataset} has no column for {prop}")
+    lab = lab[["id.layer_local_c", tcol]].dropna().drop_duplicates("id.layer_local_c")
+    df = df.merge(lab, on="id.layer_local_c", how="inner")
+    site_f = os.path.join(raw, dataset, "ossl_soilsite_v1.3.parquet")
+    if dataset == "KSSL" and os.path.exists(site_f):
+        site = pd.read_parquet(site_f, columns=["id.layer_local_c", "id.dataset.site_ascii_txt"]).drop_duplicates("id.layer_local_c")
+        df = df.merge(site, on="id.layer_local_c", how="left")
+        df["group"] = df["id.dataset.site_ascii_txt"].fillna(df["id.layer_local_c"]).astype(str)
+    else:
+        df["group"] = df["id.layer_local_c"].astype(str)
+    X = df[scols].to_numpy(dtype=np.float64)
+    keep = qc_mask(X, kind) & np.isfinite(df[tcol].to_numpy(dtype=float))
+    df, X = df.loc[keep].reset_index(drop=True), X[keep]
+    Xg = resample(X, wl, GRIDS[kind])
+    meta = df[[c for c in df.columns if c not in scols]].copy()
+    meta["dataset"] = dataset; meta["ref_method"] = tcol
+    return {"X": Xg, "y": df[tcol].to_numpy(dtype=float), "groups": df["group"].to_numpy(), "meta": meta, "wl": GRIDS[kind]}
+
+
+def _ev(obj):
+    return np.asarray(obj.data, dtype=np.float64)
+
+
+def load_corn(raw=None):
+    raw = raw or os.path.join(PATHS["raw"], "eigenvector")
+    d = sio.loadmat(os.path.join(raw, "corn.mat"), squeeze_me=True, struct_as_record=False)
+    wl = np.asarray(np.ravel(d["m5spec"].axisscale)[2], dtype=float) if np.size(np.ravel(d["m5spec"].axisscale)[2]) else np.arange(1100, 2500, 2.0)
+    Y = _ev(d["propvals"]); props = ["moisture", "oil", "protein", "starch"]
+    return {inst: {"X": _ev(d[f"{inst}spec"]), "Y": Y, "props": props, "groups": np.arange(len(Y)).astype(str), "wl": wl} for inst in ["m5", "mp5", "mp6"]}
+
+
+def load_tablets(raw=None):
+    raw = raw or os.path.join(PATHS["raw"], "eigenvector")
+    d = sio.loadmat(os.path.join(raw, "nir_shootout_2002.mat"), squeeze_me=True, struct_as_record=False)
+    out = {}
+    for part in ["calibrate", "validate", "test"]:
+        Y = _ev(d[f"{part}_Y"])[:, 2]   # column 3 = assay (active ingredient, mg)
+        for inst in (1, 2):
+            out[(part, inst)] = {"X": _ev(d[f"{part}_{inst}"]), "y": Y, "groups": np.array([f"{part}{i}" for i in range(len(Y))])}
+    return out

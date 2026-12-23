@@ -1,0 +1,4 @@
+2026-12-23 05:17:24,411 build_scenarios INFO S04 clay model=hgb nLV=30 lambda=16.61 n={'validation': 2013, 'indomain': 3439, 'target': 3739} exceed: val=0.050 indom=0.046 target=0.380
+2026-12-23 05:18:04,135 build_scenarios INFO S08 soc model=hgb nLV=30 lambda=2.485 n={'validation': 8910, 'indomain': 14879, 'target': 333} exceed: val=0.050 indom=0.052 target=0.087
+2026-12-23 05:27:30,177 build_scenarios INFO S09 clay model=hgb nLV=30 lambda=12.84 n={'validation': 8136, 'indomain': 13594, 'target': 3738} exceed: val=0.050 indom=0.047 target=0.239
+2026-12-23 05:27:34,002 build_scenarios INFO S13 api model=hgb nLV=30 lambda=15.36 n={'validation': 40, 'indomain': 460, 'target': 460} exceed: val=0.050 indom=0.070 target=0.180

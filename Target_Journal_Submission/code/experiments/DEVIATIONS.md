@@ -8,3 +8,20 @@
 | D4 | After a smoke test on real scenario S04 (R = 30) showed slow post-change adaptation | Primary discount γ changed from 0.98 to **0.90**. Variants added: "hedge" (average over γ ∈ {0.5, 0.8, 0.9, 0.95, 0.98}) and "AV-A-g98" (the pre-registered setting, reported as sensitivity). | γ was chosen by a **synthetic** design study (`experiments/exp_design_synthetic.py`; Bernoulli streams, no real data) using the pre-stated criterion (lowest mean restricted delay subject to false alarm ≤ α). The pre-registered γ is still reported. | Yes: the S04 smoke test (R = 30) had been seen. The choice itself used synthetic data only. |
 | D5 | After the synthetic horizon study | Added baseline **B4-cusum-50k**: Bernoulli CUSUM calibrated for a 50,000-sample horizon. Also added the synthetic horizon experiment (`exp_horizon_synthetic.py`) and a real-data long-horizon null experiment. | B4 is calibrated for the known 2,000-sample stream horizon. In real deployments the horizon is unknown, and over long horizons a 2,000-sample design has a large false-alarm probability (82.5 % by 50,000 samples at the ATP boundary). A horizon-matched comparison is required for fairness. | Synthetic results only. |
 | D6 | Implementation | CUSUM/EWMA thresholds are calibrated by simulating the label sequence directly (Binomial number of labels). | Exact for monitors that change only at sampled times; makes long horizons computable. | No. |
+
+## D7 — Degenerate exceedance proxy (found in the quick pipeline run, before any full run)
+When no out-of-group calibration residual exceeded λ (corn S14/S15 protein), the proxy fell back to the constant 0,
+which makes the adaptive sampling rule undefined (division by zero). The constant fallback is now the smoothed rate
+(k + 0.5)/(n + 1). Corn bundles were rebuilt. No other scenario uses the fallback. The non-stationary null (Exp-V)
+uses rank terciles of g (so that tied proxies still give three non-empty blocks).
+
+## D8 — Corn in-domain pool equals the validation set
+The pre-registered corn split (50 calibration / 30 validation of 80 samples) leaves no separate in-domain pool; the 30
+validation samples (instrument m5) are reused as the in-domain pre-change pool, so the pre-change exceedance rate is
+≈ 1 − 0.95 by construction. Corn is used only for gross instrument-transfer and multi-property checks; this reuse is
+reported as a limitation.
+
+## D9 — Long-horizon experiment: explicit short-design-horizon charts
+In Exp-H the oracle charts B4/B5 are Monte-Carlo calibrated to the exact stream length (20,000). To show what happens
+when a chart designed for the 2,000-sample study horizon is simply left running (the practical situation), the
+variants B4-cusum-2k and B5-ewma-2k (thresholds calibrated for 2,000 samples) were added to Exp-H after its first run.

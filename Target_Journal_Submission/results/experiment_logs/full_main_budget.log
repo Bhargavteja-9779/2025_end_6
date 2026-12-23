@@ -1,0 +1,42 @@
+2026-12-23 05:20:05,531 experiments INFO Exp-M S01 done in 5.7s
+2026-12-23 05:20:08,478 experiments INFO Exp-M S02 done in 2.9s
+2026-12-23 05:20:11,288 experiments INFO Exp-M S03 done in 2.8s
+2026-12-23 05:20:14,328 experiments INFO Exp-M S04 done in 3.0s
+2026-12-23 05:20:17,202 experiments INFO Exp-M S05 done in 2.9s
+2026-12-23 05:20:19,866 experiments INFO Exp-M S06 done in 2.7s
+2026-12-23 05:20:22,533 experiments INFO Exp-M S07 done in 2.7s
+2026-12-23 05:20:25,354 experiments INFO Exp-M S08 done in 2.8s
+2026-12-23 05:20:28,295 experiments INFO Exp-M S09 done in 2.9s
+2026-12-23 05:20:30,777 experiments INFO Exp-M S10 done in 2.5s
+2026-12-23 05:20:33,617 experiments INFO Exp-M S11 done in 2.8s
+2026-12-23 05:20:36,106 experiments INFO Exp-M S12 done in 2.5s
+2026-12-23 05:20:38,663 experiments INFO Exp-M S13 done in 2.6s
+2026-12-23 05:20:40,932 experiments INFO Exp-M S14-moisture done in 2.3s
+2026-12-23 05:20:43,829 experiments INFO Exp-M S14-oil done in 2.9s
+2026-12-23 05:20:45,196 experiments INFO Exp-M S14-protein done in 1.4s
+2026-12-23 05:20:46,397 experiments INFO Exp-M S14-starch done in 1.2s
+2026-12-23 05:20:47,755 experiments INFO Exp-M S15-moisture done in 1.4s
+2026-12-23 05:20:49,008 experiments INFO Exp-M S15-oil done in 1.3s
+2026-12-23 05:20:50,038 experiments INFO Exp-M S15-protein done in 1.0s
+2026-12-23 05:20:51,181 experiments INFO Exp-M S15-starch done in 1.1s
+2026-12-23 05:20:51,997 experiments INFO == main finished in 52s
+2026-12-23 05:21:03,943 experiments INFO Exp-B S02 done
+2026-12-23 05:21:05,185 experiments INFO Exp-B S03 done
+2026-12-23 05:21:06,593 experiments INFO Exp-B S04 done
+2026-12-23 05:21:07,927 experiments INFO Exp-B S05 done
+2026-12-23 05:21:09,183 experiments INFO Exp-B S06 done
+2026-12-23 05:21:10,469 experiments INFO Exp-B S07 done
+2026-12-23 05:21:11,980 experiments INFO Exp-B S08 done
+2026-12-23 05:21:13,408 experiments INFO Exp-B S09 done
+2026-12-23 05:21:14,735 experiments INFO Exp-B S10 done
+2026-12-23 05:21:16,164 experiments INFO Exp-B S12 done
+2026-12-23 05:21:17,446 experiments INFO Exp-B S13 done
+2026-12-23 05:21:18,768 experiments INFO Exp-B S14-moisture done
+2026-12-23 05:21:19,770 experiments INFO Exp-B S14-oil done
+2026-12-23 05:21:20,665 experiments INFO Exp-B S14-protein done
+2026-12-23 05:21:21,549 experiments INFO Exp-B S14-starch done
+2026-12-23 05:21:22,451 experiments INFO Exp-B S15-moisture done
+2026-12-23 05:21:23,360 experiments INFO Exp-B S15-oil done
+2026-12-23 05:21:24,253 experiments INFO Exp-B S15-protein done
+2026-12-23 05:21:25,192 experiments INFO Exp-B S15-starch done
+2026-12-23 05:21:26,448 experiments INFO == budget finished in 34s

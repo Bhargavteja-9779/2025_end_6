@@ -81,14 +81,6 @@
   "type": "journal-article"
  },
  {
-  "key": "shafer2019game",
-  "claimed": {
-   "key": "shafer2019game",
-   "doi": "10.1002/9781119526278"
-  },
-  "status": "DOI_NOT_FOUND"
- },
- {
   "key": "wald1945",
   "claimed": {
    "key": "wald1945",
@@ -1763,15 +1755,6 @@
   "openalex": "https://openalex.org/W4414922473"
  },
  {
-  "key": "lucas_tablets_shootout",
-  "claimed": {
-   "key": "lucas_tablets_shootout",
-   "title": "IDRC 2002 software shootout",
-   "grey": true
-  },
-  "status": "grey_literature_unverifiable"
- },
- {
   "key": "stone1974cv",
   "claimed": {
    "key": "stone1974cv",
@@ -1841,29 +1824,6 @@
   "type": "journal-article"
  },
  {
-  "key": "jackson1959",
-  "claimed": {
-   "key": "jackson1959",
-   "doi": "10.1080/00401706.1959.10489859"
-  },
-  "status": "verified_doi",
-  "title": "Simplified Estimators for the Normal Distribution When Samples Are Singly Censored or Truncated",
-  "container": "Technometrics",
-  "year": 1959,
-  "volume": "1",
-  "issue": "3",
-  "page": "217-237",
-  "authors": [
-   [
-    "Cohen",
-    "A. Clifford"
-   ]
-  ],
-  "doi": "10.1080/00401706.1959.10489859",
-  "publisher": "Informa UK Limited",
-  "type": "journal-article"
- },
- {
   "key": "demsar2006",
   "claimed": {
    "key": "demsar2006",
@@ -1882,30 +1842,190 @@
   "openalex": "https://openalex.org/W1565746575"
  },
  {
-  "key": "kotz_feasibility_kennardstone1969",
+  "key": "pn2027talanta",
   "claimed": {
-   "key": "kotz_feasibility_kennardstone1969",
-   "doi": "10.1080/00401706.1969.10490666"
+   "key": "pn2027talanta",
+   "doi": "10.1016/j.talanta.2026.130941",
+   "title": "Group-conformal calibration of near-infrared prediction intervals for new seasons, instruments and regions using PLS diagnostics"
   },
   "status": "verified_doi",
-  "title": "Computer Aided Design of Experiments",
-  "container": "Technometrics",
-  "year": 1969,
-  "volume": "11",
-  "issue": "1",
-  "page": "137-148",
+  "title": "Group-conformal calibration of near-infrared prediction intervals for new seasons, instruments and regions using PLS diagnostics",
+  "container": "Talanta",
+  "year": 2027,
+  "volume": "314",
+  "issue": null,
+  "page": "130941",
+  "article_number": "130941",
   "authors": [
    [
-    "Kennard",
-    "R. W."
+    "Bhargav Teja",
+    "P.N."
    ],
    [
-    "Stone",
-    "L. A."
+    "S",
+    "Divya Meena"
    ]
   ],
-  "doi": "10.1080/00401706.1969.10490666",
+  "doi": "10.1016/j.talanta.2026.130941",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ {
+  "key": "kerby2014",
+  "claimed": {
+   "key": "kerby2014",
+   "doi": "10.2466/11.IT.3.1",
+   "title": "The simple difference formula: an approach to teaching nonparametric correlation"
+  },
+  "status": "verified_doi",
+  "title": "The Simple Difference Formula: An Approach to Teaching Nonparametric Correlation",
+  "container": "Comprehensive Psychology",
+  "year": 2014,
+  "volume": "3",
+  "issue": null,
+  "page": "11.IT.3.1",
+  "article_number": null,
+  "authors": [
+   [
+    "Kerby",
+    "Dave S."
+   ]
+  ],
+  "doi": "10.2466/11.it.3.1",
+  "publisher": "Ammons Scientific",
+  "type": "journal-article"
+ },
+ {
+  "key": "hodges1963",
+  "claimed": {
+   "key": "hodges1963",
+   "doi": "10.1214/aoms/1177704172",
+   "title": "Estimates of location based on rank tests"
+  },
+  "status": "verified_doi",
+  "title": "Estimates of Location Based on Rank Tests",
+  "container": "The Annals of Mathematical Statistics",
+  "year": 1963,
+  "volume": "34",
+  "issue": "2",
+  "page": "598-611",
+  "article_number": null,
+  "authors": [
+   [
+    "Hodges",
+    "J. L."
+   ],
+   [
+    "Lehmann",
+    "E. L."
+   ]
+  ],
+  "doi": "10.1214/aoms/1177704172",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ {
+  "key": "roberts1959",
+  "claimed": {
+   "key": "roberts1959",
+   "doi": "10.1080/00401706.1959.10489860",
+   "title": "Control chart tests based on geometric moving averages"
+  },
+  "status": "verified_doi",
+  "title": "Control Chart Tests Based on Geometric Moving Averages",
+  "container": "Technometrics",
+  "year": 1959,
+  "volume": "1",
+  "issue": "3",
+  "page": "239-250",
+  "article_number": null,
+  "authors": [
+   [
+    "Roberts",
+    "S. W."
+   ]
+  ],
+  "doi": "10.1080/00401706.1959.10489860",
   "publisher": "Informa UK Limited",
   "type": "journal-article"
+ },
+ {
+  "key": "usp1220",
+  "claimed": {
+   "key": "usp1220",
+   "title": "<1220> Analytical Procedure Life Cycle, United States Pharmacopeia\u2013National Formulary",
+   "grey": true
+  },
+  "status": "verified_web",
+  "note": "USP General Chapter <1220> Analytical Procedure Life Cycle, official 1 May 2022 (USP\u2013NF); Stage 3 = ongoing procedure performance verification",
+  "url": "https://www.gmp-compliance.org/gmp-news/analytical-procedure-life-cycle-new-usp-chapter-1220-published"
+ },
+ {
+  "key": "ichq14",
+  "claimed": {
+   "key": "ichq14",
+   "title": "ICH Q14 Analytical Procedure Development (Step 4, 2023)",
+   "grey": true
+  },
+  "status": "verified_web",
+  "note": "ICH Q14 Analytical Procedure Development; FDA guidance for industry March 2024",
+  "url": "https://fda.gov/media/161202/download"
+ },
+ {
+  "key": "ichq2r2",
+  "claimed": {
+   "key": "ichq2r2",
+   "title": "ICH Q2(R2) Validation of Analytical Procedures (Step 4, 2023)",
+   "grey": true
+  },
+  "status": "verified_web",
+  "note": "ICH Q2(R2) Validation of Analytical Procedures (companion to Q14)",
+  "url": "https://www.spectroscopyonline.com/view/quo-vadis-analytical-procedure-development-and-validation"
+ },
+ {
+  "key": "onlineactivetesting2026",
+  "claimed": {
+   "key": "onlineactivetesting2026",
+   "title": "Online Active Testing: Adaptive Importance Sampling for Unbiased Risk Estimation in Data Streams",
+   "arxiv": "2612.05567",
+   "grey": true
+  },
+  "status": "verified_arxiv",
+  "title": "Online Active Testing: Adaptive Importance Sampling for Unbiased Risk Estimation in Data Streams",
+  "authors": [
+   [
+    "Hugo Schmutz"
+   ],
+   [
+    "Hachem Kadri"
+   ],
+   [
+    "Thierry Arti\u00e8res"
+   ]
+  ],
+  "container": "arXiv:2612.05567",
+  "year": 2026
+ },
+ {
+  "key": "idrc2002shootout",
+  "claimed": {
+   "key": "idrc2002shootout",
+   "title": "IDRC 2002 software shootout data set (pharmaceutical tablets), distributed by Eigenvector Research",
+   "grey": true
+  },
+  "status": "verified_local",
+  "note": "Data file nir_shootout_2002.mat downloaded from eigenvector.com; checksum in code/data/checksums.json",
+  "url": "https://eigenvector.com/wp-content/uploads/2019/06/nir_shootout_2002.mat_.zip"
+ },
+ {
+  "key": "corn_cargill",
+  "claimed": {
+   "key": "corn_cargill",
+   "title": "Corn NIR data set (m5, mp5, mp6 instruments), Cargill, distributed by Eigenvector Research",
+   "grey": true
+  },
+  "status": "verified_local",
+  "note": "Data file corn.mat downloaded from eigenvector.com; checksum in code/data/checksums.json",
+  "url": "https://eigenvector.com/wp-content/uploads/2019/06/corn.mat_.zip"
  }
 ]

@@ -1,56 +1,276 @@
 [
-{"key":"ville1939","title":"Étude critique de la notion de collectif","grey":true},
-{"key":"ramdas2023savi","doi":"10.1214/23-STS894"},
-{"key":"waudbysmith2024betting","doi":"10.1093/jrsssb/qkad009"},
-{"key":"shafer2019game","doi":"10.1002/9781119526278"},
-{"key":"wald1945","doi":"10.1214/aoms/1177731118"},
-{"key":"page1954","doi":"10.1093/biomet/41.1-2.100"},
-{"key":"reynolds1999","doi":"10.1080/00224065.1999.11979900"},
-{"key":"shin2024edetectors","doi":"10.51387/23-NEJSDS51"},
-{"key":"vovk2021retrain","title":"Retrain or not retrain: Conformal test martingales for change-point detection"},
-{"key":"kossen2021active","title":"Active Testing: Sample-Efficient Model Evaluation"},
-{"key":"csillag2024active","title":"Active, anytime-valid risk controlling prediction sets"},
-{"key":"angelopoulos2023ppi","doi":"10.1126/science.adi6000"},
-{"key":"horvitz1952","doi":"10.1080/01621459.1952.10483446"},
-{"key":"robins1994","doi":"10.1080/01621459.1994.10476818"},
-{"key":"vovk2021evalues","doi":"10.1214/20-AOS2020"},
-{"key":"grunwald2024safe","doi":"10.1093/jrsssb/qkae011"},
-{"key":"howard2021cs","doi":"10.1214/20-AOS1991"},
-{"key":"clopper1934","doi":"10.1093/biomet/26.4.404"},
-{"key":"holm1979","title":"A simple sequentially rejective multiple test procedure"},
-{"key":"wilcoxon1945","doi":"10.2307/3001968"},
-{"key":"hubert2004sfstp","doi":"10.1016/j.jpba.2004.07.027"},
-{"key":"wold2001pls","doi":"10.1016/S0169-7439(01)00155-1"},
-{"key":"barnes1989snv","doi":"10.1366/0003702894202201"},
-{"key":"savitzky1964","doi":"10.1021/ac60214a047"},
-{"key":"feudale2002transfer","doi":"10.1016/S0169-7439(02)00085-0"},
-{"key":"workman2018transfer","doi":"10.1177/0003702817736064"},
-{"key":"wang1991pds","doi":"10.1021/ac00023a016"},
-{"key":"faber2003sep","doi":"10.1016/S0165-9936(03)00503-X"},
-{"key":"jackson1979q","doi":"10.1080/00401706.1979.10489779"},
-{"key":"nomikos1995","doi":"10.1080/00401706.1995.10485888"},
-{"key":"kourti1995","doi":"10.1016/0169-7439(95)80036-9"},
-{"key":"safanelli2023interlab","doi":"10.1016/j.geoderma.2023.116724"},
-{"key":"safanelli2025ossl","doi":"10.1371/journal.pone.0296545"},
-{"key":"viscarra2016global","doi":"10.1016/j.earscirev.2016.01.012"},
-{"key":"orgiazzi2018lucas","doi":"10.1111/ejss.12499"},
-{"key":"wise2015maintenance","doi":"10.1016/j.ifacol.2015.08.191"},
-{"key":"angelopoulos2023gentle","doi":"10.1561/2200000101"},
-{"key":"vovk2022alrw","doi":"10.1007/978-3-031-06649-8"},
-{"key":"bates2023outliers","doi":"10.1214/22-AOS2244"},
-{"key":"podkopaev2022tracking","title":"Tracking the risk of a deployed model and detecting harmful distribution shifts"},
-{"key":"prinster2025watch","title":"WATCH: Adaptive Monitoring for AI Deployments via Weighted-Conformal Martingales"},
-{"key":"imberg2020optimal","title":"Optimal sampling in unbiased active learning"},
-{"key":"rinnan2009preproc","doi":"10.1016/j.trac.2009.07.007"},
-{"key":"nikzad2018dipls","doi":"10.1021/acs.analchem.8b00498"},
-{"key":"wang2022ebh","doi":"10.1111/rssb.12489"},
-{"key":"ringel2024early","title":"Early Time Classification with Accumulated Accuracy Gap Control"},
-{"key":"kilian2025ppi","title":"Anytime-valid, Bayes-assisted, Prediction-Powered Inference"},
-{"key":"lucas_tablets_shootout","title":"IDRC 2002 software shootout","grey":true},
-{"key":"stone1974cv","doi":"10.1111/j.2517-6161.1974.tb00994.x"},
-{"key":"efron1979bootstrap","doi":"10.1214/aos/1176344552"},
-{"key":"lorden1971","doi":"10.1214/aoms/1177693055"},
-{"key":"jackson1959","doi":"10.1080/00401706.1959.10489859"},
-{"key":"demsar2006","title":"Statistical Comparisons of Classifiers over Multiple Data Sets"},
-{"key":"kotz_feasibility_kennardstone1969","doi":"10.1080/00401706.1969.10490666"}
+ {
+  "key": "ville1939",
+  "title": "\u00c9tude critique de la notion de collectif",
+  "grey": true
+ },
+ {
+  "key": "ramdas2023savi",
+  "doi": "10.1214/23-STS894"
+ },
+ {
+  "key": "waudbysmith2024betting",
+  "doi": "10.1093/jrsssb/qkad009"
+ },
+ {
+  "key": "shafer2019game",
+  "doi": "10.1002/9781119526278"
+ },
+ {
+  "key": "wald1945",
+  "doi": "10.1214/aoms/1177731118"
+ },
+ {
+  "key": "page1954",
+  "doi": "10.1093/biomet/41.1-2.100"
+ },
+ {
+  "key": "reynolds1999",
+  "doi": "10.1080/00224065.1999.11979900"
+ },
+ {
+  "key": "shin2024edetectors",
+  "doi": "10.51387/23-NEJSDS51"
+ },
+ {
+  "key": "vovk2021retrain",
+  "title": "Retrain or not retrain: Conformal test martingales for change-point detection"
+ },
+ {
+  "key": "kossen2021active",
+  "title": "Active Testing: Sample-Efficient Model Evaluation"
+ },
+ {
+  "key": "csillag2024active",
+  "title": "Active, anytime-valid risk controlling prediction sets"
+ },
+ {
+  "key": "angelopoulos2023ppi",
+  "doi": "10.1126/science.adi6000"
+ },
+ {
+  "key": "horvitz1952",
+  "doi": "10.1080/01621459.1952.10483446"
+ },
+ {
+  "key": "robins1994",
+  "doi": "10.1080/01621459.1994.10476818"
+ },
+ {
+  "key": "vovk2021evalues",
+  "doi": "10.1214/20-AOS2020"
+ },
+ {
+  "key": "grunwald2024safe",
+  "doi": "10.1093/jrsssb/qkae011"
+ },
+ {
+  "key": "howard2021cs",
+  "doi": "10.1214/20-AOS1991"
+ },
+ {
+  "key": "clopper1934",
+  "doi": "10.1093/biomet/26.4.404"
+ },
+ {
+  "key": "holm1979",
+  "title": "A simple sequentially rejective multiple test procedure"
+ },
+ {
+  "key": "wilcoxon1945",
+  "doi": "10.2307/3001968"
+ },
+ {
+  "key": "hubert2004sfstp",
+  "doi": "10.1016/j.jpba.2004.07.027"
+ },
+ {
+  "key": "wold2001pls",
+  "doi": "10.1016/S0169-7439(01)00155-1"
+ },
+ {
+  "key": "barnes1989snv",
+  "doi": "10.1366/0003702894202201"
+ },
+ {
+  "key": "savitzky1964",
+  "doi": "10.1021/ac60214a047"
+ },
+ {
+  "key": "feudale2002transfer",
+  "doi": "10.1016/S0169-7439(02)00085-0"
+ },
+ {
+  "key": "workman2018transfer",
+  "doi": "10.1177/0003702817736064"
+ },
+ {
+  "key": "wang1991pds",
+  "doi": "10.1021/ac00023a016"
+ },
+ {
+  "key": "faber2003sep",
+  "doi": "10.1016/S0165-9936(03)00503-X"
+ },
+ {
+  "key": "jackson1979q",
+  "doi": "10.1080/00401706.1979.10489779"
+ },
+ {
+  "key": "nomikos1995",
+  "doi": "10.1080/00401706.1995.10485888"
+ },
+ {
+  "key": "kourti1995",
+  "doi": "10.1016/0169-7439(95)80036-9"
+ },
+ {
+  "key": "safanelli2023interlab",
+  "doi": "10.1016/j.geoderma.2023.116724"
+ },
+ {
+  "key": "safanelli2025ossl",
+  "doi": "10.1371/journal.pone.0296545"
+ },
+ {
+  "key": "viscarra2016global",
+  "doi": "10.1016/j.earscirev.2016.01.012"
+ },
+ {
+  "key": "orgiazzi2018lucas",
+  "doi": "10.1111/ejss.12499"
+ },
+ {
+  "key": "wise2015maintenance",
+  "doi": "10.1016/j.ifacol.2015.08.191"
+ },
+ {
+  "key": "angelopoulos2023gentle",
+  "doi": "10.1561/2200000101"
+ },
+ {
+  "key": "vovk2022alrw",
+  "doi": "10.1007/978-3-031-06649-8"
+ },
+ {
+  "key": "bates2023outliers",
+  "doi": "10.1214/22-AOS2244"
+ },
+ {
+  "key": "podkopaev2022tracking",
+  "title": "Tracking the risk of a deployed model and detecting harmful distribution shifts"
+ },
+ {
+  "key": "prinster2025watch",
+  "title": "WATCH: Adaptive Monitoring for AI Deployments via Weighted-Conformal Martingales"
+ },
+ {
+  "key": "imberg2020optimal",
+  "title": "Optimal sampling in unbiased active learning"
+ },
+ {
+  "key": "rinnan2009preproc",
+  "doi": "10.1016/j.trac.2009.07.007"
+ },
+ {
+  "key": "nikzad2018dipls",
+  "doi": "10.1021/acs.analchem.8b00498"
+ },
+ {
+  "key": "wang2022ebh",
+  "doi": "10.1111/rssb.12489"
+ },
+ {
+  "key": "ringel2024early",
+  "title": "Early Time Classification with Accumulated Accuracy Gap Control"
+ },
+ {
+  "key": "kilian2025ppi",
+  "title": "Anytime-valid, Bayes-assisted, Prediction-Powered Inference"
+ },
+ {
+  "key": "lucas_tablets_shootout",
+  "title": "IDRC 2002 software shootout",
+  "grey": true
+ },
+ {
+  "key": "stone1974cv",
+  "doi": "10.1111/j.2517-6161.1974.tb00994.x"
+ },
+ {
+  "key": "efron1979bootstrap",
+  "doi": "10.1214/aos/1176344552"
+ },
+ {
+  "key": "lorden1971",
+  "doi": "10.1214/aoms/1177693055"
+ },
+ {
+  "key": "jackson1959",
+  "doi": "10.1080/00401706.1959.10489859"
+ },
+ {
+  "key": "demsar2006",
+  "title": "Statistical Comparisons of Classifiers over Multiple Data Sets"
+ },
+ {
+  "key": "kotz_feasibility_kennardstone1969",
+  "doi": "10.1080/00401706.1969.10490666"
+ },
+ {
+  "key": "pn2027talanta",
+  "doi": "10.1016/j.talanta.2026.130941",
+  "title": "Group-conformal calibration of near-infrared prediction intervals for new seasons, instruments and regions using PLS diagnostics"
+ },
+ {
+  "key": "shafer2019book",
+  "doi": "10.1002/9781119526278",
+  "title": "Game-Theoretic Foundations for Probability and Finance"
+ },
+ {
+  "key": "kerby2014",
+  "doi": "10.2466/11.IT.3.1",
+  "title": "The simple difference formula: an approach to teaching nonparametric correlation"
+ },
+ {
+  "key": "hodges1963",
+  "doi": "10.1214/aoms/1177704172",
+  "title": "Estimates of location based on rank tests"
+ },
+ {
+  "key": "roberts1959",
+  "doi": "10.1080/00401706.1959.10489860",
+  "title": "Control chart tests based on geometric moving averages"
+ },
+ {
+  "key": "usp1220",
+  "title": "<1220> Analytical Procedure Life Cycle, United States Pharmacopeia\u2013National Formulary",
+  "grey": true
+ },
+ {
+  "key": "ichq14",
+  "title": "ICH Q14 Analytical Procedure Development (Step 4, 2023)",
+  "grey": true
+ },
+ {
+  "key": "ichq2r2",
+  "title": "ICH Q2(R2) Validation of Analytical Procedures (Step 4, 2023)",
+  "grey": true
+ },
+ {
+  "key": "onlineactivetesting2026",
+  "title": "Online Active Testing: Adaptive Importance Sampling for Unbiased Risk Estimation in Data Streams",
+  "arxiv": "2612.05567",
+  "grey": true
+ },
+ {
+  "key": "idrc2002shootout",
+  "title": "IDRC 2002 software shootout data set (pharmaceutical tablets), distributed by Eigenvector Research",
+  "grey": true
+ },
+ {
+  "key": "corn_cargill",
+  "title": "Corn NIR data set (m5, mp5, mp6 instruments), Cargill, distributed by Eigenvector Research",
+  "grey": true
+ }
 ]

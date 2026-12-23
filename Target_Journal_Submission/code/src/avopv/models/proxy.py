@@ -20,7 +20,8 @@ class ExceedanceProxy:
     def fit(self, F, exceed):
         exceed = np.asarray(exceed).astype(int)
         if exceed.min() == exceed.max():         # degenerate: constant rate
-            self.const_ = float(exceed.mean()); return self
+            # degenerate (all 0 or all 1): smoothed constant rate (k + 0.5)/(n + 1), never exactly 0 or 1
+            self.const_ = float((exceed.sum() + 0.5) / (len(exceed) + 1.0)); return self
         self.const_ = None
         self.m_ = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)).fit(F[:, self.cols], exceed)
         return self

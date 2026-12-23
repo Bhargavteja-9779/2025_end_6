@@ -1,0 +1,7 @@
+method,microseconds_per_sample,state_floats
+AV-A (test),16.33181299998796,8
+AV-A-hedge,21.404520500004764,25
+B4 Bernoulli CUSUM,1.8872718500006158,1
+B5 EWMA,1.3165292499934367,1
+B7 CTM,6.756235000011657,O(t) (rank set)
+PLS prediction + T2/Q + 10-bag spread (525 variables),20.061808999980713,model

@@ -89,6 +89,10 @@ def run_methods(bundle, cfg, methods, R, b, pre, post, seed, alpha=None, p0=None
             res = bl.run_cusum(E, U, b, p0, alpha, cfg["baselines"]["cusum_ratio"], h=_cached_h("cusum", T, p0, b, alpha, cfg))
         elif m == "B4-cusum-50k":
             res = bl.run_cusum(E, U, b, p0, alpha, cfg["baselines"]["cusum_ratio"], h=_cached_h("cusum", cfg["baselines"]["long_horizon"], p0, b, alpha, cfg))
+        elif m == "B4-cusum-2k":     # designed (MC-calibrated) for a 2,000-sample horizon, run on the whole stream
+            res = bl.run_cusum(E, U, b, p0, alpha, cfg["baselines"]["cusum_ratio"], h=_cached_h("cusum", 2000, p0, b, alpha, cfg))
+        elif m == "B5-ewma-2k":
+            res = bl.run_ewma(E, U, b, p0, alpha, cfg["baselines"]["ewma_lambda"], h=_cached_h("ewma", 2000, p0, b, alpha, cfg))
         elif m == "B5-ewma":
             res = bl.run_ewma(E, U, b, p0, alpha, cfg["baselines"]["ewma_lambda"], h=_cached_h("ewma", T, p0, b, alpha, cfg))
         elif m == "B6-QT2-cusum":

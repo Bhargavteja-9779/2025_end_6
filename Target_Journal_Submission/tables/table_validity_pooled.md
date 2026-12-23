@@ -1,0 +1,26 @@
+| null                   | method        |   n_streams |   alarms |   fa_pooled |   ci_lo |   ci_hi |
+|:-----------------------|:--------------|------------:|---------:|------------:|--------:|--------:|
+| iid_boundary           | AV-A          |       21000 |       54 |       0.003 |   0.002 |   0.003 |
+| iid_boundary           | AV-A-DR       |       21000 |        0 |       0     |   0     |   0     |
+| iid_boundary           | AV-A-g98      |       21000 |       46 |       0.002 |   0.002 |   0.003 |
+| iid_boundary           | AV-A-hedge    |       21000 |       67 |       0.003 |   0.002 |   0.004 |
+| iid_boundary           | AV-A-mix      |       21000 |      415 |       0.02  |   0.018 |   0.022 |
+| iid_boundary           | AV-U          |       21000 |       68 |       0.003 |   0.003 |   0.004 |
+| iid_boundary           | B1-binom      |       21000 |     3795 |       0.181 |   0.176 |   0.186 |
+| iid_boundary           | B2-binom-bonf |       21000 |      246 |       0.012 |   0.01  |   0.013 |
+| iid_boundary           | B3-pchart     |       21000 |      246 |       0.012 |   0.01  |   0.013 |
+| iid_boundary           | B4-cusum      |       21000 |     1058 |       0.05  |   0.047 |   0.053 |
+| iid_boundary           | B4-cusum-50k  |       21000 |       11 |       0.001 |   0     |   0.001 |
+| iid_boundary           | B5-ewma       |       21000 |     1025 |       0.049 |   0.046 |   0.052 |
+| nonstationary_boundary | AV-A          |       21000 |        3 |       0     |   0     |   0     |
+| nonstationary_boundary | AV-A-DR       |       21000 |        0 |       0     |   0     |   0     |
+| nonstationary_boundary | AV-A-g98      |       21000 |        3 |       0     |   0     |   0     |
+| nonstationary_boundary | AV-A-hedge    |       21000 |        4 |       0     |   0     |   0     |
+| nonstationary_boundary | AV-A-mix      |       21000 |      212 |       0.01  |   0.009 |   0.012 |
+| nonstationary_boundary | AV-U          |       21000 |        5 |       0     |   0     |   0.001 |
+| nonstationary_boundary | B1-binom      |       21000 |      739 |       0.035 |   0.033 |   0.038 |
+| nonstationary_boundary | B2-binom-bonf |       21000 |       36 |       0.002 |   0.001 |   0.002 |
+| nonstationary_boundary | B3-pchart     |       21000 |       36 |       0.002 |   0.001 |   0.002 |
+| nonstationary_boundary | B4-cusum      |       21000 |       97 |       0.005 |   0.004 |   0.006 |
+| nonstationary_boundary | B4-cusum-50k  |       21000 |        0 |       0     |   0     |   0     |
+| nonstationary_boundary | B5-ewma       |       21000 |      209 |       0.01  |   0.009 |   0.011 |

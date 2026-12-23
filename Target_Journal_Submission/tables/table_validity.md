@@ -1,0 +1,26 @@
+| null                   | method        |   units |   fa_mean |   fa_max |   fa_hi_max |   units_valid |
+|:-----------------------|:--------------|--------:|----------:|---------:|------------:|--------------:|
+| iid_boundary           | AV-A          |      21 |     0.003 |    0.01  |       0.018 |            21 |
+| iid_boundary           | AV-A-DR       |      21 |     0     |    0     |       0.004 |            21 |
+| iid_boundary           | AV-A-g98      |      21 |     0.002 |    0.007 |       0.014 |            21 |
+| iid_boundary           | AV-A-hedge    |      21 |     0.003 |    0.011 |       0.02  |            21 |
+| iid_boundary           | AV-A-mix      |      21 |     0.02  |    0.029 |       0.041 |            21 |
+| iid_boundary           | AV-U          |      21 |     0.003 |    0.006 |       0.013 |            21 |
+| iid_boundary           | B1-binom      |      21 |     0.181 |    0.197 |       0.223 |             0 |
+| iid_boundary           | B2-binom-bonf |      21 |     0.012 |    0.017 |       0.027 |            21 |
+| iid_boundary           | B3-pchart     |      21 |     0.012 |    0.017 |       0.027 |            21 |
+| iid_boundary           | B4-cusum      |      21 |     0.05  |    0.062 |       0.079 |            10 |
+| iid_boundary           | B4-cusum-50k  |      21 |     0.001 |    0.004 |       0.01  |            21 |
+| iid_boundary           | B5-ewma       |      21 |     0.049 |    0.059 |       0.075 |            14 |
+| nonstationary_boundary | AV-A          |      21 |     0     |    0.002 |       0.007 |            21 |
+| nonstationary_boundary | AV-A-DR       |      21 |     0     |    0     |       0.004 |            21 |
+| nonstationary_boundary | AV-A-g98      |      21 |     0     |    0.002 |       0.007 |            21 |
+| nonstationary_boundary | AV-A-hedge    |      21 |     0     |    0.002 |       0.007 |            21 |
+| nonstationary_boundary | AV-A-mix      |      21 |     0.01  |    0.03  |       0.043 |            21 |
+| nonstationary_boundary | AV-U          |      21 |     0     |    0.001 |       0.006 |            21 |
+| nonstationary_boundary | B1-binom      |      21 |     0.035 |    0.169 |       0.194 |            15 |
+| nonstationary_boundary | B2-binom-bonf |      21 |     0.002 |    0.013 |       0.022 |            21 |
+| nonstationary_boundary | B3-pchart     |      21 |     0.002 |    0.013 |       0.022 |            21 |
+| nonstationary_boundary | B4-cusum      |      21 |     0.005 |    0.041 |       0.055 |            21 |
+| nonstationary_boundary | B4-cusum-50k  |      21 |     0     |    0     |       0.004 |            21 |
+| nonstationary_boundary | B5-ewma       |      21 |     0.01  |    0.038 |       0.052 |            21 |

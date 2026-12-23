@@ -1,0 +1,7 @@
+scenario,setting,stream,fwer,n,fa_pre,power,delay_median
+S14,Bonferroni K/alpha (FWER),boundary_null,0.003,1000,,,
+S14,per-property 1/alpha (uncorrected),boundary_null,0.029,1000,,,
+S14,Bonferroni K/alpha (FWER),change,,200,0.0,1.0,86.5
+S15,Bonferroni K/alpha (FWER),boundary_null,0.001,1000,,,
+S15,per-property 1/alpha (uncorrected),boundary_null,0.026,1000,,,
+S15,Bonferroni K/alpha (FWER),change,,200,0.0,1.0,80.5

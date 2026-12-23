@@ -11,7 +11,7 @@ from avopv.monitoring.streams import make_streams, gather
 from avopv.monitoring import eprocess as ep, baselines as bl
 from avopv.utils import PATHS, ROOT, ensure_dirs, get_logger, save_json
 
-CFG = yaml.safe_load(open(os.path.join(ROOT, "config", "default.yaml")))
+with open(os.path.join(ROOT, "config", "default.yaml")) as _f: CFG = yaml.safe_load(_f)
 RAW = os.path.join(PATHS["results"], "raw")
 MAIN = ["AV-A", "AV-U", "B1-binom", "B2-binom-bonf", "B3-pchart", "B4-cusum", "B4-cusum-50k", "B5-ewma", "B6-QT2-cusum", "B7-CTM"]
 LABEL_BASED = ["AV-A", "AV-U", "AV-A-hedge", "AV-A-g98", "AV-A-mix", "AV-A-DR", "B1-binom", "B2-binom-bonf", "B3-pchart", "B4-cusum", "B4-cusum-50k", "B5-ewma"]
@@ -81,8 +81,8 @@ def exp_validity(B, R, quick=False):
         d = run_methods(b, CFG, LABEL_BASED, R, CFG["budget"], T, 0, 0, lam=lam_a, stream_override=(idx, U, th))
         d["scenario"] = unit(sid, prop); d["null"] = "iid_boundary"; dfs.append(d)
         # (b) non-stationary null: terciles of g, blocks of 250 cycling high, low, mid
-        terc = np.quantile(pin["g"], [1 / 3, 2 / 3]); lab = np.digitize(pin["g"], terc)
-        lam_b = max(_boundary_lambda(pin["abs_err"][lab == k], p0) for k in range(3) if np.sum(lab == k) > 10)
+        rk = np.argsort(np.argsort(pin["g"], kind="stable"), kind="stable"); lab = (3 * rk) // n   # rank terciles (ties broken by order)
+        lam_b = max(_boundary_lambda(pin["abs_err"][lab == k], p0) for k in range(3))
         order = [2, 0, 1]; idx = np.empty((R, T), dtype=np.int64)
         for t0 in range(0, T, 250):
             k = order[(t0 // 250) % 3]; members = np.flatnonzero(lab == k)
@@ -106,7 +106,7 @@ def exp_long_horizon(B, R, T=20000, quick=False):
         b = B[key]; pin = b["pools"]["indomain"]; n = len(pin["y"]); rng = np.random.default_rng(CFG["seed"] + 991 + i)
         idx = rng.integers(0, n, size=(R, T)); U = rng.random((R, T)); th = rng.random((R, T))
         lam_a = _boundary_lambda(pin["abs_err"], p0)
-        d = run_methods(b, CFG, ["AV-A", "AV-U", "B1-binom", "B3-pchart", "B4-cusum", "B4-cusum-50k", "B5-ewma"], R, CFG["budget"], T, 0, 0, lam=lam_a, stream_override=(idx, U, th))
+        d = run_methods(b, CFG, ["AV-A", "AV-U", "B1-binom", "B3-pchart", "B4-cusum", "B4-cusum-2k", "B4-cusum-50k", "B5-ewma", "B5-ewma-2k"], R, CFG["budget"], T, 0, 0, lam=lam_a, stream_override=(idx, U, th))
         d["scenario"] = unit(*key); d["null"] = "boundary_T20000"; dfs.append(d)
         d = run_methods(b, CFG, ["B6-QT2-cusum", "B7-CTM"], R, CFG["budget"], T, 0, 0, stream_override=(idx, U, th))
         d["scenario"] = unit(*key); d["null"] = "indomain_T20000"; dfs.append(d)
@@ -179,6 +179,7 @@ def exp_robustness(B, R, quick=False):
     # (iv) multi-property FWER on corn: boundary null family-wise false alarm and detection
     rows = []
     for sid in ("S14", "S15"):
+        if (sid, "moisture") not in B: continue
         props = ["moisture", "oil", "protein", "starch"]; bs = [B[(sid, p)] for p in props]
         n = len(bs[0]["pools"]["indomain"]["y"]); rng = np.random.default_rng(CFG["seed"] + int(sid[1:]))
         T = 2000; Rv = R * 5; idx = rng.integers(0, n, size=(Rv, T)); U = rng.random((Rv, T))
@@ -260,7 +261,7 @@ def exp_error_analysis(B):
     return df
 
 
-def run(mode="full"):
+def run(mode="full", only=None):
     ensure_dirs(); quick = mode == "quick"
     Rm = CFG["replications"]["quick"] if quick else CFG["replications"]["main"]
     Rv = CFG["replications"]["quick"] if quick else CFG["replications"]["validity"]
@@ -273,9 +274,10 @@ def run(mode="full"):
                      ("long_horizon", lambda: exp_long_horizon(B, Rm if not quick else 10, 20000 if not quick else 4000, quick)),
                      ("budget", lambda: exp_budget(B, Rm, quick)), ("ablation", lambda: exp_ablation(B, Rm, quick=quick)),
                      ("robustness", lambda: exp_robustness(B, Rm, quick)), ("compute", lambda: exp_compute(B)), ("error", lambda: exp_error_analysis(B))]:
+        if only and name not in only: continue
         t0 = time.time(); fn(); timings[name] = time.time() - t0; log.info(f"== {name} finished in {timings[name]:.0f}s")
-    save_json({"mode": mode, "timings_s": timings}, os.path.join(PATHS["results"], f"run_info_{mode}.json"))
+    save_json({"mode": mode, "timings_s": timings}, os.path.join(PATHS["results"], f"run_info_{mode}{'_' + '_'.join(only) if only else ''}.json"))
 
 
 if __name__ == "__main__":
-    run(sys.argv[1] if len(sys.argv) > 1 else "full")
+    run(sys.argv[1] if len(sys.argv) > 1 else "full", sys.argv[2:] or None)

@@ -24,3 +24,11 @@
 2026-12-23 05:08:29,802 build_scenarios INFO S15 oil model=pls nLV=3 lambda=0.1651 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=0.167
 2026-12-23 05:08:29,804 build_scenarios INFO S15 protein model=pls nLV=8 lambda=0.2485 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=1.000
 2026-12-23 05:08:29,806 build_scenarios INFO S15 starch model=pls nLV=14 lambda=0.2327 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=1.000
+2026-12-23 05:17:46,213 build_scenarios INFO S14 moisture model=pls nLV=5 lambda=0.3695 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=1.000
+2026-12-23 05:17:46,220 build_scenarios INFO S14 oil model=pls nLV=13 lambda=0.1002 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=0.900
+2026-12-23 05:17:46,226 build_scenarios INFO S14 protein model=pls nLV=10 lambda=0.1931 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=1.000
+2026-12-23 05:17:46,228 build_scenarios INFO S14 starch model=pls nLV=17 lambda=0.1924 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=1.000
+2026-12-23 05:17:47,058 build_scenarios INFO S15 moisture model=pls nLV=3 lambda=0.2792 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=1.000
+2026-12-23 05:17:47,070 build_scenarios INFO S15 oil model=pls nLV=3 lambda=0.1651 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=0.167
+2026-12-23 05:17:47,075 build_scenarios INFO S15 protein model=pls nLV=8 lambda=0.2485 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=1.000
+2026-12-23 05:17:47,081 build_scenarios INFO S15 starch model=pls nLV=14 lambda=0.2327 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=1.000
