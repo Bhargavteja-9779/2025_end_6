@@ -1,0 +1,211 @@
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:05:02,694 build_scenarios INFO S01 soc model=pls nLV=20 lambda=8.251 n={'validation': 2467, 'indomain': 4126, 'target': 3482} exceed: val=0.050 indom=0.040 target=0.089
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:05:13,546 build_scenarios INFO S02 soc model=pls nLV=16 lambda=7.33 n={'validation': 2515, 'indomain': 4055, 'target': 1318} exceed: val=0.050 indom=0.048 target=0.105
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:05:27,187 build_scenarios INFO S03 soc model=pls nLV=17 lambda=6.462 n={'validation': 2429, 'indomain': 4075, 'target': 6000} exceed: val=0.050 indom=0.056 target=0.106
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:05:35,959 build_scenarios INFO S04 clay model=pls nLV=11 lambda=20.41 n={'validation': 2013, 'indomain': 3439, 'target': 3739} exceed: val=0.050 indom=0.056 target=0.344
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:05:44,157 build_scenarios INFO S05 clay model=pls nLV=12 lambda=21.12 n={'validation': 2078, 'indomain': 3343, 'target': 6000} exceed: val=0.050 indom=0.042 target=0.319
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:05:52,705 build_scenarios INFO S06 clay model=pls nLV=14 lambda=21.57 n={'validation': 1992, 'indomain': 3410, 'target': 1676} exceed: val=0.050 indom=0.047 target=0.201
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:06:06,465 build_scenarios INFO S07 ph model=pls nLV=23 lambda=1.529 n={'validation': 2046, 'indomain': 3564, 'target': 6000} exceed: val=0.050 indom=0.051 target=0.978
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:06:31,195 build_scenarios INFO S08 soc model=pls nLV=21 lambda=2.743 n={'validation': 8910, 'indomain': 14879, 'target': 333} exceed: val=0.050 indom=0.052 target=0.138
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:07:01,701 build_scenarios INFO S09 clay model=pls nLV=20 lambda=13.04 n={'validation': 8136, 'indomain': 13594, 'target': 3738} exceed: val=0.050 indom=0.054 target=0.228
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:07:29,448 build_scenarios INFO S10 clay model=pls nLV=15 lambda=13.05 n={'validation': 8100, 'indomain': 13198, 'target': 1896} exceed: val=0.050 indom=0.061 target=0.586
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:07:57,312 build_scenarios INFO S11 ph model=pls nLV=23 lambda=1.189 n={'validation': 8582, 'indomain': 13973, 'target': 1904} exceed: val=0.050 indom=0.053 target=0.062
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:08:28,994 build_scenarios INFO S12 clay model=pls nLV=22 lambda=12.67 n={'validation': 8075, 'indomain': 13348, 'target': 494} exceed: val=0.050 indom=0.056 target=0.498
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:08:29,150 build_scenarios INFO S13 api model=pls nLV=5 lambda=7.833 n={'validation': 40, 'indomain': 460, 'target': 460} exceed: val=0.050 indom=0.035 target=0.122
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:08:29,522 build_scenarios INFO S14 moisture model=pls nLV=5 lambda=0.3695 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=1.000
+2026-12-23 05:08:29,524 build_scenarios INFO S14 oil model=pls nLV=13 lambda=0.1002 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=0.900
+2026-12-23 05:08:29,527 build_scenarios INFO S14 protein model=pls nLV=10 lambda=0.1931 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=1.000
+2026-12-23 05:08:29,529 build_scenarios INFO S14 starch model=pls nLV=17 lambda=0.1924 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=1.000
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+2026-12-23 05:08:29,800 build_scenarios INFO S15 moisture model=pls nLV=3 lambda=0.2792 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=1.000
+2026-12-23 05:08:29,802 build_scenarios INFO S15 oil model=pls nLV=3 lambda=0.1651 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=0.167
+2026-12-23 05:08:29,804 build_scenarios INFO S15 protein model=pls nLV=8 lambda=0.2485 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=1.000
+2026-12-23 05:08:29,806 build_scenarios INFO S15 starch model=pls nLV=14 lambda=0.2327 n={'validation': 30, 'indomain': 30, 'target': 30} exceed: val=0.067 indom=0.067 target=1.000

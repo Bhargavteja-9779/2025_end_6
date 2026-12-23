@@ -1,0 +1,106 @@
+"""Anytime-valid fitness-for-purpose monitors (AV-OPV) based on betting test supermartingales.
+
+H0: P(E_t = 1 | F_{t-1}) <= p0 for all t, with E_t = 1{|yhat_t - y_t| > lambda}.
+Increment (IPW):  Z_t = S_t E_t / pi_t          (Z_t >= 0)
+Increment (DR):   Z_t = g_t + S_t (E_t - g_t) / pi_t
+Wealth:           W_t = prod_s (1 + kappa_s (Z_s - p0)),  kappa_s F_{s-1}-measurable, kappa_s in [0, kappa_max]
+Since E[Z_t | F_{t-1}] = P(E_t=1 | F_{t-1}) <= p0 under H0 (S_t ~ Bernoulli(pi_t) independent of y_t given x_t and the
+past), W is a non-negative supermartingale and P(sup_t W_t >= 1/alpha) <= alpha (Ville's inequality).
+All functions are vectorised over replications (rows)."""
+import numpy as np
+
+
+def run_av(E, g, U, p0, alpha, b, policy="adaptive", estimator="ipw", bet="agrapa_disc", discount=0.98,
+           bet_clip=0.5, pi_min_factor=0.25, c0=None, mode="test", gammas=(0.5, 0.8, 0.9, 0.95, 0.98), spend_window=50, kappa_fixed=None, return_paths=False, mark=None):
+    """Run the AV-OPV monitor on R streams. E, g, U: arrays R x T. Returns dict with alarm time (-1 = none),
+    references used until alarm and in total, and optionally the log-wealth path."""
+    R, T = E.shape
+    pi_min = pi_min_factor * b
+    kmax = 1.0 / p0 if estimator == "ipw" else 1.0 / (1.0 / pi_min - 1.0 + p0)
+    hs = np.sqrt(g)
+    c_sum = np.full(R, c0 if c0 is not None else float(np.mean(hs))); c_cnt = np.ones(R)
+    spent = np.zeros(R)
+    # discounted moments of Z for aGRAPA (pseudo-observation at p0 so that kappa starts at 0)
+    d = discount ** b if bet == "agrapa_disc" else 1.0
+    w0 = np.full(R, 1.0); m1 = np.full(R, p0); m2 = np.full(R, p0 * p0 + p0 * (1 - p0) / b)
+    logW = np.zeros(R); alarm = np.full(R, -1); refs_at_alarm = np.full(R, -1)
+    grid = kmax * bet_clip * 0.5 ** np.arange(8) if bet == "mixture" else None
+    if bet == "hedge":   # average of discounted-aGRAPA test supermartingales over memory lengths (still a supermartingale)
+        G = np.array(gammas) ** b; nG = len(G)
+        hw0 = np.ones((R, nG)); hm1 = np.full((R, nG), p0); hm2 = np.full((R, nG), p0 * p0 + p0 * (1 - p0) / b)
+        hlogW = np.zeros((R, nG))
+    logWg = np.zeros((R, len(grid))) if grid is not None else None
+    path = np.zeros((R, T)) if return_paths else None
+    spent_mark = np.zeros(R)
+    for t in range(T):
+        if policy == "uniform":
+            pi = np.full(R, b)
+        else:
+            pi = b * hs[:, t] / (c_sum / c_cnt)
+            ctrl = np.clip((b * (t + 1) - spent + b * spend_window) / (b * spend_window), 0.0, 2.0)  # symmetric spend controller
+            pi = np.clip(pi * ctrl, pi_min, 1.0)
+        S = U[:, t] < pi
+        spent += S
+        Et = E[:, t]
+        if estimator == "ipw":
+            Z = S * Et / pi
+        else:
+            Z = g[:, t] + S * (Et - g[:, t]) / pi
+        # predictable bet (computed from moments up to t-1)
+        if bet in ("agrapa_disc", "agrapa_cum"):
+            mu = m1 / w0; var = np.maximum(m2 / w0 - mu * mu, 1e-12); dlt = mu - p0
+            kap = np.clip(dlt / (var + dlt * dlt), 0.0, bet_clip * kmax)
+        elif bet == "fixed":
+            kap = np.full(R, kappa_fixed)
+        if bet == "hedge":
+            mu = hm1 / hw0; var = np.maximum(hm2 / hw0 - mu * mu, 1e-12); dlt = mu - p0
+            kh = np.clip(dlt / (var + dlt * dlt), 0.0, bet_clip * kmax)
+            inc_h = np.log1p(kh * (Z[:, None] - p0))
+            hlogW = inc_h + (hlogW if mode == "test" else np.maximum(hlogW, 0.0))
+            stat = np.logaddexp.reduce(hlogW, axis=1) - np.log(nG)
+            hw0 = G * hw0 + 1.0; hm1 = G * hm1 + Z[:, None]; hm2 = G * hm2 + (Z * Z)[:, None]
+        elif bet == "mixture":
+            logWg += np.log1p(grid[None, :] * (Z[:, None] - p0))
+            lw = np.logaddexp.reduce(logWg, axis=1) - np.log(len(grid))
+            stat = lw
+        else:
+            inc = np.log1p(kap * (Z - p0))
+            if mode == "test":
+                logW = logW + inc
+            else:   # e-CUSUM detector: M_t = (1+kappa(Z-p0)) * max(M_{t-1}, 1)
+                logW = inc + np.maximum(logW, 0.0)
+            stat = logW
+        # update moments with Z_t (after betting)
+        w0 = d * w0 + 1.0; m1 = d * m1 + Z; m2 = d * m2 + Z * Z
+        if policy != "uniform":
+            c_sum += hs[:, t]; c_cnt += 1
+        newly = (alarm < 0) & (stat >= np.log(1.0 / alpha))
+        alarm[newly] = t; refs_at_alarm[newly] = spent[newly]
+        if return_paths: path[:, t] = stat
+        if mark is not None and t == mark: spent_mark = spent.copy()
+    out = {"alarm": alarm, "refs_at_alarm": refs_at_alarm, "refs_total": spent, "refs_mark": spent_mark}
+    if return_paths: out["path"] = path
+    return out
+
+
+def run_av_multi(E_list, g_list, U, p0, alpha, b, **kw):
+    """Multi-property monitoring with a shared sampling policy (driven by max_k g_k) and anytime FWER control:
+    property k alarms when W^(k) >= K/alpha (union bound over K test supermartingales)."""
+    K = len(E_list); gmax = np.maximum.reduce(g_list)
+    res = []
+    for k in range(K):
+        # same pi sequence for every property: pass the shared proxy to the sampler, property-specific E and g
+        r = run_av_shared(E_list[k], g_list[k], gmax, U, p0, alpha / K, b, **kw)
+        res.append(r)
+    first = np.min(np.where(np.stack([r["alarm"] for r in res]) < 0, 10**9, np.stack([r["alarm"] for r in res])), axis=0)
+    first[first == 10**9] = -1
+    return {"per_property": res, "alarm_any": first}
+
+
+def run_av_shared(E, g_est, g_sample, U, p0, alpha, b, **kw):
+    """As run_av but the sampling policy uses g_sample while the DR control variate (if any) uses g_est.
+    With the IPW estimator, g_est is unused."""
+    est = kw.get("estimator", "ipw")
+    if est == "ipw":
+        return run_av(E, g_sample, U, p0, alpha, b, **kw)
+    raise NotImplementedError("shared sampling implemented for the IPW estimator")

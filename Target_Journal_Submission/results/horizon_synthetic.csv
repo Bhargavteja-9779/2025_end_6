@@ -1,0 +1,49 @@
+part,q_in,method,horizon,value,p1
+false_alarm,0.1,CUSUM(T_design=2000),2000.0,0.051,
+false_alarm,0.1,CUSUM(T_design=2000),10000.0,0.28,
+false_alarm,0.1,CUSUM(T_design=2000),50000.0,0.825,
+false_alarm,0.1,CUSUM(T_design=10000),2000.0,0.004,
+false_alarm,0.1,CUSUM(T_design=10000),10000.0,0.044,
+false_alarm,0.1,CUSUM(T_design=10000),50000.0,0.231,
+false_alarm,0.1,CUSUM(T_design=50000),2000.0,0.001,
+false_alarm,0.1,CUSUM(T_design=50000),10000.0,0.007,
+false_alarm,0.1,CUSUM(T_design=50000),50000.0,0.046,
+false_alarm,0.1,"AV-U (test, horizon-free)",2000.0,0.002,
+false_alarm,0.1,"AV-U (test, horizon-free)",10000.0,0.018,
+false_alarm,0.1,"AV-U (test, horizon-free)",50000.0,0.028,
+false_alarm,0.05,CUSUM(T_design=2000),2000.0,0.001,
+false_alarm,0.05,CUSUM(T_design=2000),10000.0,0.004,
+false_alarm,0.05,CUSUM(T_design=2000),50000.0,0.014,
+false_alarm,0.05,CUSUM(T_design=10000),2000.0,0.0,
+false_alarm,0.05,CUSUM(T_design=10000),10000.0,0.001,
+false_alarm,0.05,CUSUM(T_design=10000),50000.0,0.002,
+false_alarm,0.05,CUSUM(T_design=50000),2000.0,0.0,
+false_alarm,0.05,CUSUM(T_design=50000),10000.0,0.0,
+false_alarm,0.05,CUSUM(T_design=50000),50000.0,0.0,
+false_alarm,0.05,"AV-U (test, horizon-free)",2000.0,0.0,
+false_alarm,0.05,"AV-U (test, horizon-free)",10000.0,0.0,
+false_alarm,0.05,"AV-U (test, horizon-free)",50000.0,0.0,
+delay,,CUSUM(T_design=2000),,2237.27,0.15
+delay,,CUSUM(T_design=10000),,2707.0,0.15
+delay,,CUSUM(T_design=50000),,2901.176,0.15
+delay,,"AV-U (test, gamma=0.9)",,2844.235,0.15
+delay,,"AV-U (test, gamma=0.98)",,2888.379,0.15
+delay,,"AV-U (detector, gamma=0.8)",,2794.695,0.15
+delay,,CUSUM(T_design=2000),,1314.845,0.2
+delay,,CUSUM(T_design=10000),,1918.399,0.2
+delay,,CUSUM(T_design=50000),,2362.028,0.2
+delay,,"AV-U (test, gamma=0.9)",,2273.725,0.2
+delay,,"AV-U (test, gamma=0.98)",,2364.306,0.2
+delay,,"AV-U (detector, gamma=0.8)",,2184.385,0.2
+delay,,CUSUM(T_design=2000),,571.017,0.3
+delay,,CUSUM(T_design=10000),,849.668,0.3
+delay,,CUSUM(T_design=50000),,1124.773,0.3
+delay,,"AV-U (test, gamma=0.9)",,1046.063,0.3
+delay,,"AV-U (test, gamma=0.98)",,1155.263,0.3
+delay,,"AV-U (detector, gamma=0.8)",,1001.652,0.3
+delay,,CUSUM(T_design=2000),,263.25,0.5
+delay,,CUSUM(T_design=10000),,378.876,0.5
+delay,,CUSUM(T_design=50000),,497.775,0.5
+delay,,"AV-U (test, gamma=0.9)",,420.893,0.5
+delay,,"AV-U (test, gamma=0.98)",,498.274,0.5
+delay,,"AV-U (detector, gamma=0.8)",,379.353,0.5

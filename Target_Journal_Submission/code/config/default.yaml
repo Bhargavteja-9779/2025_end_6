@@ -1,0 +1,36 @@
+# Pre-registered primary settings (see experiments/PREREGISTRATION.md)
+seed: 20261223
+alpha: 0.05
+p0: 0.10
+lambda_quantile: 0.95     # acceptance limit = this quantile of |error| on in-domain validation data
+budget: 0.05
+budgets_sweep: [0.02, 0.05, 0.10, 0.20]
+stream:
+  pre_change: 500
+  post_change: 1500
+  null_length: 2000
+replications:
+  main: 200
+  validity: 1000
+  quick: 30
+pls:
+  max_lv: 25
+  cv_folds: 5
+  n_bags: 10
+  sg_window: 11
+  sg_order: 2
+kssl:
+  split: [0.60, 0.15, 0.25]   # calibration / validation / in-domain pool (by site)
+  mir_max_calibration: 12000
+  target_pool_max: 6000
+monitor:
+  pi_min_factor: 0.25
+  discount: 0.90          # revised primary (synthetic design study, D4); pre-registered value 0.98 kept as variant AV-A-g98
+  bet_clip: 0.5
+  spend_window: 50
+baselines:
+  batch_m: 20
+  cusum_ratio: 2.0
+  ewma_lambda: 0.1
+  calib_mc_reps: 20000
+  long_horizon: 50000      # added baseline B4-cusum-50k (D5)

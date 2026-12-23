@@ -1,0 +1,1911 @@
+[
+ {
+  "key": "ville1939",
+  "claimed": {
+   "key": "ville1939",
+   "title": "\u00c9tude critique de la notion de collectif",
+   "grey": true
+  },
+  "status": "verified_openalex",
+  "title": "\u00c9tude critique de la notion de collectif",
+  "year": 1939,
+  "container": "French digital mathematics library (Numdam)",
+  "authors": [
+   [
+    "Jean Ville"
+   ]
+  ],
+  "doi": "",
+  "openalex": "https://openalex.org/W2075911929"
+ },
+ {
+  "key": "ramdas2023savi",
+  "claimed": {
+   "key": "ramdas2023savi",
+   "doi": "10.1214/23-STS894"
+  },
+  "status": "verified_doi",
+  "title": "Game-Theoretic Statistics and Safe Anytime-Valid Inference",
+  "container": "Statistical Science",
+  "year": 2023,
+  "volume": "38",
+  "issue": "4",
+  "page": "576-601",
+  "authors": [
+   [
+    "Ramdas",
+    "Aaditya"
+   ],
+   [
+    "Gr\u00fcnwald",
+    "Peter"
+   ],
+   [
+    "Vovk",
+    "Vladimir"
+   ],
+   [
+    "Shafer",
+    "Glenn"
+   ]
+  ],
+  "doi": "10.1214/23-sts894",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ {
+  "key": "waudbysmith2024betting",
+  "claimed": {
+   "key": "waudbysmith2024betting",
+   "doi": "10.1093/jrsssb/qkad009"
+  },
+  "status": "verified_doi",
+  "title": "Estimating means of bounded random variables by betting",
+  "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "year": 2023,
+  "volume": "86",
+  "issue": "1",
+  "page": "1-27",
+  "authors": [
+   [
+    "Waudby-Smith",
+    "Ian"
+   ],
+   [
+    "Ramdas",
+    "Aaditya"
+   ]
+  ],
+  "doi": "10.1093/jrsssb/qkad009",
+  "publisher": "Oxford University Press (OUP)",
+  "type": "journal-article"
+ },
+ {
+  "key": "shafer2019game",
+  "claimed": {
+   "key": "shafer2019game",
+   "doi": "10.1002/9781119526278"
+  },
+  "status": "DOI_NOT_FOUND"
+ },
+ {
+  "key": "wald1945",
+  "claimed": {
+   "key": "wald1945",
+   "doi": "10.1214/aoms/1177731118"
+  },
+  "status": "verified_doi",
+  "title": "Sequential Tests of Statistical Hypotheses",
+  "container": "The Annals of Mathematical Statistics",
+  "year": 1945,
+  "volume": "16",
+  "issue": "2",
+  "page": "117-186",
+  "authors": [
+   [
+    "Wald",
+    "A."
+   ]
+  ],
+  "doi": "10.1214/aoms/1177731118",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ {
+  "key": "page1954",
+  "claimed": {
+   "key": "page1954",
+   "doi": "10.1093/biomet/41.1-2.100"
+  },
+  "status": "verified_doi",
+  "title": "CONTINUOUS INSPECTION SCHEMES",
+  "container": "Biometrika",
+  "year": 1954,
+  "volume": "41",
+  "issue": "1-2",
+  "page": "100-115",
+  "authors": [
+   [
+    "PAGE",
+    "E. S."
+   ]
+  ],
+  "doi": "10.1093/biomet/41.1-2.100",
+  "publisher": "Oxford University Press (OUP)",
+  "type": "journal-article"
+ },
+ {
+  "key": "reynolds1999",
+  "claimed": {
+   "key": "reynolds1999",
+   "doi": "10.1080/00224065.1999.11979900"
+  },
+  "status": "verified_doi",
+  "title": "A CUSUM Chart for Monitoring a Proportion When Inspecting Continuously",
+  "container": "Journal of Quality Technology",
+  "year": 1999,
+  "volume": "31",
+  "issue": "1",
+  "page": "87-108",
+  "authors": [
+   [
+    "Reynolds",
+    "Marion R."
+   ],
+   [
+    "Stoumbos",
+    "Zachary G."
+   ]
+  ],
+  "doi": "10.1080/00224065.1999.11979900",
+  "publisher": "Informa UK Limited",
+  "type": "journal-article"
+ },
+ {
+  "key": "shin2024edetectors",
+  "claimed": {
+   "key": "shin2024edetectors",
+   "doi": "10.51387/23-NEJSDS51"
+  },
+  "status": "verified_doi",
+  "title": "E-detectors: A Nonparametric Framework for Sequential Change Detection",
+  "container": "The New England Journal of Statistics in Data Science",
+  "year": 2023,
+  "volume": null,
+  "issue": null,
+  "page": "229-260",
+  "authors": [
+   [
+    "Shin",
+    "Jaehyeok"
+   ],
+   [
+    "Ramdas",
+    "Aaditya"
+   ],
+   [
+    "Rinaldo",
+    "Alessandro"
+   ]
+  ],
+  "doi": "10.51387/23-nejsds51",
+  "publisher": "New England Statistical Society",
+  "type": "journal-article"
+ },
+ {
+  "key": "vovk2021retrain",
+  "claimed": {
+   "key": "vovk2021retrain",
+   "title": "Retrain or not retrain: Conformal test martingales for change-point detection"
+  },
+  "status": "verified_openalex",
+  "title": "Retrain or not retrain: Conformal test martingales for change-point detection",
+  "year": 2021,
+  "container": "Proceedings of Machine Learning Research",
+  "authors": [
+   [
+    "Vladimir Vovk"
+   ],
+   [
+    "Ivan Petej"
+   ],
+   [
+    "Ilia Nouretdinov"
+   ],
+   [
+    "Ernst Ahlberg"
+   ],
+   [
+    "Lars Carlsson"
+   ],
+   [
+    "Alex Gammerman"
+   ]
+  ],
+  "doi": "10.48550/arxiv.2102.10439",
+  "openalex": "https://openalex.org/W3132686874"
+ },
+ {
+  "key": "kossen2021active",
+  "claimed": {
+   "key": "kossen2021active",
+   "title": "Active Testing: Sample-Efficient Model Evaluation"
+  },
+  "status": "verified_openalex",
+  "title": "Active Testing: Sample-Efficient Model Evaluation",
+  "year": 2021,
+  "container": "International Conference on Machine Learning",
+  "authors": [
+   [
+    "Jannik Kossen"
+   ],
+   [
+    "Sebastian Farquhar"
+   ],
+   [
+    "Yarin Gal"
+   ],
+   [
+    "Tom Rainforth"
+   ]
+  ],
+  "doi": "10.48550/arxiv.2103.05331",
+  "openalex": "https://openalex.org/W3134428469"
+ },
+ {
+  "key": "csillag2024active",
+  "claimed": {
+   "key": "csillag2024active",
+   "title": "Active, anytime-valid risk controlling prediction sets"
+  },
+  "status": "verified_openalex",
+  "title": "Active, anytime-valid risk controlling prediction sets",
+  "year": 2024,
+  "container": "neural information processing systems",
+  "authors": [
+   [
+    "Ziyu Xu"
+   ],
+   [
+    "Nikos Karampatziakis"
+   ],
+   [
+    "Paul Mineiro"
+   ]
+  ],
+  "doi": "10.52202/079017-1920",
+  "openalex": "https://openalex.org/W4415797286"
+ },
+ {
+  "key": "angelopoulos2023ppi",
+  "claimed": {
+   "key": "angelopoulos2023ppi",
+   "doi": "10.1126/science.adi6000"
+  },
+  "status": "verified_doi",
+  "title": "Prediction-powered inference",
+  "container": "Science",
+  "year": 2023,
+  "volume": "382",
+  "issue": "6671",
+  "page": "669-674",
+  "authors": [
+   [
+    "Angelopoulos",
+    "Anastasios N."
+   ],
+   [
+    "Bates",
+    "Stephen"
+   ],
+   [
+    "Fannjiang",
+    "Clara"
+   ],
+   [
+    "Jordan",
+    "Michael I."
+   ],
+   [
+    "Zrnic",
+    "Tijana"
+   ]
+  ],
+  "doi": "10.1126/science.adi6000",
+  "publisher": "American Association for the Advancement of Science (AAAS)",
+  "type": "journal-article"
+ },
+ {
+  "key": "horvitz1952",
+  "claimed": {
+   "key": "horvitz1952",
+   "doi": "10.1080/01621459.1952.10483446"
+  },
+  "status": "verified_doi",
+  "title": "A Generalization of Sampling Without Replacement from a Finite Universe",
+  "container": "Journal of the American Statistical Association",
+  "year": 1952,
+  "volume": "47",
+  "issue": "260",
+  "page": "663-685",
+  "authors": [
+   [
+    "Horvitz",
+    "D. G."
+   ],
+   [
+    "Thompson",
+    "D. J."
+   ]
+  ],
+  "doi": "10.1080/01621459.1952.10483446",
+  "publisher": "Informa UK Limited",
+  "type": "journal-article"
+ },
+ {
+  "key": "robins1994",
+  "claimed": {
+   "key": "robins1994",
+   "doi": "10.1080/01621459.1994.10476818"
+  },
+  "status": "verified_doi",
+  "title": "Estimation of Regression Coefficients When Some Regressors are not Always Observed",
+  "container": "Journal of the American Statistical Association",
+  "year": 1994,
+  "volume": "89",
+  "issue": "427",
+  "page": "846-866",
+  "authors": [
+   [
+    "Robins",
+    "James M."
+   ],
+   [
+    "Rotnitzky",
+    "Andrea"
+   ],
+   [
+    "Zhao",
+    "Lue Ping"
+   ]
+  ],
+  "doi": "10.1080/01621459.1994.10476818",
+  "publisher": "Informa UK Limited",
+  "type": "journal-article"
+ },
+ {
+  "key": "vovk2021evalues",
+  "claimed": {
+   "key": "vovk2021evalues",
+   "doi": "10.1214/20-AOS2020"
+  },
+  "status": "verified_doi",
+  "title": "E-values: Calibration, combination and applications",
+  "container": "The Annals of Statistics",
+  "year": 2021,
+  "volume": "49",
+  "issue": "3",
+  "page": "1736-1754",
+  "authors": [
+   [
+    "Vovk",
+    "Vladimir"
+   ],
+   [
+    "Wang",
+    "Ruodu"
+   ]
+  ],
+  "doi": "10.1214/20-aos2020",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ {
+  "key": "grunwald2024safe",
+  "claimed": {
+   "key": "grunwald2024safe",
+   "doi": "10.1093/jrsssb/qkae011"
+  },
+  "status": "verified_doi",
+  "title": "Safe testing",
+  "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "year": 2024,
+  "volume": "86",
+  "issue": "5",
+  "page": "1091-1128",
+  "authors": [
+   [
+    "Gr\u00fcnwald",
+    "Peter"
+   ],
+   [
+    "de Heide",
+    "Rianne"
+   ],
+   [
+    "Koolen",
+    "Wouter"
+   ]
+  ],
+  "doi": "10.1093/jrsssb/qkae011",
+  "publisher": "Oxford University Press (OUP)",
+  "type": "journal-article"
+ },
+ {
+  "key": "howard2021cs",
+  "claimed": {
+   "key": "howard2021cs",
+   "doi": "10.1214/20-AOS1991"
+  },
+  "status": "verified_doi",
+  "title": "Time-uniform, nonparametric, nonasymptotic confidence sequences",
+  "container": "The Annals of Statistics",
+  "year": 2021,
+  "volume": "49",
+  "issue": "2",
+  "page": "1055-1080",
+  "authors": [
+   [
+    "Howard",
+    "Steven R."
+   ],
+   [
+    "Ramdas",
+    "Aaditya"
+   ],
+   [
+    "McAuliffe",
+    "Jon"
+   ],
+   [
+    "Sekhon",
+    "Jasjeet"
+   ]
+  ],
+  "doi": "10.1214/20-aos1991",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ {
+  "key": "clopper1934",
+  "claimed": {
+   "key": "clopper1934",
+   "doi": "10.1093/biomet/26.4.404"
+  },
+  "status": "verified_doi",
+  "title": "THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL",
+  "container": "Biometrika",
+  "year": 1934,
+  "volume": "26",
+  "issue": "4",
+  "page": "404-413",
+  "authors": [
+   [
+    "CLOPPER",
+    "C. J."
+   ],
+   [
+    "PEARSON",
+    "E. S."
+   ]
+  ],
+  "doi": "10.1093/biomet/26.4.404",
+  "publisher": "Oxford University Press (OUP)",
+  "type": "journal-article"
+ },
+ {
+  "key": "holm1979",
+  "claimed": {
+   "key": "holm1979",
+   "title": "A simple sequentially rejective multiple test procedure"
+  },
+  "status": "verified_openalex",
+  "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+  "year": 1979,
+  "container": "Scandinavian Journal of Statistics",
+  "authors": [
+   [
+    "Sture Holm"
+   ]
+  ],
+  "doi": "",
+  "openalex": "https://openalex.org/W2121044470"
+ },
+ {
+  "key": "wilcoxon1945",
+  "claimed": {
+   "key": "wilcoxon1945",
+   "doi": "10.2307/3001968"
+  },
+  "status": "verified_doi",
+  "title": "Individual Comparisons by Ranking Methods",
+  "container": "Biometrics Bulletin",
+  "year": 1945,
+  "volume": "1",
+  "issue": "6",
+  "page": "80",
+  "authors": [
+   [
+    "Wilcoxon",
+    "Frank"
+   ]
+  ],
+  "doi": "10.2307/3001968",
+  "publisher": "JSTOR",
+  "type": "journal-article"
+ },
+ {
+  "key": "hubert2004sfstp",
+  "claimed": {
+   "key": "hubert2004sfstp",
+   "doi": "10.1016/j.jpba.2004.07.027"
+  },
+  "status": "verified_doi",
+  "title": "Harmonization of strategies for the validation of quantitative analytical procedures",
+  "container": "Journal of Pharmaceutical and Biomedical Analysis",
+  "year": 2004,
+  "volume": "36",
+  "issue": "3",
+  "page": "579-586",
+  "authors": [
+   [
+    "Hubert",
+    "Ph."
+   ],
+   [
+    "Nguyen-Huu",
+    "J.-J."
+   ],
+   [
+    "Boulanger",
+    "B."
+   ],
+   [
+    "Chapuzet",
+    "E."
+   ],
+   [
+    "Chiap",
+    "P."
+   ],
+   [
+    "Cohen",
+    "N."
+   ],
+   [
+    "Compagnon",
+    "P.-A."
+   ],
+   [
+    "Dew\u00e9",
+    "W."
+   ],
+   [
+    "Feinberg",
+    "M."
+   ],
+   [
+    "Lallier",
+    "M."
+   ],
+   [
+    "Laurentie",
+    "M."
+   ],
+   [
+    "Mercier",
+    "N."
+   ],
+   [
+    "Muzard",
+    "G."
+   ],
+   [
+    "Nivet",
+    "C."
+   ],
+   [
+    "Valat",
+    "L."
+   ]
+  ],
+  "doi": "10.1016/j.jpba.2004.07.027",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ {
+  "key": "wold2001pls",
+  "claimed": {
+   "key": "wold2001pls",
+   "doi": "10.1016/S0169-7439(01)00155-1"
+  },
+  "status": "verified_doi",
+  "title": "PLS-regression: a basic tool of chemometrics",
+  "container": "Chemometrics and Intelligent Laboratory Systems",
+  "year": 2001,
+  "volume": "58",
+  "issue": "2",
+  "page": "109-130",
+  "authors": [
+   [
+    "Wold",
+    "Svante"
+   ],
+   [
+    "Sj\u00f6str\u00f6m",
+    "Michael"
+   ],
+   [
+    "Eriksson",
+    "Lennart"
+   ]
+  ],
+  "doi": "10.1016/s0169-7439(01)00155-1",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ {
+  "key": "barnes1989snv",
+  "claimed": {
+   "key": "barnes1989snv",
+   "doi": "10.1366/0003702894202201"
+  },
+  "status": "verified_doi",
+  "title": "Standard Normal Variate Transformation and De-Trending of Near-Infrared Diffuse Reflectance Spectra",
+  "container": "Applied Spectroscopy",
+  "year": 1989,
+  "volume": "43",
+  "issue": "5",
+  "page": "772-777",
+  "authors": [
+   [
+    "Barnes",
+    "R. J."
+   ],
+   [
+    "Dhanoa",
+    "M. S."
+   ],
+   [
+    "Lister",
+    "Susan J."
+   ]
+  ],
+  "doi": "10.1366/0003702894202201",
+  "publisher": "SAGE Publications",
+  "type": "journal-article"
+ },
+ {
+  "key": "savitzky1964",
+  "claimed": {
+   "key": "savitzky1964",
+   "doi": "10.1021/ac60214a047"
+  },
+  "status": "verified_doi",
+  "title": "Smoothing and Differentiation of Data by Simplified Least Squares Procedures.",
+  "container": "Analytical Chemistry",
+  "year": 1964,
+  "volume": "36",
+  "issue": "8",
+  "page": "1627-1639",
+  "authors": [
+   [
+    "Savitzky",
+    "Abraham."
+   ],
+   [
+    "Golay",
+    "M. J. E."
+   ]
+  ],
+  "doi": "10.1021/ac60214a047",
+  "publisher": "American Chemical Society (ACS)",
+  "type": "journal-article"
+ },
+ {
+  "key": "feudale2002transfer",
+  "claimed": {
+   "key": "feudale2002transfer",
+   "doi": "10.1016/S0169-7439(02)00085-0"
+  },
+  "status": "verified_doi",
+  "title": "Transfer of multivariate calibration models: a review",
+  "container": "Chemometrics and Intelligent Laboratory Systems",
+  "year": 2002,
+  "volume": "64",
+  "issue": "2",
+  "page": "181-192",
+  "authors": [
+   [
+    "Feudale",
+    "Robert N."
+   ],
+   [
+    "Woody",
+    "Nathaniel A."
+   ],
+   [
+    "Tan",
+    "Huwei"
+   ],
+   [
+    "Myles",
+    "Anthony J."
+   ],
+   [
+    "Brown",
+    "Steven D."
+   ],
+   [
+    "Ferr\u00e9",
+    "Joan"
+   ]
+  ],
+  "doi": "10.1016/s0169-7439(02)00085-0",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ {
+  "key": "workman2018transfer",
+  "claimed": {
+   "key": "workman2018transfer",
+   "doi": "10.1177/0003702817736064"
+  },
+  "status": "verified_doi",
+  "title": "A Review of Calibration Transfer Practices and Instrument Differences in Spectroscopy",
+  "container": "Applied Spectroscopy",
+  "year": 2017,
+  "volume": "72",
+  "issue": "3",
+  "page": "340-365",
+  "authors": [
+   [
+    "Workman",
+    "Jerome J."
+   ]
+  ],
+  "doi": "10.1177/0003702817736064",
+  "publisher": "SAGE Publications",
+  "type": "journal-article"
+ },
+ {
+  "key": "wang1991pds",
+  "claimed": {
+   "key": "wang1991pds",
+   "doi": "10.1021/ac00023a016"
+  },
+  "status": "verified_doi",
+  "title": "Multivariate instrument standardization",
+  "container": "Analytical Chemistry",
+  "year": 1991,
+  "volume": "63",
+  "issue": "23",
+  "page": "2750-2756",
+  "authors": [
+   [
+    "Wang",
+    "Yongdong."
+   ],
+   [
+    "Veltkamp",
+    "David J."
+   ],
+   [
+    "Kowalski",
+    "Bruce R."
+   ]
+  ],
+  "doi": "10.1021/ac00023a016",
+  "publisher": "American Chemical Society (ACS)",
+  "type": "journal-article"
+ },
+ {
+  "key": "faber2003sep",
+  "claimed": {
+   "key": "faber2003sep",
+   "doi": "10.1016/S0165-9936(03)00503-X"
+  },
+  "status": "verified_doi",
+  "title": "Sample-specific standard error of prediction for partial least squares regression",
+  "container": "TrAC Trends in Analytical Chemistry",
+  "year": 2003,
+  "volume": "22",
+  "issue": "5",
+  "page": "330-334",
+  "authors": [
+   [
+    "Faber",
+    "N.M."
+   ],
+   [
+    "Song",
+    "X.-H."
+   ],
+   [
+    "Hopke",
+    "P.K."
+   ]
+  ],
+  "doi": "10.1016/s0165-9936(03)00503-x",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ {
+  "key": "jackson1979q",
+  "claimed": {
+   "key": "jackson1979q",
+   "doi": "10.1080/00401706.1979.10489779"
+  },
+  "status": "verified_doi",
+  "title": "Control Procedures for Residuals Associated With Principal Component Analysis",
+  "container": "Technometrics",
+  "year": 1979,
+  "volume": "21",
+  "issue": "3",
+  "page": "341-349",
+  "authors": [
+   [
+    "Jackson",
+    "J. Edward"
+   ],
+   [
+    "Mudholkar",
+    "Govind S."
+   ]
+  ],
+  "doi": "10.1080/00401706.1979.10489779",
+  "publisher": "Informa UK Limited",
+  "type": "journal-article"
+ },
+ {
+  "key": "nomikos1995",
+  "claimed": {
+   "key": "nomikos1995",
+   "doi": "10.1080/00401706.1995.10485888"
+  },
+  "status": "verified_doi",
+  "title": "Multivariate SPC Charts for Monitoring Batch Processes",
+  "container": "Technometrics",
+  "year": 1995,
+  "volume": "37",
+  "issue": "1",
+  "page": "41-59",
+  "authors": [
+   [
+    "Nomikos",
+    "Paul"
+   ],
+   [
+    "MacGregor",
+    "John F."
+   ]
+  ],
+  "doi": "10.1080/00401706.1995.10485888",
+  "publisher": "Informa UK Limited",
+  "type": "journal-article"
+ },
+ {
+  "key": "kourti1995",
+  "claimed": {
+   "key": "kourti1995",
+   "doi": "10.1016/0169-7439(95)80036-9"
+  },
+  "status": "verified_doi",
+  "title": "Process analysis, monitoring and diagnosis, using multivariate projection methods",
+  "container": "Chemometrics and Intelligent Laboratory Systems",
+  "year": 1995,
+  "volume": "28",
+  "issue": "1",
+  "page": "3-21",
+  "authors": [
+   [
+    "Kourti",
+    "Theodora"
+   ],
+   [
+    "MacGregor",
+    "John F."
+   ]
+  ],
+  "doi": "10.1016/0169-7439(95)80036-9",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ {
+  "key": "safanelli2023interlab",
+  "claimed": {
+   "key": "safanelli2023interlab",
+   "doi": "10.1016/j.geoderma.2023.116724"
+  },
+  "status": "verified_doi",
+  "title": "An interlaboratory comparison of mid-infrared spectra acquisition: Instruments and procedures matter",
+  "container": "Geoderma",
+  "year": 2023,
+  "volume": "440",
+  "issue": null,
+  "page": "116724",
+  "authors": [
+   [
+    "Safanelli",
+    "Jos\u00e9 L."
+   ],
+   [
+    "Sanderman",
+    "Jonathan"
+   ],
+   [
+    "Bloom",
+    "Dellena"
+   ],
+   [
+    "Todd-Brown",
+    "Katherine"
+   ],
+   [
+    "Parente",
+    "Leandro L."
+   ],
+   [
+    "Hengl",
+    "Tomislav"
+   ],
+   [
+    "Adam",
+    "Sean"
+   ],
+   [
+    "Albinet",
+    "Franck"
+   ],
+   [
+    "Ben-Dor",
+    "Eyal"
+   ],
+   [
+    "Boot",
+    "Claudia M."
+   ],
+   [
+    "Bridson",
+    "James H."
+   ],
+   [
+    "Chabrillat",
+    "Sabine"
+   ],
+   [
+    "Deiss",
+    "Leonardo"
+   ],
+   [
+    "Dematt\u00ea",
+    "Jos\u00e9 A.M."
+   ],
+   [
+    "Scott Demyan",
+    "M."
+   ],
+   [
+    "Dercon",
+    "Gerd"
+   ],
+   [
+    "Doetterl",
+    "Sebastian"
+   ],
+   [
+    "van Egmond",
+    "Fenny"
+   ],
+   [
+    "Ferguson",
+    "Rich"
+   ],
+   [
+    "Garrett",
+    "Loretta G."
+   ],
+   [
+    "Haddix",
+    "Michelle L."
+   ],
+   [
+    "Haefele",
+    "Stephan M."
+   ],
+   [
+    "Heiling",
+    "Maria"
+   ],
+   [
+    "Hernandez-Allica",
+    "Javier"
+   ],
+   [
+    "Huang",
+    "Jingyi"
+   ],
+   [
+    "Jastrow",
+    "Julie D."
+   ],
+   [
+    "Karyotis",
+    "Konstantinos"
+   ],
+   [
+    "Machmuller",
+    "Megan B."
+   ],
+   [
+    "Khesuoe",
+    "Malefetsane"
+   ],
+   [
+    "Margenot",
+    "Andrew"
+   ],
+   [
+    "Matamala",
+    "Roser"
+   ],
+   [
+    "Miesel",
+    "Jessica R."
+   ],
+   [
+    "Mouazen",
+    "Abdul M."
+   ],
+   [
+    "Nagel",
+    "Penelope"
+   ],
+   [
+    "Patel",
+    "Sunita"
+   ],
+   [
+    "Qaswar",
+    "Muhammad"
+   ],
+   [
+    "Ramakhanna",
+    "Selebalo"
+   ],
+   [
+    "Resch",
+    "Christian"
+   ],
+   [
+    "Robertson",
+    "Jean"
+   ],
+   [
+    "Roudier",
+    "Pierre"
+   ],
+   [
+    "Sabetizade",
+    "Marmar"
+   ],
+   [
+    "Shabtai",
+    "Itamar"
+   ],
+   [
+    "Sherif",
+    "Faisal"
+   ],
+   [
+    "Sinha",
+    "Nishant"
+   ],
+   [
+    "Six",
+    "Johan"
+   ],
+   [
+    "Summerauer",
+    "Laura"
+   ],
+   [
+    "Thomas",
+    "Cathy L."
+   ],
+   [
+    "Toloza",
+    "Arsenio"
+   ],
+   [
+    "Tomczyk-W\u00f3jtowicz",
+    "Beata"
+   ],
+   [
+    "Tsakiridis",
+    "Nikolaos L."
+   ],
+   [
+    "van Wesemael",
+    "Bas"
+   ],
+   [
+    "Woodings",
+    "Finnleigh"
+   ],
+   [
+    "Zalidis",
+    "George C."
+   ],
+   [
+    "\u017belazny",
+    "Wiktor R."
+   ]
+  ],
+  "doi": "10.1016/j.geoderma.2023.116724",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ {
+  "key": "safanelli2025ossl",
+  "claimed": {
+   "key": "safanelli2025ossl",
+   "doi": "10.1371/journal.pone.0296545"
+  },
+  "status": "verified_doi",
+  "title": "Open Soil Spectral Library (OSSL): Building reproducible soil calibration models through open development and community engagement",
+  "container": "PLOS ONE",
+  "year": 2025,
+  "volume": "20",
+  "issue": "1",
+  "page": "e0296545",
+  "authors": [
+   [
+    "Safanelli",
+    "Jos\u00e9 L."
+   ],
+   [
+    "Hengl",
+    "Tomislav"
+   ],
+   [
+    "Parente",
+    "Leandro L."
+   ],
+   [
+    "Minarik",
+    "Robert"
+   ],
+   [
+    "Bloom",
+    "Dellena E."
+   ],
+   [
+    "Todd-Brown",
+    "Katherine"
+   ],
+   [
+    "Gholizadeh",
+    "Asa"
+   ],
+   [
+    "Mendes",
+    "Wanderson de Sousa"
+   ],
+   [
+    "Sanderman",
+    "Jonathan"
+   ]
+  ],
+  "doi": "10.1371/journal.pone.0296545",
+  "publisher": "Public Library of Science (PLoS)",
+  "type": "journal-article"
+ },
+ {
+  "key": "viscarra2016global",
+  "claimed": {
+   "key": "viscarra2016global",
+   "doi": "10.1016/j.earscirev.2016.01.012"
+  },
+  "status": "verified_doi",
+  "title": "A global spectral library to characterize the world's soil",
+  "container": "Earth-Science Reviews",
+  "year": 2016,
+  "volume": "155",
+  "issue": null,
+  "page": "198-230",
+  "authors": [
+   [
+    "Viscarra Rossel",
+    "R.A."
+   ],
+   [
+    "Behrens",
+    "T."
+   ],
+   [
+    "Ben-Dor",
+    "E."
+   ],
+   [
+    "Brown",
+    "D.J."
+   ],
+   [
+    "Dematt\u00ea",
+    "J.A.M."
+   ],
+   [
+    "Shepherd",
+    "K.D."
+   ],
+   [
+    "Shi",
+    "Z."
+   ],
+   [
+    "Stenberg",
+    "B."
+   ],
+   [
+    "Stevens",
+    "A."
+   ],
+   [
+    "Adamchuk",
+    "V."
+   ],
+   [
+    "A\u00efchi",
+    "H."
+   ],
+   [
+    "Barth\u00e8s",
+    "B.G."
+   ],
+   [
+    "Bartholomeus",
+    "H.M."
+   ],
+   [
+    "Bayer",
+    "A.D."
+   ],
+   [
+    "Bernoux",
+    "M."
+   ],
+   [
+    "B\u00f6ttcher",
+    "K."
+   ],
+   [
+    "Brodsk\u00fd",
+    "L."
+   ],
+   [
+    "Du",
+    "C.W."
+   ],
+   [
+    "Chappell",
+    "A."
+   ],
+   [
+    "Fouad",
+    "Y."
+   ],
+   [
+    "Genot",
+    "V."
+   ],
+   [
+    "Gomez",
+    "C."
+   ],
+   [
+    "Grunwald",
+    "S."
+   ],
+   [
+    "Gubler",
+    "A."
+   ],
+   [
+    "Guerrero",
+    "C."
+   ],
+   [
+    "Hedley",
+    "C.B."
+   ],
+   [
+    "Knadel",
+    "M."
+   ],
+   [
+    "Morr\u00e1s",
+    "H.J.M."
+   ],
+   [
+    "Nocita",
+    "M."
+   ],
+   [
+    "Ramirez-Lopez",
+    "L."
+   ],
+   [
+    "Roudier",
+    "P."
+   ],
+   [
+    "Campos",
+    "E.M. Rufasto"
+   ],
+   [
+    "Sanborn",
+    "P."
+   ],
+   [
+    "Sellitto",
+    "V.M."
+   ],
+   [
+    "Sudduth",
+    "K.A."
+   ],
+   [
+    "Rawlins",
+    "B.G."
+   ],
+   [
+    "Walter",
+    "C."
+   ],
+   [
+    "Winowiecki",
+    "L.A."
+   ],
+   [
+    "Hong",
+    "S.Y."
+   ],
+   [
+    "Ji",
+    "W."
+   ]
+  ],
+  "doi": "10.1016/j.earscirev.2016.01.012",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ {
+  "key": "orgiazzi2018lucas",
+  "claimed": {
+   "key": "orgiazzi2018lucas",
+   "doi": "10.1111/ejss.12499"
+  },
+  "status": "verified_doi",
+  "title": "LUCAS Soil, the largest expandable soil dataset for Europe: a review",
+  "container": "European Journal of Soil Science",
+  "year": 2017,
+  "volume": "69",
+  "issue": "1",
+  "page": "140-153",
+  "authors": [
+   [
+    "Orgiazzi",
+    "A."
+   ],
+   [
+    "Ballabio",
+    "C."
+   ],
+   [
+    "Panagos",
+    "P."
+   ],
+   [
+    "Jones",
+    "A."
+   ],
+   [
+    "Fern\u00e1ndez\u2010Ugalde",
+    "O."
+   ]
+  ],
+  "doi": "10.1111/ejss.12499",
+  "publisher": "Wiley",
+  "type": "journal-article"
+ },
+ {
+  "key": "wise2015maintenance",
+  "claimed": {
+   "key": "wise2015maintenance",
+   "doi": "10.1016/j.ifacol.2015.08.191"
+  },
+  "status": "verified_doi",
+  "title": "A Calibration Model Maintenance Roadmap",
+  "container": "IFAC-PapersOnLine",
+  "year": 2015,
+  "volume": "48",
+  "issue": "8",
+  "page": "260-265",
+  "authors": [
+   [
+    "Wise",
+    "Barry M."
+   ],
+   [
+    "Roginski",
+    "Robert T."
+   ]
+  ],
+  "doi": "10.1016/j.ifacol.2015.08.191",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ {
+  "key": "angelopoulos2023gentle",
+  "claimed": {
+   "key": "angelopoulos2023gentle",
+   "doi": "10.1561/2200000101"
+  },
+  "status": "verified_doi",
+  "title": "Conformal Prediction: A Gentle Introduction",
+  "container": "Foundations and Trends\u00ae in Machine Learning",
+  "year": 2023,
+  "volume": "16",
+  "issue": "4",
+  "page": "494-591",
+  "authors": [
+   [
+    "Angelopoulos",
+    "Anastasios N."
+   ],
+   [
+    "Bates",
+    "Stephen"
+   ]
+  ],
+  "doi": "10.1561/2200000101",
+  "publisher": "Emerald",
+  "type": "journal-article"
+ },
+ {
+  "key": "vovk2022alrw",
+  "claimed": {
+   "key": "vovk2022alrw",
+   "doi": "10.1007/978-3-031-06649-8"
+  },
+  "status": "verified_doi",
+  "title": "Algorithmic Learning in a Random World",
+  "container": "",
+  "year": 2022,
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "authors": [
+   [
+    "Vovk",
+    "Vladimir"
+   ],
+   [
+    "Gammerman",
+    "Alexander"
+   ],
+   [
+    "Shafer",
+    "Glenn"
+   ]
+  ],
+  "doi": "10.1007/978-3-031-06649-8",
+  "publisher": "Springer International Publishing",
+  "type": "book"
+ },
+ {
+  "key": "bates2023outliers",
+  "claimed": {
+   "key": "bates2023outliers",
+   "doi": "10.1214/22-AOS2244"
+  },
+  "status": "verified_doi",
+  "title": "Testing for outliers with conformal p-values",
+  "container": "The Annals of Statistics",
+  "year": 2023,
+  "volume": "51",
+  "issue": "1",
+  "page": "149-178",
+  "authors": [
+   [
+    "Bates",
+    "Stephen"
+   ],
+   [
+    "Cand\u00e8s",
+    "Emmanuel"
+   ],
+   [
+    "Lei",
+    "Lihua"
+   ],
+   [
+    "Romano",
+    "Yaniv"
+   ],
+   [
+    "Sesia",
+    "Matteo"
+   ]
+  ],
+  "doi": "10.1214/22-aos2244",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ {
+  "key": "podkopaev2022tracking",
+  "claimed": {
+   "key": "podkopaev2022tracking",
+   "title": "Tracking the risk of a deployed model and detecting harmful distribution shifts"
+  },
+  "status": "verified_openalex",
+  "title": "Tracking the risk of a deployed model and detecting harmful distribution shifts",
+  "year": 2022,
+  "container": "International Conference on Learning Representations",
+  "authors": [
+   [
+    "Aleksandr Podkopaev"
+   ],
+   [
+    "Aaditya Kumar Ramdas"
+   ]
+  ],
+  "doi": "10.48550/arxiv.2110.06177",
+  "openalex": "https://openalex.org/W3205339689"
+ },
+ {
+  "key": "prinster2025watch",
+  "claimed": {
+   "key": "prinster2025watch",
+   "title": "WATCH: Adaptive Monitoring for AI Deployments via Weighted-Conformal Martingales"
+  },
+  "status": "verified_openalex",
+  "title": "WATCH: Adaptive Monitoring for AI Deployments via Weighted-Conformal Martingales",
+  "year": 2025,
+  "container": "International Conference on Machine Learning",
+  "authors": [
+   [
+    "Drew Prinster"
+   ],
+   [
+    "Xing Han"
+   ],
+   [
+    "Anqi Liu"
+   ],
+   [
+    "Suchi Saria"
+   ]
+  ],
+  "doi": "10.48550/arxiv.2505.04608",
+  "openalex": "https://openalex.org/W4417511351"
+ },
+ {
+  "key": "imberg2020optimal",
+  "claimed": {
+   "key": "imberg2020optimal",
+   "title": "Optimal sampling in unbiased active learning"
+  },
+  "status": "verified_openalex",
+  "title": "Optimal sampling in unbiased active learning",
+  "year": 2020,
+  "container": "International Conference on Artificial Intelligence and Statistics",
+  "authors": [
+   [
+    "Henrik Imberg"
+   ],
+   [
+    "Johan Jonasson"
+   ],
+   [
+    "Marina Axelson-Fisk"
+   ]
+  ],
+  "doi": "",
+  "openalex": "https://openalex.org/W3037461381"
+ },
+ {
+  "key": "rinnan2009preproc",
+  "claimed": {
+   "key": "rinnan2009preproc",
+   "doi": "10.1016/j.trac.2009.07.007"
+  },
+  "status": "verified_doi",
+  "title": "Review of the most common pre-processing techniques for near-infrared spectra",
+  "container": "TrAC Trends in Analytical Chemistry",
+  "year": 2009,
+  "volume": "28",
+  "issue": "10",
+  "page": "1201-1222",
+  "authors": [
+   [
+    "Rinnan",
+    "\u212bsmund"
+   ],
+   [
+    "Berg",
+    "Frans van den"
+   ],
+   [
+    "Engelsen",
+    "S\u00f8ren Balling"
+   ]
+  ],
+  "doi": "10.1016/j.trac.2009.07.007",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ {
+  "key": "nikzad2018dipls",
+  "claimed": {
+   "key": "nikzad2018dipls",
+   "doi": "10.1021/acs.analchem.8b00498"
+  },
+  "status": "verified_doi",
+  "title": "Domain-Invariant Partial-Least-Squares Regression",
+  "container": "Analytical Chemistry",
+  "year": 2018,
+  "volume": "90",
+  "issue": "11",
+  "page": "6693-6701",
+  "authors": [
+   [
+    "Nikzad-Langerodi",
+    "Ramin"
+   ],
+   [
+    "Zellinger",
+    "Werner"
+   ],
+   [
+    "Lughofer",
+    "Edwin"
+   ],
+   [
+    "Saminger-Platz",
+    "Susanne"
+   ]
+  ],
+  "doi": "10.1021/acs.analchem.8b00498",
+  "publisher": "American Chemical Society (ACS)",
+  "type": "journal-article"
+ },
+ {
+  "key": "wang2022ebh",
+  "claimed": {
+   "key": "wang2022ebh",
+   "doi": "10.1111/rssb.12489"
+  },
+  "status": "verified_doi",
+  "title": "False Discovery Rate Control with E-values",
+  "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "year": 2022,
+  "volume": "84",
+  "issue": "3",
+  "page": "822-852",
+  "authors": [
+   [
+    "Wang",
+    "Ruodu"
+   ],
+   [
+    "Ramdas",
+    "Aaditya"
+   ]
+  ],
+  "doi": "10.1111/rssb.12489",
+  "publisher": "Oxford University Press (OUP)",
+  "type": "journal-article"
+ },
+ {
+  "key": "ringel2024early",
+  "claimed": {
+   "key": "ringel2024early",
+   "title": "Early Time Classification with Accumulated Accuracy Gap Control"
+  },
+  "status": "verified_openalex",
+  "title": "Early Time Classification with Accumulated Accuracy Gap Control",
+  "year": 2024,
+  "container": "International Conference on Machine Learning",
+  "authors": [
+   [
+    "Liran Ringel"
+   ],
+   [
+    "Regev Cohen"
+   ],
+   [
+    "Freedman, Daniel"
+   ],
+   [
+    "Michael Elad"
+   ],
+   [
+    "Yaniv Romano"
+   ]
+  ],
+  "doi": "10.48550/arxiv.2402.00857",
+  "openalex": "https://openalex.org/W4391506301"
+ },
+ {
+  "key": "kilian2025ppi",
+  "claimed": {
+   "key": "kilian2025ppi",
+   "title": "Anytime-valid, Bayes-assisted, Prediction-Powered Inference"
+  },
+  "status": "verified_openalex",
+  "title": "Anytime-valid, Bayes-assisted, Prediction-Powered Inference",
+  "year": 2025,
+  "container": "neural information processing systems",
+  "authors": [
+   [
+    "Valentin Kilian"
+   ],
+   [
+    "Stefano Cortinovis"
+   ],
+   [
+    "Francois Caron"
+   ]
+  ],
+  "doi": "10.52202/085713-0033",
+  "openalex": "https://openalex.org/W4414922473"
+ },
+ {
+  "key": "lucas_tablets_shootout",
+  "claimed": {
+   "key": "lucas_tablets_shootout",
+   "title": "IDRC 2002 software shootout",
+   "grey": true
+  },
+  "status": "grey_literature_unverifiable"
+ },
+ {
+  "key": "stone1974cv",
+  "claimed": {
+   "key": "stone1974cv",
+   "doi": "10.1111/j.2517-6161.1974.tb00994.x"
+  },
+  "status": "verified_doi",
+  "title": "Cross-Validatory Choice and Assessment of Statistical Predictions",
+  "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "year": 1974,
+  "volume": "36",
+  "issue": "2",
+  "page": "111-133",
+  "authors": [
+   [
+    "Stone",
+    "M."
+   ]
+  ],
+  "doi": "10.1111/j.2517-6161.1974.tb00994.x",
+  "publisher": "Oxford University Press (OUP)",
+  "type": "journal-article"
+ },
+ {
+  "key": "efron1979bootstrap",
+  "claimed": {
+   "key": "efron1979bootstrap",
+   "doi": "10.1214/aos/1176344552"
+  },
+  "status": "verified_doi",
+  "title": "Bootstrap Methods: Another Look at the Jackknife",
+  "container": "The Annals of Statistics",
+  "year": 1979,
+  "volume": "7",
+  "issue": "1",
+  "page": "1-26",
+  "authors": [
+   [
+    "Efron",
+    "B."
+   ]
+  ],
+  "doi": "10.1214/aos/1176344552",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ {
+  "key": "lorden1971",
+  "claimed": {
+   "key": "lorden1971",
+   "doi": "10.1214/aoms/1177693055"
+  },
+  "status": "verified_doi",
+  "title": "Procedures for Reacting to a Change in Distribution",
+  "container": "The Annals of Mathematical Statistics",
+  "year": 1971,
+  "volume": "42",
+  "issue": "6",
+  "page": "1897-1908",
+  "authors": [
+   [
+    "Lorden",
+    "G."
+   ]
+  ],
+  "doi": "10.1214/aoms/1177693055",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ {
+  "key": "jackson1959",
+  "claimed": {
+   "key": "jackson1959",
+   "doi": "10.1080/00401706.1959.10489859"
+  },
+  "status": "verified_doi",
+  "title": "Simplified Estimators for the Normal Distribution When Samples Are Singly Censored or Truncated",
+  "container": "Technometrics",
+  "year": 1959,
+  "volume": "1",
+  "issue": "3",
+  "page": "217-237",
+  "authors": [
+   [
+    "Cohen",
+    "A. Clifford"
+   ]
+  ],
+  "doi": "10.1080/00401706.1959.10489859",
+  "publisher": "Informa UK Limited",
+  "type": "journal-article"
+ },
+ {
+  "key": "demsar2006",
+  "claimed": {
+   "key": "demsar2006",
+   "title": "Statistical Comparisons of Classifiers over Multiple Data Sets"
+  },
+  "status": "verified_openalex",
+  "title": "Statistical Comparisons of Classifiers over Multiple Data Sets",
+  "year": 2006,
+  "container": "Journal of Machine Learning Research",
+  "authors": [
+   [
+    "Janez Dem\u0161ar"
+   ]
+  ],
+  "doi": "",
+  "openalex": "https://openalex.org/W1565746575"
+ },
+ {
+  "key": "kotz_feasibility_kennardstone1969",
+  "claimed": {
+   "key": "kotz_feasibility_kennardstone1969",
+   "doi": "10.1080/00401706.1969.10490666"
+  },
+  "status": "verified_doi",
+  "title": "Computer Aided Design of Experiments",
+  "container": "Technometrics",
+  "year": 1969,
+  "volume": "11",
+  "issue": "1",
+  "page": "137-148",
+  "authors": [
+   [
+    "Kennard",
+    "R. W."
+   ],
+   [
+    "Stone",
+    "L. A."
+   ]
+  ],
+  "doi": "10.1080/00401706.1969.10490666",
+  "publisher": "Informa UK Limited",
+  "type": "journal-article"
+ }
+]
