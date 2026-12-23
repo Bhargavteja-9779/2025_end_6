@@ -12,7 +12,7 @@ Target_Journal_Submission/
 ├── cover_letter/        cover_letter.docx / .md (placeholders for author details and disclosure)
 ├── supplementary/       data_documentation.md; planning_bound.md (derivation S1); literature/ (literature matrix, novelty map, verified_refs.json, verification script)
 ├── journal_selection/   selected_journal.md, journal_comparison.md, journal_verification.md, evidence/
-├── REVIEW/              review_01–13.md, claim_evidence_audit.md, citation_audit.md, rejection_risk_report.md, final_audit.md
+├── REVIEW/              review_01–14.md, claim_evidence_audit.md, citation_audit.md, rejection_risk_report.md, final_audit.md
 ├── results/             raw and summary results, statistics.json, metrics.json, manuscript_numbers.json, leakage audit
 └── code/                avopv package, experiments (PREREGISTRATION.md, PREREGISTRATION_2.md + replication_units.csv (study 2), PREREGISTRATION_3.md + replication3_units.csv (study 3), DEVIATIONS.md, review_additions.py, replication.py, replication3.py), scripts/build_replication.py, build_replication3.py, analysis scripts, run_all.py, tests
 ```
@@ -26,3 +26,13 @@ python analysis/manuscript_numbers.py        # extract every number quoted in th
 python analysis/build_manuscript.py          # manuscript.md / .docx / .pdf (needs pandoc and Node Playwright for the PDF)
 ```
 `python run_all.py --mode quick` is a smoke test (about 1–3 min) and writes only to `results/quick_run/`.
+
+## Using AV-OPV in a laboratory
+`code/avopv_monitor.py` implements the recommended procedure (uniform random selection, bet on referenced samples):
+
+```bash
+python avopv_monitor.py plan --p0 0.10 --p1 0.30 --alpha 0.05 --budget 0.05
+python avopv_monitor.py draw --n 2000 --budget 0.05 --seed 12345 --out schedule.csv
+python avopv_monitor.py update --data results.csv --lam 20.4 --p0 0.10 --alpha 0.05 --out monitor.csv
+```
+`results.csv` has columns `sample, prediction, reference` (reference empty when not selected). Use late reference results in sampling order.

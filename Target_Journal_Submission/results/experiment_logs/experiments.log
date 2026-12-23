@@ -439,3 +439,26 @@
 2026-12-23 16:56:16,743 experiments INFO Study 3 T68 done in 2s
 2026-12-23 16:56:18,706 experiments INFO Study 3 T69 done in 2s
 2026-12-23 16:56:20,766 experiments INFO Study 3 T70 done in 2s
+2026-12-23 19:46:18,459 experiments INFO Exp-X6 S01
+2026-12-23 19:46:19,349 experiments INFO Exp-X6 S02
+2026-12-23 19:46:20,247 experiments INFO Exp-X6 S03
+2026-12-23 19:46:21,153 experiments INFO Exp-X6 S04
+2026-12-23 19:46:22,039 experiments INFO Exp-X6 S05
+2026-12-23 19:46:22,880 experiments INFO Exp-X6 S06
+2026-12-23 19:46:23,887 experiments INFO Exp-X6 S07
+2026-12-23 19:46:25,602 experiments INFO Exp-X6 S08
+2026-12-23 19:46:26,777 experiments INFO Exp-X6 S09
+2026-12-23 19:46:27,722 experiments INFO Exp-X6 S10
+2026-12-23 19:46:28,873 experiments INFO Exp-X6 S11
+2026-12-23 19:46:29,707 experiments INFO Exp-X6 S12
+2026-12-23 19:46:30,646 experiments INFO Exp-X6 S13
+2026-12-23 19:46:31,699 experiments INFO Exp-X6 S14-moisture
+2026-12-23 19:46:32,757 experiments INFO Exp-X6 S14-oil
+2026-12-23 19:46:33,771 experiments INFO Exp-X6 S14-protein
+2026-12-23 19:46:34,775 experiments INFO Exp-X6 S14-starch
+2026-12-23 19:46:35,681 experiments INFO Exp-X6 S15-moisture
+2026-12-23 19:46:36,738 experiments INFO Exp-X6 S15-oil
+2026-12-23 19:46:37,693 experiments INFO Exp-X6 S15-protein
+2026-12-23 19:46:38,498 experiments INFO Exp-X6 S15-starch
+2026-12-23 19:46:38,517 experiments INFO x_delay done in 21s
+2026-12-23 19:46:42,841 experiments INFO x_refnoise done in 4s

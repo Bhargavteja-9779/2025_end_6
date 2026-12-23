@@ -45,6 +45,10 @@ Every quantitative statement in the manuscript is a placeholder filled from `res
 | B10, B8, B6, B7 non-specific in benign units (S5) | tables/table_rep3_specificity.csv | 0.69, 0.23, 0.64, 0.89 vs AV-U-lab 0.00 | Supported (descriptive) |
 | Mango real order: e-process alarms only in windows with local violations | tables/table_rep3_chrono_strata.csv | 0.0 % in 87 windows without; 26–90 % for bias chart, B10, label-free | Supported; exploratory stratification (D18) |
 
+| Late reference results used in sampling order keep the guarantee | eprocess.run_av_labelled_delayed; test_delayed_results_in_order_equal_undelayed_and_shift; tables/table_x_delay.csv | identical wealth path; boundary FA ≤ 0.8 % per unit | Supported (proof by construction + simulation; exploratory D19) |
+| The monitor cannot separate reference-lab noise from calibration failure | tables/table_x_refnoise.csv | k = 1: exceedance 18.7 %, alarms 36.4 %; ≤ 0.5 % where exceedance ≤ p0 | Supported (exploratory D20) |
+| avopv_monitor.py implements the published procedure | test_user_monitor_matches_package; Fig. 8 stream reproduced (alarm 819) | exact match | Supported |
+
 Claims removed or weakened during review: 'several tens of thousands' → 'between 10,000 and 50,000' (round 9); 'clay and pH' → 'clay' (round 9); abstract condition for the 12/12 result added (round 9). No claim of state-of-the-art accuracy is made.
 
 Round 11: the abstract claim of faster detection than the long-horizon CUSUM now carries its dependence on the discount; 'close to useless' softened to 'of little use'.

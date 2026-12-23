@@ -1,5 +1,5 @@
 """All manuscript figures (PNG 600 dpi + PDF) and the graphical abstract, generated from results files only."""
-import os, sys
+import os, sys, json
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 import numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
@@ -180,21 +180,29 @@ def graphical_abstract():
     lh = rd("../tables/table_long_horizon_pooled.csv") if os.path.exists(os.path.join(PATHS["tables"], "table_long_horizon_pooled.csv")) else None
     fig = plt.figure(figsize=(13.28, 5.31), dpi=150); ax = fig.add_axes([0, 0, 1, 1]); ax.set_axis_off(); ax.set_xlim(0, 100); ax.set_ylim(0, 40)
     ax.text(2, 36.5, "Anytime-valid ongoing performance verification of spectroscopic calibrations", fontsize=17, color=TXT, weight="bold", va="center")
-    items = [(2, "Every routine\nspectrum", "PLS prediction\n+ T\u00b2, Q, spread"), (27, "Reference analysis\nfor ~5 % of samples", "sampled with\nprobability \u03c0\u209c")]
+    items = [(2, "Every routine\nspectrum", "PLS prediction\n+ T\u00b2, Q, spread"), (27, "Reference analysis\nfor ~5 % of samples", "drawn at random with\nknown probability \u03c0\u209c")]
     for x, t1, t2 in items:
         ax.add_patch(FancyBboxPatch((x, 18), 21, 12, boxstyle="round,pad=0.4,rounding_size=1.5", fc="#f3f7fd", ec="#257de0", lw=1.5))
         ax.text(x + 10.5, 26, t1, ha="center", va="center", fontsize=12, color=TXT, weight="bold"); ax.text(x + 10.5, 21, t2, ha="center", va="center", fontsize=10, color=TXT2)
     ax.add_patch(FancyBboxPatch((52, 18), 21, 12, boxstyle="round,pad=0.4,rounding_size=1.5", fc="#f3f7fd", ec="#257de0", lw=1.5))
     ax.text(62.5, 26, "Betting e-process", ha="center", va="center", fontsize=12, color=TXT, weight="bold")
-    ax.text(62.5, 21, "alarm when W\u209c \u2265 1/\u03b1", ha="center", va="center", fontsize=10, color=TXT2)
+    ax.text(62.5, 21, "bet on referenced samples;\nalarm when W\u209c \u2265 1/\u03b1", ha="center", va="center", fontsize=10, color=TXT2)
     for x in (23.5, 48.5, 73.5): ax.add_patch(FancyArrowPatch((x, 24), (x + 3, 24), arrowstyle="-|>", mutation_scale=18, color=TXT2, lw=1.5))
     ax.text(77.5, 28, "P(false alarm ever) \u2264 \u03b1", fontsize=12, color=TXT, weight="bold", va="center")
     ax.text(77.5, 24, "for any deployment length", fontsize=10.5, color=TXT2, va="center")
     ax.text(77.5, 20.5, "tests a total-error limit \u03bb", fontsize=10.5, color=TXT2, va="center")
     lh = pd.read_csv(os.path.join(PATHS["tables"], "table_long_horizon_pooled.csv")); q = lambda m: lh[(lh.method == m) & (lh.horizon == 20000)].fa_pooled.iloc[0]
-    msg = (f"21 calibration-transfer units (soil vis-NIR / MIR, tablets, corn) \u2022 in-control false-alarm rate after 20,000 samples: {100*q('AV-A'):.1f} % (\u03b1 = 5 %),\n"
-           f"versus {100*q('B4-cusum-2k'):.0f} % for a Bernoulli CUSUM designed for 2,000 samples \u2022 label-free Q/T\u00b2 and conformal monitors also alarm on benign shifts")
-    ax.text(2, 8, msg, fontsize=11, color=TXT, va="center")
+    msg = (f"Study 1, 21 transfer units (soil, tablets, corn): false alarms after 20,000 samples {100*q('AV-A'):.1f} % (\u03b1 = 5 %), "
+           f"vs {100*q('B4-cusum-2k'):.0f} % for a CUSUM designed for 2,000 samples")
+    q2 = json.load(open(os.path.join(PATHS["results"], "replication_statistics.json"))); q3 = json.load(open(os.path.join(PATHS["results"], "replication3_statistics.json")))
+    def cnt(Q):
+        r = [x for x in Q["primary"] if x["comparator"] == "B4-cusum-50k" and x["reference"] == "AV-U-lab"][0]; return r["n_ref_better"], r["n_ties"], r["n_ref_worse"]
+    b2, b3 = cnt(q2), cnt(q3); s4 = [x for x in q3["S4"] if x["method"] == "B10-iso12099"][0]["fa"]
+    msg2 = (f"Studies 2\u20133 (pre-registered; {q2['n_units'] + q3['n_units']} new soil and mango units): faster than a "
+            f"50,000-sample CUSUM in {b2[0] + b3[0]} of {q2['n_harmful'] + q3['n_harmful']} failing units, never slower"
+    )
+    msg3 = f"Routine ISO 12099-type batch checks: false alarms in {100 * s4:.0f} % of 20,000-sample in-control deployments"
+    for y, m_ in ((12.5, msg), (8.5, msg2), (4.5, msg3)): ax.text(2, y, "\u2022 " + m_, fontsize=11.5, color=TXT, va="center")
     fig.savefig(os.path.join(F, "graphical_abstract.png"), dpi=150, facecolor="white"); fig.savefig(os.path.join(F, "graphical_abstract.pdf"), facecolor="white"); plt.close(fig)
 
 

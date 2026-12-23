@@ -151,3 +151,34 @@ def run_av_centred(E, g, U, p0, alpha, b, discount=0.90, bet_clip=0.5, pi_min_fa
         new = (alarm < 0) & (logW >= np.log(1 / alpha)); alarm[new] = t; refs[new] = spent[new]
         if mark is not None and t == mark: spent_mark = spent.copy()
     return {"alarm": alarm, "refs_at_alarm": refs, "refs_total": spent, "refs_mark": spent_mark}
+
+
+def av_lab_path(x, p0, discount=0.90, bet_clip=0.5):
+    """Log-wealth after each reference result x_1, x_2, ... (0/1 exceedance indicators) for the referenced-sample bet
+    (AV-U-lab). Identical arithmetic to run_av_labelled; used for delayed results and by the user-facing monitor."""
+    w0, m1, m2, lw = 1.0, p0, p0 * p0 + p0 * (1 - p0), 0.0; out = np.empty(len(x))
+    for k, xi in enumerate(np.asarray(x, float)):
+        mu = m1 / w0; var = max(m2 / w0 - mu * mu, 1e-12); d = mu - p0
+        kap = min(max(d / (var + d * d), 0.0), bet_clip / p0)
+        lw += np.log1p(kap * (xi - p0)); out[k] = lw
+        w0 = discount * w0 + 1; m1 = discount * m1 + xi; m2 = discount * m2 + xi * xi
+    return out
+
+
+def run_av_labelled_delayed(E, U, p0, alpha, b, lag_sampler, in_order=True, discount=0.90, bet_clip=0.5, seed=0):
+    """AV-U-lab with reference results that arrive after a random laboratory turnaround (exploratory, D19).
+    in_order=True: results are processed in sampling order, i.e. reference k is used once it and every earlier
+    reference have arrived. The wealth sequence is then identical to the undelayed one, so validity is unchanged and
+    only the alarm time moves. in_order=False: results are used in arrival order (valid when in-control outcomes are
+    independent of each other; shown for contrast)."""
+    R, T = E.shape; S = U < b; rng = np.random.default_rng(seed); alarm = np.full(R, -1); refs = np.full(R, -1.0)
+    for r in range(R):
+        tk = np.flatnonzero(S[r])
+        if len(tk) == 0: continue
+        arr = tk + lag_sampler(rng, len(tk))
+        if in_order: proc = np.maximum.accumulate(arr); order = np.arange(len(tk))
+        else: order = np.argsort(arr, kind="stable"); proc = arr[order]
+        lw = av_lab_path(E[r, tk[order]], p0, discount, bet_clip)
+        hit = np.flatnonzero(lw >= np.log(1 / alpha))
+        if len(hit) and proc[hit[0]] < T: alarm[r] = int(proc[hit[0]]); refs[r] = hit[0] + 1
+    return {"alarm": alarm, "refs_at_alarm": refs, "refs_total": S.sum(1).astype(float)}

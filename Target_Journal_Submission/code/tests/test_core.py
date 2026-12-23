@@ -2,6 +2,7 @@
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 import numpy as np
+import pandas as pd
 from avopv.monitoring.eprocess import run_av
 from avopv.monitoring import baselines as bl
 from avopv.statistics.tests import holm, rank_biserial, hodges_lehmann
@@ -106,3 +107,29 @@ def test_mango_loader_columns():
     if not os.path.exists(os.path.join(PATHS["raw"], "mango", "MangoDMC_NIR_Data_v4.csv")): return
     from avopv.data.loaders import load_mango
     d = load_mango(); assert d["X"].shape[1] == 103 and len(d["y"]) == len(d["groups"])
+
+
+def test_delayed_results_in_order_equal_undelayed_and_shift():
+    from avopv.monitoring import eprocess as ep
+    rng = np.random.default_rng(3); E = (rng.random((200, 1500)) < 0.3).astype(np.int8); U = rng.random((200, 1500))
+    a = ep.run_av_labelled(E, U, 0.1, 0.05, 0.05)["alarm"]
+    d0 = ep.run_av_labelled_delayed(E, U, 0.1, 0.05, 0.05, lambda g, n: np.zeros(n, int))["alarm"]
+    d50 = ep.run_av_labelled_delayed(E, U, 0.1, 0.05, 0.05, lambda g, n: np.full(n, 50))["alarm"]
+    assert np.array_equal(a, d0)
+    m = (a >= 0) & (a < 1450); assert np.all(d50[m] == a[m] + 50)
+
+
+def test_user_monitor_matches_package():
+    import importlib.util, os
+    from avopv.monitoring import eprocess as ep
+    spec = importlib.util.spec_from_file_location("mon", os.path.join(os.path.dirname(__file__), "..", "avopv_monitor.py"))
+    mon = importlib.util.module_from_spec(spec); spec.loader.exec_module(mon)
+    rng = np.random.default_rng(4); T = 3000; err = np.abs(rng.normal(0, 1, T)) * np.r_[np.ones(1000), np.full(T - 1000, 2.0)]
+    U = rng.random(T); S = U < 0.05; lam = 1.645
+    df = pd.DataFrame({"sample": np.arange(T), "prediction": err, "reference": np.where(S, 0.0, np.nan)})
+    out = mon.update(df, lam, 0.10, 0.05)
+    ref = ep.run_av_labelled((err > lam).astype(np.int8)[None], U[None], 0.10, 0.05, 0.05, return_paths=True)
+    assert np.allclose(out.log_wealth.to_numpy(), ref["path"][0])
+    first = int(out.index[out.alarm == 1][0]) if out.alarm.any() else -1
+    assert first == int(ref["alarm"][0])
+    assert abs(mon.plan(0.1, 0.3, 0.05, 0.05)["bound_references"] - np.log(20) / (0.3 * np.log(3) + 0.7 * np.log(0.7 / 0.9))) < 1e-9

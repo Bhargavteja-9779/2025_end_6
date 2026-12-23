@@ -1,4 +1,4 @@
-# Rejection-risk report (Talanta), after review round 13
+# Rejection-risk report (Talanta), after review round 14
 
 | Risk | Status after round 12 | Residual |
 |---|---|---|
@@ -7,6 +7,8 @@
 | Best variant found post hoc (forking paths) | **Removed**: second pre-registration (commit 7a3bc21) before building 40 new units; C1–C3 confirmed. | Low. |
 | Generalisation (sources, matrices) | **Removed**: study 2 (40 KSSL-source units) and study 3 (46 LUCAS/ICRAF-source units and 24 mango season × instrument units), both pre-registered; 70 of 75 harmful units faster, none slower. | Low: archival data only; one fruit data set. |
 | Non-independent units | **Removed**: cluster-level tests post hoc in study 2 and pre-registered in study 3 (21/21 clusters). The secondary AV-A claim is not significant per calibration (study 2), and this is stated. | Low. |
+| Practical deployment (late results, noisy reference lab, no usable tool) | **Removed/addressed** in round 14: guarantee unchanged with late results used in order (Exp-X6); reference-lab noise quantified and recommendation added (Exp-X7); tested `avopv_monitor.py`. | Low. |
+| Length (≈ 8,500 words, 6 tables, 9 figures) | Not changed; can be shortened on the editor's request by moving §4.6 to the supplement. | Low–medium (editorial). |
 | No practitioner (ISO 12099) baseline | **Removed**: B10 routine check, pre-registered; 92.6 % false alarms over 20,000 in-control samples; 0.69 alarm probability in benign units. | Low. |
 | Real time order on one library only | **Removed**: second data set (mango, real scan dates). Local lot effects found and reported; e-process alarms only where H0 is locally violated (exploratory stratification D18). | Low–medium: the stratification is post hoc. |
 | Ablation too small | **Removed**: 19-unit ablation; most component effects significant after Holm. | Low. |

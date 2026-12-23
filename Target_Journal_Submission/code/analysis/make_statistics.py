@@ -171,3 +171,18 @@ if os.path.exists(os.path.join(R, "exp_x_ablation_all_summary.csv")):
     xt = across_scenarios(xa, "AV-A", comps, "rmd", hx); md(xt, "table_x_ablation_all_tests"); S["x_ablation_all_tests"] = xt.to_dict("records")
     xt2 = across_scenarios(xm if "xm" in dir() else xa, "AV-A-lab", ["AV-U-lab", "AV-A"], "rmd", harmful); md(xt2, "table_x_avalab_main"); S["x_avalab_main"] = xt2.to_dict("records")
 save_json(S, os.path.join(R, "statistics.json")); save_json(M, os.path.join(R, "metrics.json"))
+if os.path.exists(os.path.join(R, "exp_x_delay.csv")):
+    dl = rd("exp_x_delay.csv"); rows = []
+    for lag, g in dl.groupby("lag", sort=False):
+        k = int(round((g.fa_boundary * g.n_boundary).sum())); n = int(g.n_boundary.sum()); lo, hi = clopper_pearson(k, n)
+        rows.append(dict(lag=lag, rmd_harmful=float(g[g.harmful].rmd.mean()), fa_pre_max=float(g.fa_pre.max()), fa_boundary=k / n, lo=lo, hi=hi,
+                         max_unit=float(g.fa_boundary.max()), n=n))
+    dt = pd.DataFrame(rows); md(dt, "table_x_delay", 4); M["x_delay"] = dt.to_dict("records")
+if os.path.exists(os.path.join(R, "exp_x_refnoise.csv")):
+    rn = rd("exp_x_refnoise.csv")
+    rt = rn.groupby("k").agg(exceed_mean=("exceed_rate", "mean"), exceed_max=("exceed_rate", "max"), alarm_mean=("alarm_avulab", "mean"),
+                             alarm_max=("alarm_avulab", "max"), n_over_p0=("exceed_rate", lambda s: int((s > 0.10).sum()))).reset_index()
+    md(rt, "table_x_refnoise", 3); M["x_refnoise"] = rt.to_dict("records")
+    M["x_refnoise_alarm_max_inctrl"] = float(rn[rn.exceed_rate <= 0.10].alarm_avulab.max()); M["x_refnoise_n_inctrl"] = int((rn.exceed_rate <= 0.10).sum())
+    M["x_refnoise_n"] = int(len(rn))
+save_json(S, os.path.join(R, "statistics.json")); save_json(M, os.path.join(R, "metrics.json"))

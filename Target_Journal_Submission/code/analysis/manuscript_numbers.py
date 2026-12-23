@@ -202,6 +202,16 @@ if "x_ablation_all_tests" in S:
     tests("xab", S["x_ablation_all_tests"]); N["xab_n"] = str(M["x_ablation_all_n"])
     for r in M["x_ablation_all"]: N[f"xab_rmd_{K(r['method'])}"] = f0(r["rmd_mean"])
     tests("avl", S["x_avalab_main"])
+if "x_delay" in M:
+    for r in M["x_delay"]:
+        k = "dl_" + K(r["lag"]); N[k + "_rmd"] = f0(r["rmd_harmful"]); N[k + "_fa"] = pct(r["fa_boundary"], 2); N[k + "_max"] = pct(r["max_unit"], 1)
+        N[k + "_n"] = f0(r["n"]); N[k + "_fapre"] = pct(r["fa_pre_max"], 1)
+    N["dl_fa_max_all"] = pct(max(r["max_unit"] for r in M["x_delay"]), 1)
+if "x_refnoise" in M:
+    for r in M["x_refnoise"]:
+        k = "rn_" + str(int(round(r["k"] * 100))); N[k + "_exc"] = pct(r["exceed_mean"], 1); N[k + "_exc_max"] = pct(r["exceed_max"], 1)
+        N[k + "_alarm"] = pct(r["alarm_mean"], 1); N[k + "_alarm_max"] = pct(r["alarm_max"], 1); N[k + "_nover"] = str(r["n_over_p0"])
+    N["rn_alarm_max_inctrl"] = pct(M["x_refnoise_alarm_max_inctrl"], 1); N["rn_n_inctrl"] = str(M["x_refnoise_n_inctrl"]); N["rn_n"] = str(M["x_refnoise_n"])
 if os.path.exists(os.path.join(R, "fig8_example.json")):
     for k, v in json.load(open(os.path.join(R, "fig8_example.json"))).items(): N[f"ex_{k}"] = f1(v) if isinstance(v, float) else str(v)
     N["ex_alarm_lab_after"] = str(int(N["ex_alarm_lab"]) - 500); N["ex_alarm_ava_after"] = str(int(N["ex_alarm_ava"]) - 500)

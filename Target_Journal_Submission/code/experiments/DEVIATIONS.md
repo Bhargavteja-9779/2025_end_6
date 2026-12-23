@@ -55,3 +55,8 @@ No registered unit, seed, setting or test was changed. Implementation notes and 
 - After the build, the mango unit labels were reformatted (season and instrument printed as integers). This changed no data; the bundle checksum was unchanged.
 - The unused v3 mango file was deleted after download; only v4 (registered) is used and checksummed.
 - D18 (addition, exploratory). After the S6 results had been seen, the chronological windows were stratified by their largest 200-sample exceedance rate (> 0.20 = 2 p0, a local violation of H0, versus ≤ 0.20). The window composition is recomputed deterministically (identical S6 summary; checked).
+
+## Round 14 additions (exploratory; after all pre-registered results were known)
+- D19. Late reference results (Exp-X6, `review_additions.py x_delay`): AV-U-lab on the 21 study-1 units with fixed (100, 500 samples) and exponential (mean 100, 500) turnaround; results used in sampling order (guarantee unchanged; proved by construction and checked by a unit test) or, for contrast, in arrival order. Change streams use the Exp-M seeds; boundary streams use seeds master + 1000 i + 77 (1,000 per unit); turnaround seeds master + 6000/7000 + i.
+- D20. Noisier reference laboratory (Exp-X7, `x_refnoise`): Gaussian reference noise with SD k × SD(validation errors), k = 0, 0.25, 0.5, 1; λ unchanged; 200 in-domain streams of 2,000 samples per unit; seeds master + 8000 + i.
+- `avopv_monitor.py` (user-facing plan/draw/update script) added; tested against `run_av_labelled` and against the Fig. 8 stream (alarm at sample 819).

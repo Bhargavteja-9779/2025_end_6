@@ -137,16 +137,62 @@ def exp_x_ablation_all(B, R, b_abl=0.10):
     s = summarize_change(df); s.to_csv(os.path.join(PATHS["results"], "exp_x_ablation_all_summary.csv"), index=False); return s
 
 
+LAGS = {"none": lambda g, n: np.zeros(n, int), "fixed100": lambda g, n: np.full(n, 100), "fixed500": lambda g, n: np.full(n, 500),
+        "exp100": lambda g, n: np.ceil(g.exponential(100, n)).astype(int), "exp500": lambda g, n: np.ceil(g.exponential(500, n)).astype(int)}
+
+
+def exp_x_delay(B, R, Rv):
+    """Exp-X6 (D19): reference results arriving after a laboratory turnaround (AV-U-lab). Change streams as Exp-M
+    (same seeds) and boundary streams as Exp-V; lags fixed or exponential; processed in sampling order, and for
+    exponential lags also in arrival order."""
+    from avopv.monitoring.streams import make_streams, gather
+    rows = []; p0, a, b = CFG["p0"], CFG["alpha"], CFG["budget"]; disc = CFG["monitor"]["discount"]
+    cases = [(k, True) for k in LAGS] + [("exp100", False), ("exp500", False)]
+    for i, (key, bb) in enumerate(B.items()):
+        P = bb["pools"]; harmful = P["target"]["exceed"].mean() > p0
+        idx, U, _ = make_streams(len(P["indomain"]["y"]), len(P["target"]["y"]), R, CFG["stream"]["pre_change"], CFG["stream"]["post_change"], CFG["seed"] + 1000 * i)
+        E = (gather(P, idx, "abs_err") > bb["lambda"]).astype(np.int8)
+        rv = np.random.default_rng(CFG["seed"] + 1000 * i + 77); Tn = CFG["stream"]["null_length"]; pin = P["indomain"]
+        lam0 = _boundary_lambda(pin["abs_err"], p0); iv = rv.integers(0, len(pin["y"]), size=(Rv, Tn)); Uv = rv.random((Rv, Tn))
+        Ev = (pin["abs_err"][iv] > lam0).astype(np.int8)
+        for lag, ordered in cases:
+            nm = lag + ("" if ordered else "-arrival")
+            rc = ep.run_av_labelled_delayed(E, U, p0, a, b, LAGS[lag], ordered, disc, seed=CFG["seed"] + 6000 + i)
+            rn = ep.run_av_labelled_delayed(Ev, Uv, p0, a, b, LAGS[lag], ordered, disc, seed=CFG["seed"] + 7000 + i)
+            pre = CFG["stream"]["pre_change"]; al = rc["alarm"]; ok = ~((al >= 0) & (al < pre))
+            d = np.where(al >= pre, al - pre, CFG["stream"]["post_change"])[ok]
+            rows.append(dict(scenario=unit(*key), harmful=bool(harmful), lag=nm, rmd=float(np.mean(np.minimum(d, CFG["stream"]["post_change"]))),
+                             fa_pre=float(np.mean(~ok)), fa_boundary=float(np.mean(rn["alarm"] >= 0)), n_boundary=Rv))
+        log.info(f"Exp-X6 {unit(*key)}")
+    df = pd.DataFrame(rows); df.to_csv(os.path.join(PATHS["results"], "exp_x_delay.csv"), index=False); return df
+
+
+def exp_x_refnoise(B, R, ks=(0.0, 0.25, 0.5, 1.0)):
+    """Exp-X7 (D20): a noisier reference laboratory. In-domain in-control streams (2,000 samples, original lambda);
+    extra reference error N(0, (k * SD of validation errors)^2) added to every reference result."""
+    rows = []; p0, a, b = CFG["p0"], CFG["alpha"], CFG["budget"]
+    for i, (key, bb) in enumerate(B.items()):
+        P = bb["pools"]; pin = P["indomain"]; sd = float(np.std(P["validation"]["err"], ddof=1)); rng = np.random.default_rng(CFG["seed"] + 8000 + i)
+        idx = rng.integers(0, len(pin["y"]), size=(R, 2000)); U = rng.random((R, 2000)); z = rng.standard_normal((R, 2000))
+        for k in ks:
+            err = pin["err"][idx] + k * sd * z; E = (np.abs(err) > bb["lambda"]).astype(np.int8)
+            r1 = ep.run_av_labelled(E, U, p0, a, b, discount=CFG["monitor"]["discount"])
+            rows.append(dict(scenario=unit(*key), k=k, exceed_rate=float(E.mean()), alarm_avulab=float(np.mean(r1["alarm"] >= 0))))
+    df = pd.DataFrame(rows); df.to_csv(os.path.join(PATHS["results"], "exp_x_refnoise.csv"), index=False); return df
+
+
 def run(mode="full", only=None):
     R = CFG["replications"]["quick"] if mode == "quick" else CFG["replications"]["main"]
     Rv = CFG["replications"]["quick"] if mode == "quick" else CFG["replications"]["validity"]
-    B = bundles(); todo = only or ["x_main", "x_validity", "x_temporal", "x_planning", "x_ablation_all"]; tm = {}
+    B = bundles(); todo = only or ["x_main", "x_validity", "x_temporal", "x_planning", "x_ablation_all", "x_delay", "x_refnoise"]; tm = {}
     for name in todo:
         t0 = time.time()
         if name == "x_main": exp_x_main(B, R)
         if name == "x_validity": exp_x_validity(B, Rv, R, T_h=2000 if mode == "quick" else 20000)
         if name == "x_temporal": exp_x_temporal(B, R)
         if name == "x_ablation_all": exp_x_ablation_all(B, R)
+        if name == "x_delay": exp_x_delay(B, R, Rv)
+        if name == "x_refnoise": exp_x_refnoise(B, R)
         if name == "x_planning": exp_x_planning(100 if mode == "quick" else 1000, T=5000 if mode == "quick" else 20000)
         tm[name] = time.time() - t0; log.info(f"{name} done in {tm[name]:.0f}s")
     return tm
