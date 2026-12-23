@@ -1,0 +1,409 @@
+---
+title: "Anytime-valid ongoing performance verification of multivariate spectroscopic calibrations with a reference-analysis budget"
+---
+
+**Authors:** [Author names, affiliations and ORCID iDs to be completed by the authors]
+
+**Corresponding author:** [name, postal address, e-mail]
+
+# Abstract
+
+Ongoing performance verification of a multivariate calibration asks whether its predictions are still fit for purpose during routine use. In practice this means comparing occasional reference analyses with predictions. Periodic tests and control charts used for this lose their false-alarm guarantee when the deployment runs longer than the period they were designed for. Spectral Q/T² monitors and conformal martingales do not need reference values, but they react to any change in the spectra, harmful or not. We formulate verification as a sequential test of a total-error requirement: at most a fraction $p_0$ of predictions may deviate from the reference by more than an acceptance limit $\lambda$. The test is a betting e-process fed by reference analyses taken with known probabilities, which can be steered by PLS diagnostics. Its false-alarm probability stays below $\alpha$ for any deployment length and any sampling rule. We pre-registered a benchmark of 21 calibration-transfer units (soil vis-NIR and MIR libraries, pharmaceutical tablets, corn) with 5 % of samples referenced. Over 20,000 in-control samples the pooled false-alarm rate was 3.2 % ($\alpha$ = 5 %). A Bernoulli CUSUM designed for 2,000 samples reached 51.9 %, and the label-free monitors alarmed on benign shifts. The e-process detected harmful transfer faster than a CUSUM designed for 50,000 samples in 15 of 19 units, but more slowly than charts calibrated to a known horizon. Diagnostic-guided sampling helped mainly under strict limits ($p_0$ = 0.02; 12/12 units faster) and not when bias, which the diagnostics cannot see, drove the failure.
+
+**Keywords:** ongoing performance verification; calibration transfer; near-infrared spectroscopy; partial least squares; sequential testing; e-values
+
+# 1. Introduction
+
+Multivariate calibrations of near-infrared (NIR), mid-infrared (MIR) and related spectra are used to predict concentrations, soil properties or product attributes in laboratories and in process analytical technology. After validation, a calibration operates for months or years. During that time instruments age or are replaced, sample populations drift and reference laboratories change procedures. The analytical procedure life-cycle framework therefore requires a third stage after design and qualification: ongoing performance verification (OPV). In OPV the user shows continuously that the procedure still meets its analytical target profile [1–3]. Calibration-maintenance practice implements OPV with two kinds of evidence [4–6]. One is spectral diagnostics such as Hotelling's T² and the residual Q statistic, which flag samples unlike the calibration set [7–9]. The other is periodic comparison of predictions with reference analyses, assessed with a significance test or a control chart [10–12].
+
+Both kinds of evidence have a statistical weakness that becomes acute in long deployments. Periodic tests and Shewhart, CUSUM or EWMA charts control false alarms only for the number of looks, or the horizon, for which they were designed. Each further batch of reference results is another opportunity for a false alarm. Over an indefinite deployment, an unadjusted chart is certain to alarm eventually. Spectral diagnostics need no reference analyses, but they answer a different question: whether the spectra have changed, not whether the predictions have become unacceptable. Many spectral changes are harmless, and some harmful ones, such as a bias in a new reference laboratory, leave the spectra untouched. A recent study of conformal prediction intervals for NIR calibrations under new seasons, instruments and regions reached a related conclusion [13]. No interval method rescued uncorrected instrument transfer, and labelled samples from the new group were needed. That study did not say how many such samples are needed, or when.
+
+Sequential testing offers tools with guarantees that hold at every time point. A non-negative supermartingale under the null hypothesis, also called a test martingale or e-process, crosses $1/\alpha$ with probability at most $\alpha$ over an unbounded horizon (Ville's inequality) [14–17]. Betting constructions turn a stream of bounded observations into such processes with good power [18, 19], and e-detectors extend them to change detection [20]. In machine learning these ideas have been used for several related tasks. One is tracking the risk of a deployed model [21]. Another is detecting distribution shift with conformal test martingales [22–24]. A third is calibrating prediction sets under a label budget with actively chosen labels [25]. Label-efficient model evaluation by importance sampling [26–28] and prediction-powered inference [29, 30] reduce the number of labels needed for fixed-sample estimates.
+
+To our knowledge, no published method combines these elements for the chemometric OPV problem. That problem has three features: (i) a fitness-for-purpose criterion stated as a total-error limit, (ii) reference analyses that are expensive and must be rationed, and (iii) calibration diagnostics (T², Q, ensemble spread) that could direct the rationed analyses to the samples most likely to fail. No study has measured, on real calibration-transfer data, how the classical tools behave in long deployments or how specific the label-free monitors are. This paper makes three contributions.
+
+1. We formulate OPV as an anytime-valid test of a composite total-error null hypothesis and give a monitor, AV-OPV, that uses a reference budget (Section 2). Its error guarantee holds for any deployment length, any non-stationary in-control behaviour and any diagnostic-based sampling rule. The statistical building blocks are known; the formulation and its chemometric instantiation are new.
+2. We pre-registered and ran a benchmark on 21 calibration-transfer units from public soil, pharmaceutical and agricultural data sets. It compares AV-OPV with periodic tests, Shewhart, CUSUM and EWMA charts, a label-free Q/T² chart and a conformal test martingale (Sections 3–4).
+3. We report, including negative results, when diagnostic-guided allocation of reference analyses shortens detection and when it does not. We explain the difference with an error analysis that separates bias-driven from dispersion-driven failures.
+
+# 2. Theory
+
+## 2.1 OPV as a sequential hypothesis
+
+Let $f$ be a validated calibration, $x_t$ the spectrum of the $t$-th routine sample, $y_t$ its (usually unobserved) reference value and $E_t = 1\{|f(x_t)-y_t|>\lambda\}$ the indicator that the prediction error exceeds the acceptance limit $\lambda$. In the total-error (accuracy-profile) view of method validation, a procedure is fit for purpose if at most a small proportion of results fall outside $\pm\lambda$ [31]. We therefore define the in-control (null) hypothesis as
+
+$$H_0:\quad \Pr(E_t = 1 \mid \mathcal F_{t-1}) \le p_0 \quad \text{for every } t,$$
+
+where $\mathcal F_{t-1}$ is everything observed before sample $t$. $H_0$ is composite and allows non-stationarity: the exceedance probability may vary from sample to sample, for example with seasons or sample types, provided it never exceeds $p_0$. An alarm means that the evidence against $H_0$ has become strong. The guarantee required is that $\Pr_{H_0}(\text{alarm at any time}) \le \alpha$, without a fixed horizon.
+
+## 2.2 Betting e-process with sampled reference analyses
+
+A reference analysis of sample $t$ is taken with probability $\pi_t\in[\pi_{\min},1]$, chosen before the sampling decision and allowed to depend on $x_t$ and on the past. Let $S_t\sim\text{Bernoulli}(\pi_t)$ be the sampling decision, drawn independently of $y_t$. The inverse-probability-weighted (IPW) [32] increment
+
+$$Z_t = \frac{S_t E_t}{\pi_t}$$
+
+is computable (it needs $E_t$ only when $S_t=1$) and is non-negative. It satisfies $\mathrm E[Z_t\mid\mathcal F_{t-1},x_t,y_t]=E_t$, so $\mathrm E[Z_t\mid\mathcal F_{t-1}] = \Pr(E_t=1\mid\mathcal F_{t-1}) \le p_0$ under $H_0$. For a predictable betting fraction $\kappa_t\in[0,1/p_0]$ (computed from data before $t$), the wealth process
+
+$$W_t = \prod_{s=1}^{t}\{1+\kappa_s (Z_s-p_0)\}, \qquad W_0=1,$$
+
+is non-negative and satisfies $\mathrm E[W_t\mid\mathcal F_{t-1}]\le W_{t-1}$ under $H_0$. By Ville's inequality [14, 15], the rule "alarm as soon as $W_t\ge 1/\alpha$" has false-alarm probability at most $\alpha$ over an unlimited horizon. This holds whatever the sampling probabilities, the betting fractions (if predictable) and the deployment length. The quality of the diagnostics affects only power, never validity.
+
+**Betting fraction.** We use the approximate growth-rate-adaptive rule aGRAPA [18]: $\kappa_t=\mathrm{clip}\{(\hat\mu_{t-1}-p_0)/(\hat\sigma^2_{t-1}+(\hat\mu_{t-1}-p_0)^2),\,0,\,c/p_0\}$. Here $\hat\mu$ and $\hat\sigma^2$ are exponentially discounted means and variances of past $Z$ (per-sample discount $\gamma^{b}$, i.e. a memory of about $1/(1-\gamma)$ reference analyses), and $c=0.5$ keeps wealth away from zero. Discounting lets the bet react to a change that occurs after a long in-control period. The discount $\gamma=0.90$ was selected in a synthetic design study (Section 3.6).
+
+**Doubly robust variant.** Replacing $Z_t$ with $g_t+S_t(E_t-g_t)/\pi_t$, where $g_t$ is a predicted exceedance probability [33], keeps the conditional mean, as in prediction-powered inference [29]. The increment can now be negative, down to $-(1/\pi_{\min}-1)$, so the admissible bet shrinks to $\kappa\le 1/(1/\pi_{\min}-1+p_0)$. We pre-registered the prediction that this restriction outweighs the variance reduction (H4).
+
+## 2.3 Allocation of reference analyses with PLS diagnostics
+
+For a fixed budget $b$ (expected fraction of samples referenced), the variance of the IPW increment, $\mathrm E[E_t/\pi_t]-p_t^2$, is minimised by $\pi_t\propto\sqrt{\Pr(E_t=1\mid x_t)}$ (a Neyman-type allocation). We estimate $\Pr(E_t=1\mid x_t)$ with an exceedance proxy $g_t$. The proxy is a logistic regression of out-of-group calibration exceedances on $\log T^2$, $\log Q$, the log standard deviation of predictions across 10 group-bootstrap PLS models ("bagged spread", a sample-specific uncertainty in the spirit of [34]), and $\hat y$. It is fitted only on calibration-domain data. The sampling probability is $\pi_t=\mathrm{clip}(b\,c_t\sqrt{g_t}/m_t,\ \pi_{\min},\ 1)$. Here $m_t$ is the running mean of $\sqrt{g}$, $\pi_{\min}=b/4$, and $c_t=\mathrm{clip}\{(bt-n_t+bw)/(bw),0,2\}$ is a spend controller that keeps the number of references $n_t$ close to $bt$ ($w=50$). Uniform sampling ($\pi_t=b$) is the special case without diagnostics.
+
+## 2.4 Detector mode and several properties
+
+When a change is expected only after a long in-control period, the test process can accumulate a deficit. The e-CUSUM recursion $M_t=\{1+\kappa_t(Z_t-p_0)\}\max(M_{t-1},1)$, with alarm at $M_t\ge 1/\alpha$, restarts implicitly and guarantees an average run length to false alarm of at least $1/\alpha$ [20, 35]. It does not bound the probability of ever alarming. For $K$ properties predicted from the same spectrum (e.g. moisture, oil, protein and starch), one e-process per property with alarm at $K/\alpha$ controls the family-wise false-alarm probability. A shared sampling rule driven by $\max_k g_{k,t}$ provides one reference analysis for all properties.
+
+# 3. Materials and methods
+
+## 3.1 Data sets
+
+All data are public (Table 1; full details and checksums in the Supplementary material). Soil spectra came from the Open Soil Spectral Library (OSSL) v1.3 [36], which harmonises the USDA NRCS Kellogg Soil Survey Laboratory (KSSL) library with other libraries [37–39]. We modelled soil organic carbon (SOC), clay and pH from vis-NIR (400–2,496 nm) or MIR (600–4,000 cm⁻¹) spectra. Calibrations were built on KSSL and transferred to later KSSL years (S01), KSSL contact-probe scans (S02), LUCAS (S03, S07), ICRAF-ISRIC (S04, S09), BESB (S05), Geocradle (S06), NEON soils scanned at a different laboratory (S08), AfSIS-1 (S10, S11) and CAF (S12). Pharmaceutical tablets from the IDRC 2002 shootout [40] provided an instrument-transfer unit for the active-ingredient assay (S13; instrument 1 to 2). The corn data set [41] provided two instrument-transfer scenarios (m5 to mp6, S14; m5 to mp5, S15) for four properties each. This gives 21 monitoring units in total. A mango dry-matter data set was planned but its repository blocked automated download, and it was excluded.
+
+## 3.2 Calibration models, acceptance limits and leakage control
+
+Spectra were resampled to a common grid, quality-controlled, SNV-transformed [42] and differentiated with a Savitzky–Golay first derivative (window 11, order 2) [43, 44]. PLS regression [45] with 3–23 latent variables was fitted, with the number chosen by grouped five-fold cross-validation and the one-standard-error rule [46]. SOC was modelled on the log(1+y) scale. KSSL data were split by site into calibration, validation and in-domain pools (60/15/25 % of sites; 8,111–12,006 calibration spectra). The acceptance limit $\lambda$ was the 95th percentile of absolute validation errors, so that $p_0=0.10$ allows twice the validation exceedance rate. The exceedance proxy was fitted on out-of-group calibration predictions. No target-domain data entered the model, $\lambda$ or the proxy. A leakage audit confirmed four things. The splits reproduce the stored pools exactly. No site is shared between pools (0 overlaps). No target spectrum is a near-duplicate of a calibration spectrum with the same reference value (0 cases). And the tablet and corn targets are the same physical samples measured on another instrument, which is the intended transfer design. In-domain exceedance rates were 0.035–0.061. Target rates ranged from 0.062 to 1.000 (Table 1). Units with a target rate $\le p_0$ (S01, S11) are benign: the calibration remains fit for purpose although the spectra have changed.
+
+## 3.3 Deployment streams
+
+Each stream contained 500 in-domain samples followed by 1,500 target samples, drawn without replacement where the pool allowed. The budget was $b=0.05$, about 100 reference analyses per stream. All monitors saw the same samples and the same sampling uniforms (common random numbers), with $R$ = 200 streams per unit for change experiments and 1,000 for validity experiments.
+
+## 3.4 Compared monitors
+
+All label-based monitors used the same reference indicators $E_t$ at the same budget, with uniform sampling.
+
+- **B1** is a periodic exact binomial test of each batch of 20 references at level $\alpha$, without multiplicity correction.
+- **B2** is B1 with a Bonferroni correction for the five looks expected in 2,000 samples.
+- **B3** is a Shewhart p-chart (3σ) on the same batches. With 20 references per batch, B2 and B3 have the same critical count (7) and therefore identical results.
+- **B4** is a Bernoulli CUSUM [12] designed for an increase from $p_0$ to $2p_0$. Its threshold was calibrated by Monte-Carlo simulation (20,000 runs) for a false-alarm probability $\alpha$ at $p=p_0$ over the known stream length (an oracle horizon).
+- **B4-50k** is the same chart calibrated for 50,000 samples. Its horizon matches the length over which the e-process is checked in the long-horizon experiment, without the e-process's horizon-free guarantee.
+- **B5** is an EWMA chart ($\lambda_{\mathrm{EWMA}}=0.1$) [11] calibrated like B4.
+- **B6** is a label-free Bernoulli CUSUM on the flag "Q or T² above its validation 95th percentile" for every sample.
+- **B7** is a label-free conformal test martingale on Q [22, 47].
+
+The proposed monitors were AV-A (adaptive sampling) and AV-U (uniform sampling), both in test mode at $\alpha=0.05$.
+
+## 3.5 Experiments, metrics and statistics
+
+The pre-registered experiments are listed below.
+
+- **Exp-M (main comparison).** All units, $b=0.05$.
+- **Exp-V (validity).** In-domain streams of 2,000 samples at the exact boundary $p=p_0$, with $\lambda$ reset to the in-domain $(1-p_0)$ quantile. A non-stationary variant cycles blocks of 250 samples drawn from proxy terciles, each with a rate $\le p_0$.
+- **Exp-H (long horizon).** 20,000-sample boundary streams for 13 units.
+- **Exp-B (budget).** $b\in\{0.02,0.05,0.10,0.20\}$.
+- **Exp-A (ablation).** Fifteen variants at $b=0.10$ on the units used for proxy development.
+- **Exp-R (robustness).** $\alpha\in\{0.01,0.05,0.10\}$; acceptance limits at the 90th, 95th and 99th percentiles with $p_0=0.20$, 0.10 and 0.02; a gradient-boosting calibration instead of PLS; four-property monitoring; and a 5,000-sample in-control period for detector mode.
+- **Exp-C (compute)** and **Exp-E (error analysis).**
+
+Metrics were the following:
+
+- the false-alarm rate (before the change, or at any time under a null), with a Clopper–Pearson 95 % interval [48];
+- the power to alarm within 1,500 post-change samples;
+- the restricted mean delay (RMD), capped at 1,500 and computed on streams without a pre-change false alarm;
+- the number of reference analyses after the change until the alarm.
+
+The primary comparison set AV-A against each baseline. The unit of analysis was the harmful unit. The statistic was the per-unit RMD, tested with a two-sided Wilcoxon signed-rank test [49] with Holm correction across baselines [50]. Effect sizes were the matched-pairs rank-biserial correlation [51] and the Hodges–Lehmann median difference [52] with a bootstrap 95 % interval [53, 54]. Within units we used paired bootstrap intervals (10,000 resamples) of RMD differences.
+
+## 3.6 Pre-registration, deviations and software
+
+The design, hypotheses (H1–H4) and analysis plan were committed to a version-controlled repository before any monitoring result was computed. All seeds derive from a single master seed fixed in advance, and no seed was selected after seeing results. Nine deviations are documented with their timing; the main ones are listed here.
+
+- (D1) A symmetric spend controller replaced an asymmetric one that under-spent the budget in a synthetic check.
+- (D4) The discount was changed from the pre-registered 0.98 to 0.90 after a synthetic design study on Bernoulli streams. Mean RMD over five post-change rates: test-mode aGRAPA 921 for γ = 0.90 versus 1,002 for 0.98, 1,156 for a mixture bet and 1,169 for an undiscounted bet, all with null false-alarm rates ≤ 0.003. This change was made after a smoke test on one real unit had been seen, so γ = 0.98 is reported as an ablation.
+- (D5, D9) Horizon-specific CUSUM/EWMA variants were added.
+- (D7) The proxy fallback was smoothed after a degenerate case.
+
+All code (Python; NumPy, SciPy, scikit-learn) runs on a CPU and reproduces every table and figure with one command.
+
+# 4. Results and discussion
+
+## 4.1 False-alarm control over unbounded deployments (H1)
+
+At the exact boundary of $H_0$ (Fig. 2a), the pooled false-alarm rate over 2,000 samples (21,000 streams) was 0.26 % for AV-A (95 % CI 0.19–0.34 %) and 0.32 % for AV-U. The maximum over units was 1.0 %. In the non-stationary null it was 0.01 %. The uncorrected periodic test B1 alarmed in 18.07 % of in-control streams (maximum 19.7 %), which confirms H1 for B1. The oracle-horizon charts B4 and B5 were calibrated to exactly $\alpha$ and reached 5.04 % and 4.88 % (unit maxima 6.2 % and 5.9 %, Monte-Carlo and pool variation). B2/B3 reached 1.17 %. Before the change point in Exp-M, no AV monitor alarmed in any unit (maximum rate 0.000).
+
+The decisive difference appears in long deployments (Fig. 2b). After 20,000 in-control samples, AV-A had alarmed in 3.2 % of streams (CI 2.6–3.9 %, 2,600 streams, 13 units) and AV-U in 3.5 %. A Bernoulli CUSUM designed for 2,000 samples, the study horizon, reached 51.9 % (CI 49.9–53.8 %). The corresponding EWMA reached 44.0 %, the p-chart 12.0 % and the periodic test 88.3 %. In a synthetic study the same pattern continued to 50,000 samples. The 2,000-design CUSUM reached 82.5 % and the 10,000-design CUSUM 23.1 %, against 2.8 % for AV-U. Charts can be recalibrated for a longer horizon, as B4-50k shows (1.8 % at 20,000). That requires knowing the deployment length in advance and, as shown next, costs detection speed comparable to that of the e-process. One of 13 units showed a point estimate above α at 20,000 samples for AV-A (6.0 %, 12 of 200 streams). This is compatible with sampling variation around a guarantee that holds exactly, and the pooled rate was well below α.
+
+The label-free monitors behaved differently. Under in-domain conditions, with no change at all, B6 alarmed within 2,000 samples in 16.4 % and B7 in 15.6 % of streams, and in 40.7 % and 28.3 % within 20,000. These alarms concentrated in particular units. For the tablets (S13), the test tablets on the calibration instrument already exceeded the validation Q/T² limits, and B6 alarmed before the change in every stream (rate 1.00). The cause is that spectral monitors calibrated on a validation set detect any departure from it, including the ordinary heterogeneity of a later batch.
+
+## 4.2 Detection of harmful transfer
+
+Fig. 3 and Table 2 show the delays for the 19 harmful units. For large failures (target exceedance rate ≥ 0.5), AV-A had an RMD of 150–329 samples, a median of 9–17 reference analyses after the change. For moderate failures (rates 0.20–0.50), its power ranged from 0.17 to 1.00. Failures within a few percentage points of $p_0$ (S02, S03, S13, rates 0.105–0.122) were essentially undetectable within 1,500 samples at $b$ = 0.05 by every valid label-based monitor (AV-A power ≤ 0.00). This limit is inherent: a fixed-sample test needs about 1,471 reference analyses to distinguish a rate of 0.12 from 0.10 with 80 % power.
+
+In the pre-registered comparison (Table 2), AV-A had a shorter RMD than the 50,000-design CUSUM in 15 units, a longer one in 1, and tied in 3. The Hodges–Lehmann difference was -33 samples (95 % CI -50 to -20; Holm-adjusted p < 0.001; rank-biserial 0.97). Within units, the paired bootstrap showed AV-A significantly faster in 14 and slower in none. Charts calibrated to the known 2,000-sample horizon were faster in every unit: the difference was 121 samples for B4 (CI 54 to 210) and 122 for B5 (CI 72 to 200). Their mean RMD was 597 and 595 samples, against 741 for AV-A. This is the price of validity at every horizon. The synthetic study gives the same picture. For a post-change rate of 0.3, the mean delays were 571 (CUSUM, 2,000 design), 850 (10,000), 1,125 (50,000) and 1,046 samples (AV-U). The e-process therefore behaves like a CUSUM tuned for a horizon of several tens of thousands of samples, but without needing to know that horizon. The differences from B1 (93 samples, Holm p 0.675) and B2/B3 (-49, p 0.675) were not significant. B1 is not a valid comparator in any case, because of its false alarms. The label-free monitors were fastest in harmful units (median RMD 10 and 20 samples) because most transfer scenarios also change the spectra. Their speed came with the non-specificity shown next.
+
+## 4.3 Specificity: benign shifts (H3)
+
+In S11 (KSSL-MIR to AfSIS-1, pH) the spectra changed but the exceedance rate fell to 0.062, so the calibration remained fit for purpose. Both label-free monitors alarmed in every stream (1.00 and 1.00), whereas AV-A and AV-U never alarmed (Fig. 4). In S01 (later KSSL years, rate 0.089), B6 and B7 alarmed in 0.37 and 0.28 of streams, most of them before the change point. The two near-boundary units S02 and S03 behaved the same way: they were flagged in every stream by B6 and B7 and in 0.06–0.08 of streams by the oracle CUSUM. These results support H3. They also show why spectral monitors and the reference-based test answer different questions. A spectral alarm says "this population is new". An AV-OPV alarm says "the total-error requirement is violated" with a stated error probability. A practical OPV scheme can use both: spectral alarms trigger investigation, while decisions about the fitness of the calibration (recalibration, transfer correction [55, 56], or release) rest on the e-process.
+
+## 4.4 When does diagnostic-guided sampling help? (H2)
+
+H2 predicted that AV-A would be faster than AV-U where the diagnostics respond to the shift. At the pre-registered budget of 5 % this was not supported. AV-A was faster in 7 units and slower in 12 (HL 4 samples, CI -7 to 19, Holm p 0.675). Within units, it was significantly faster in 4 and slower in 6. The effect depended on budget and limit (Fig. 5). At $b$ = 0.10 and 0.20 AV-A was faster in 15/19 units (Holm p 0.029 and 0.028). At $b$ = 0.02 it was slower in 16 units (p < 0.001), because with $\pi_{\min}$ = 0.005 the IPW increments become large and the clipped bet grows slowly. With stricter limits the gain grew. The median delay ratio AV-A/AV-U was 1.03, 0.95 and 0.86 for limits at the 90th, 95th and 99th percentiles. At the 99th percentile ($p_0$ = 0.02) AV-A was faster in all 12 harmful units (HL -66 samples, CI -104 to -44, p < 0.001).
+
+The error analysis (Fig. 6, Exp-E) explains these patterns. The value of the allocation is set by how well the proxy separates exceeding from non-exceeding target samples. Proxy AUCs on the target domains ranged from 0.49 to 0.98. Offline variance ratios of the adaptive to the uniform IPW estimator ranged from 0.47 to 1.16, far above the ratios 0.13–0.90 that an oracle proxy would reach. In clay and pH transfers between soil libraries (S04, S05, S09, S10, S12), a large part of the failure was a systematic bias. Mean errors reached -0.79λ (S04) and -1.08λ (S10), and removing the mean bias removed 28 % and 45 % of the exceedances. A different reference laboratory or a different clay method shifts all predictions without making the affected spectra atypical, so T², Q and ensemble spread cannot locate the failing samples (AUC 0.62–0.74). In contrast, when failures concentrate in unusual samples (SOC transfers, S01–S03 and S08, AUC 0.89–0.98), the proxy is informative. Strict limits also make exceedances tail events that the diagnostics flag. The per-unit variance ratio did not predict the observed gain at $b$ = 0.05 (Spearman ρ = 0.25, p 0.305, n = 19). In the most informative case, S08 (VR 0.47), the shift was too small for any method: the predicted delay was 9,898 samples with uniform and 4,091 with adaptive sampling, against a window of 1,500. Diagnostic-guided sampling is therefore a cheap, validity-preserving option. It pays off when failures are tail events concentrated in atypical samples, and it should not be expected to accelerate detection of laboratory bias.
+
+## 4.5 Ablation and robustness
+
+Across the 7 ablation units at $b$ = 0.10 (Table 3), the full AV-A had a mean RMD of 506 samples, against 537 for uniform sampling and 536 for a random proxy. The random proxy removes the gain, so the gain comes from proxy information rather than from the sampling mechanics. Single-diagnostic proxies (T², Q or spread) gave 519, 516 and 511. The doubly robust estimator was much slower (745), as predicted (H4): the negative increments force small bets. An undiscounted bet (588), a mixture bet (569) and the slower discount 0.98 (554) were also slower. A hedge over five discounts (508) and the $\pi_{\min}$ settings (503–510) had little effect. With only 7 units none of these differences survived Holm correction (smallest unadjusted p 0.031, AV-A faster in 6 of 7 units against AV-U and DR). They are therefore reported as directional.
+
+Smaller $\alpha$ lengthened all delays in a similar proportion: AV-A mean RMD 937, 837 and 775 for α = 0.01, 0.05 and 0.10, against 954, 895 and 865 for B4-50k. With a gradient-boosting calibration, the ordering of methods was unchanged (S04: AV-A 318, AV-U 334, B4 237, B4-50k 410), with no pre-change false alarms. For the four corn properties monitored jointly, the family-wise false-alarm rate at the boundary was 0.3 % and 0.1 % with the $K/\alpha$ threshold. All instrument transfers were detected (median delay 86 and 80 samples). After a 5,000-sample in-control period, detector mode shortened the AV-A delay in 10 of 11 harmful units (HL -47 samples, Holm p 0.006). It also beat B4-50k in 10 of 11. Detector mode guarantees an average run length rather than a probability of ever alarming, so it suits continuous process monitoring. Test mode suits verification statements.
+
+The monitor is computationally trivial. It required 16 µs per sample and stores 8 numbers, compared with 20 µs for the PLS prediction, diagnostics and bagged spread.
+
+## 4.6 Practical recommendations
+
+The following steps implement OPV with AV-OPV.
+
+1. State the fitness-for-purpose requirement as $(\lambda, p_0)$, for example the 95th percentile of validation errors and $p_0$ = 0.10. Choose $\alpha$, and choose a reference budget from the delay–budget curve (Fig. 5b).
+2. Draw reference samples with known probabilities: uniform, or proportional to $\sqrt{g}$ when failures are expected to be tail events.
+3. Update the e-process with each reference result and report $W_t$. Its inverse, $1/W_t$, is an anytime-valid p-value.
+4. Treat spectral Q/T² alarms as triggers for investigation, not as evidence of failure.
+5. With several properties, use the $K/\alpha$ threshold and a shared sampling rule.
+
+The monitor can run indefinitely without recalibration of its threshold.
+
+## 4.7 Limitations
+
+- Bias-driven failures. Moderate failures within a few percentage points of $p_0$ need many reference analyses with any valid method, and diagnostic-guided sampling does not help with bias-driven failures.
+- Simulated deployments. The deployments were simulated by resampling real pools; temporal ordering within a target domain was not available. The long-horizon null used sampling with replacement from finite pools.
+- Corn validation reuse. For corn, the in-domain pool coincides with the validation set (80 samples only).
+- Synthetic tuning. The discount γ was tuned on synthetic data after one real smoke test (D4), and γ = 0.98 is reported as an ablation.
+- Horizon-specific baselines. Charts can be recalibrated to long horizons, and we compared against such a chart (B4-50k). Charts with more refined design may perform better.
+- Ablation size. The ablation used seven units, too few for corrected significance.
+
+# 5. Conclusions
+
+Anytime-valid betting e-processes turn the ongoing performance verification of multivariate calibrations into a formal sequential test of a total-error requirement. Its false-alarm guarantee does not depend on the deployment length, on non-stationary in-control behaviour or on how reference analyses are allocated. On 21 calibration-transfer units, the classical alternatives lost their error control when run beyond their design horizon, and label-free spectral monitors alarmed on benign shifts. The e-process kept its false-alarm rate below α and detected harmful transfer faster than a chart designed for a comparably long horizon. It was slower than charts tuned to a known short horizon. Allocating reference analyses with PLS diagnostics never compromised validity. It shortened detection under strict acceptance limits and larger budgets, but not when the failure was a bias invisible to the diagnostics. These results give analysts a defensible, budgeted procedure for Stage 3 of the analytical procedure life cycle. They also give realistic expectations of what diagnostic-guided sampling can achieve.
+
+# CRediT authorship contribution statement
+
+[To be completed by the authors: Conceptualization; Methodology; Software; Validation; Formal analysis; Data curation; Writing – original draft; Writing – review & editing; Visualization.]
+
+# Declaration of competing interest
+
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+# Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
+
+During the preparation of this work the authors used an AI assistant (Claude, Anthropic) for literature screening, code development, analysis and drafting. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+# Data availability
+
+All data are public: OSSL v1.3 (soilspectroscopy.org; CC-BY 4.0) and the corn and IDRC 2002 tablet data sets distributed by Eigenvector Research. Code, configuration, the pre-registration, raw per-replication results and a download script with checksums are provided as Supplementary material [repository link to be added on acceptance].
+
+# Acknowledgements
+
+We thank the providers of the Open Soil Spectral Library, the KSSL, LUCAS, ICRAF-ISRIC, AfSIS, NEON and partner libraries, and Eigenvector Research for public data.
+
+# Funding
+
+[To be completed by the authors.]
+
+# References
+
+[1] United States Pharmacopeia, General Chapter <1220> Analytical Procedure Life Cycle, USP–NF, United States Pharmacopeial Convention, Rockville, MD, official 1 May 2022.
+
+[2] International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use, ICH Q14: Analytical Procedure Development, Step 4, 2023.
+
+[3] International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use, ICH Q2(R2): Validation of Analytical Procedures, Step 4, 2023.
+
+[4] B. M. Wise, R. T. Roginski, A Calibration Model Maintenance Roadmap, IFAC-PapersOnLine 48 (2015) 260–265. https://doi.org/10.1016/j.ifacol.2015.08.191
+
+[5] R. N. Feudale, N. A. Woody, H. Tan, A. J. Myles, S. D. Brown, J. Ferré, Transfer of multivariate calibration models: a review, Chemometrics and Intelligent Laboratory Systems 64 (2002) 181–192. https://doi.org/10.1016/s0169-7439(02)00085-0
+
+[6] J. J. Workman, A Review of Calibration Transfer Practices and Instrument Differences in Spectroscopy, Applied Spectroscopy 72 (2018) 340–365. https://doi.org/10.1177/0003702817736064
+
+[7] J. E. Jackson, G. S. Mudholkar, Control Procedures for Residuals Associated With Principal Component Analysis, Technometrics 21 (1979) 341–349. https://doi.org/10.1080/00401706.1979.10489779
+
+[8] T. Kourti, J. F. MacGregor, Process analysis, monitoring and diagnosis, using multivariate projection methods, Chemometrics and Intelligent Laboratory Systems 28 (1995) 3–21. https://doi.org/10.1016/0169-7439(95)80036-9
+
+[9] P. Nomikos, J. F. MacGregor, Multivariate SPC Charts for Monitoring Batch Processes, Technometrics 37 (1995) 41–59. https://doi.org/10.1080/00401706.1995.10485888
+
+[10] E. S. Page, Continuous inspection schemes, Biometrika 41 (1954) 100–115. https://doi.org/10.1093/biomet/41.1-2.100
+
+[11] S. W. Roberts, Control Chart Tests Based on Geometric Moving Averages, Technometrics 1 (1959) 239–250. https://doi.org/10.1080/00401706.1959.10489860
+
+[12] M. R. Reynolds, Z. G. Stoumbos, A CUSUM Chart for Monitoring a Proportion When Inspecting Continuously, Journal of Quality Technology 31 (1999) 87–108. https://doi.org/10.1080/00224065.1999.11979900
+
+[13] P.N. Bhargav Teja, D.m. S, Group-conformal calibration of near-infrared prediction intervals for new seasons, instruments and regions using PLS diagnostics, Talanta 314 (2027) 130941. https://doi.org/10.1016/j.talanta.2026.130941
+
+[14] J. Ville, Étude critique de la notion de collectif, Gauthier-Villars, Paris, 1939.
+
+[15] A. Ramdas, P. Grünwald, V. Vovk, G. Shafer, Game-Theoretic Statistics and Safe Anytime-Valid Inference, Statistical Science 38 (2023) 576–601. https://doi.org/10.1214/23-sts894
+
+[16] V. Vovk, R. Wang, E-values: Calibration, combination and applications, The Annals of Statistics 49 (2021) 1736–1754. https://doi.org/10.1214/20-aos2020
+
+[17] P. Grünwald, R. de Heide, W. Koolen, Safe testing, Journal of the Royal Statistical Society Series B: Statistical Methodology 86 (2024) 1091–1128. https://doi.org/10.1093/jrsssb/qkae011
+
+[18] I. Waudby-Smith, A. Ramdas, Estimating means of bounded random variables by betting, Journal of the Royal Statistical Society Series B: Statistical Methodology 86 (2024) 1–27. https://doi.org/10.1093/jrsssb/qkad009
+
+[19] S. R. Howard, A. Ramdas, J. McAuliffe, J. Sekhon, Time-uniform, nonparametric, nonasymptotic confidence sequences, The Annals of Statistics 49 (2021) 1055–1080. https://doi.org/10.1214/20-aos1991
+
+[20] J. Shin, A. Ramdas, A. Rinaldo, E-detectors: A Nonparametric Framework for Sequential Change Detection, The New England Journal of Statistics in Data Science (2023) 229–260. https://doi.org/10.51387/23-nejsds51
+
+[21] A. Podkopaev, A. K. Ramdas, Tracking the risk of a deployed model and detecting harmful distribution shifts, in: International Conference on Learning Representations (ICLR), 2022. https://doi.org/10.48550/arxiv.2110.06177
+
+[22] V. Vovk, I. Petej, I. Nouretdinov, E. Ahlberg, L. Carlsson, A. Gammerman, Retrain or not retrain: Conformal test martingales for change-point detection, in: Proceedings of the Symposium on Conformal and Probabilistic Prediction with Applications, PMLR, 2021. https://doi.org/10.48550/arxiv.2102.10439
+
+[23] D. Prinster, X. Han, A. Liu, S. Saria, WATCH: Adaptive Monitoring for AI Deployments via Weighted-Conformal Martingales, in: Proceedings of the International Conference on Machine Learning (ICML), 2025. https://doi.org/10.48550/arxiv.2505.04608
+
+[24] S. Bates, E. Candès, L. Lei, Y. Romano, M. Sesia, Testing for outliers with conformal p-values, The Annals of Statistics 51 (2023) 149–178. https://doi.org/10.1214/22-aos2244
+
+[25] Z. Xu, N. Karampatziakis, P. Mineiro, Active, anytime-valid risk controlling prediction sets, in: Advances in Neural Information Processing Systems (NeurIPS), 2024. https://doi.org/10.52202/079017-1920
+
+[26] J. Kossen, S. Farquhar, Y. Gal, T. Rainforth, Active Testing: Sample-Efficient Model Evaluation, in: Proceedings of the International Conference on Machine Learning (ICML), 2021. https://doi.org/10.48550/arxiv.2103.05331
+
+[27] H. Imberg, J. Jonasson, M. Axelson-Fisk, Optimal sampling in unbiased active learning, in: Proceedings of the International Conference on Artificial Intelligence and Statistics (AISTATS), 2020.
+
+[28] H. Schmutz, H. Kadri, T. Artières, Online Active Testing: Adaptive Importance Sampling for Unbiased Risk Estimation in Data Streams, arXiv:2612.05567 (preprint), 2026. https://arxiv.org/abs/2612.05567
+
+[29] A. N. Angelopoulos, S. Bates, C. Fannjiang, M. I. Jordan, T. Zrnic, Prediction-powered inference, Science 382 (2023) 669–674. https://doi.org/10.1126/science.adi6000
+
+[30] V. Kilian, S. Cortinovis, F. Caron, Anytime-valid, Bayes-assisted, Prediction-Powered Inference, in: Advances in Neural Information Processing Systems (NeurIPS), 2025. https://doi.org/10.52202/085713-0033
+
+[31] P. Hubert, J.-J. Nguyen-Huu, B. Boulanger, E. Chapuzet, P. Chiap, N. Cohen, et al., Harmonization of strategies for the validation of quantitative analytical procedures, Journal of Pharmaceutical and Biomedical Analysis 36 (2004) 579–586. https://doi.org/10.1016/j.jpba.2004.07.027
+
+[32] D. G. Horvitz, D. J. Thompson, A Generalization of Sampling Without Replacement from a Finite Universe, Journal of the American Statistical Association 47 (1952) 663–685. https://doi.org/10.1080/01621459.1952.10483446
+
+[33] J. M. Robins, A. Rotnitzky, L. P. Zhao, Estimation of Regression Coefficients When Some Regressors are not Always Observed, Journal of the American Statistical Association 89 (1994) 846–866. https://doi.org/10.1080/01621459.1994.10476818
+
+[34] N. Faber, X.-H. Song, P. Hopke, Sample-specific standard error of prediction for partial least squares regression, TrAC Trends in Analytical Chemistry 22 (2003) 330–334. https://doi.org/10.1016/s0165-9936(03)00503-x
+
+[35] G. Lorden, Procedures for Reacting to a Change in Distribution, The Annals of Mathematical Statistics 42 (1971) 1897–1908. https://doi.org/10.1214/aoms/1177693055
+
+[36] J. L. Safanelli, T. Hengl, L. L. Parente, R. Minarik, D. E. Bloom, K. Todd-Brown, et al., Open Soil Spectral Library (OSSL): Building reproducible soil calibration models through open development and community engagement, PLOS ONE 20 (2025) e0296545. https://doi.org/10.1371/journal.pone.0296545
+
+[37] R. Viscarra Rossel, T. Behrens, E. Ben-Dor, D. Brown, J. Demattê, K. Shepherd, et al., A global spectral library to characterize the world's soil, Earth-Science Reviews 155 (2016) 198–230. https://doi.org/10.1016/j.earscirev.2016.01.012
+
+[38] A. Orgiazzi, C. Ballabio, P. Panagos, A. Jones, O. Fernández‐Ugalde, LUCAS Soil, the largest expandable soil dataset for Europe: a review, European Journal of Soil Science 69 (2018) 140–153. https://doi.org/10.1111/ejss.12499
+
+[39] J. L. Safanelli, J. Sanderman, D. Bloom, K. Todd-Brown, L. L. Parente, T. Hengl, et al., An interlaboratory comparison of mid-infrared spectra acquisition: Instruments and procedures matter, Geoderma 440 (2023) 116724. https://doi.org/10.1016/j.geoderma.2023.116724
+
+[40] International Diffuse Reflectance Conference 2002 shootout data set (pharmaceutical tablets), distributed by Eigenvector Research, https://eigenvector.com/wp-content/uploads/2019/06/nir_shootout_2002.mat_.zip (accessed 23 December 2026).
+
+[41] Corn NIR data set (Cargill; instruments m5, mp5, mp6), distributed by Eigenvector Research, https://eigenvector.com/wp-content/uploads/2019/06/corn.mat_.zip (accessed 23 December 2026).
+
+[42] R. J. Barnes, M. S. Dhanoa, S. J. Lister, Standard Normal Variate Transformation and De-Trending of Near-Infrared Diffuse Reflectance Spectra, Applied Spectroscopy 43 (1989) 772–777. https://doi.org/10.1366/0003702894202201
+
+[43] A. Savitzky, M. J. E. Golay, Smoothing and Differentiation of Data by Simplified Least Squares Procedures, Analytical Chemistry 36 (1964) 1627–1639. https://doi.org/10.1021/ac60214a047
+
+[44] Å. Rinnan, F. v. d. Berg, S. B. Engelsen, Review of the most common pre-processing techniques for near-infrared spectra, TrAC Trends in Analytical Chemistry 28 (2009) 1201–1222. https://doi.org/10.1016/j.trac.2009.07.007
+
+[45] S. Wold, M. Sjöström, L. Eriksson, PLS-regression: a basic tool of chemometrics, Chemometrics and Intelligent Laboratory Systems 58 (2001) 109–130. https://doi.org/10.1016/s0169-7439(01)00155-1
+
+[46] M. Stone, Cross-Validatory Choice and Assessment of Statistical Predictions, Journal of the Royal Statistical Society Series B: Statistical Methodology 36 (1974) 111–133. https://doi.org/10.1111/j.2517-6161.1974.tb00994.x
+
+[47] V. Vovk, A. Gammerman, G. Shafer, Algorithmic Learning in a Random World, Springer International Publishing, 2022. https://doi.org/10.1007/978-3-031-06649-8
+
+[48] C. J. Clopper, E. S. Pearson, The use of confidence or fiducial limits illustrated in the case of the binomial, Biometrika 26 (1934) 404–413. https://doi.org/10.1093/biomet/26.4.404
+
+[49] F. Wilcoxon, Individual Comparisons by Ranking Methods, Biometrics Bulletin 1 (1945) 80. https://doi.org/10.2307/3001968
+
+[50] S. Holm, A Simple Sequentially Rejective Multiple Test Procedure, Scandinavian Journal of Statistics 6 (1979) 65–70.
+
+[51] D. S. Kerby, The Simple Difference Formula: An Approach to Teaching Nonparametric Correlation, Comprehensive Psychology 3 (2014) 11.IT.3.1. https://doi.org/10.2466/11.it.3.1
+
+[52] J. L. Hodges, E. L. Lehmann, Estimates of Location Based on Rank Tests, The Annals of Mathematical Statistics 34 (1963) 598–611. https://doi.org/10.1214/aoms/1177704172
+
+[53] B. Efron, Bootstrap Methods: Another Look at the Jackknife, The Annals of Statistics 7 (1979) 1–26. https://doi.org/10.1214/aos/1176344552
+
+[54] J. Demšar, Statistical Comparisons of Classifiers over Multiple Data Sets, Journal of Machine Learning Research 7 (2006) 1–30.
+
+[55] Y. Wang, D. J. Veltkamp, B. R. Kowalski, Multivariate instrument standardization, Analytical Chemistry 63 (1991) 2750–2756. https://doi.org/10.1021/ac00023a016
+
+[56] R. Nikzad-Langerodi, W. Zellinger, E. Lughofer, S. Saminger-Platz, Domain-Invariant Partial-Least-Squares Regression, Analytical Chemistry 90 (2018) 6693–6701. https://doi.org/10.1021/acs.analchem.8b00498
+
+
+# Tables
+
+**Table 1.** Monitoring units. λ, acceptance limit (95th percentile of absolute validation error; units of the property). p₁, target exceedance rate. Units with p₁ ≤ p₀ = 0.10 are benign.
+
+| Unit         | Transfer (property)                            |   LV |      λ |   n cal |   n target |   RMSEP target |   Bias target |   p in-domain |   p₁ target |
+|:-------------|:-----------------------------------------------|-----:|-------:|--------:|-----------:|---------------:|--------------:|--------------:|------------:|
+| S01          | KSSL muglight 2010-12 -> KSSL muglight 2014-15 |   20 |  8.25  |    9733 |       3482 |         11.6   |       -1.46   |         0.04  |       0.089 |
+| S02          | KSSL muglight -> KSSL contact probe            |   16 |  7.33  |    9756 |       1318 |         10.1   |        0.145  |         0.048 |       0.105 |
+| S03          | KSSL -> LUCAS (SOC)                            |   17 |  6.46  |    9822 |       6000 |          7.31  |       -3.96   |         0.056 |       0.106 |
+| S04          | KSSL -> ICRAF-ISRIC (clay)                     |   11 | 20.4   |    8111 |       3739 |         25.1   |      -16.2    |         0.056 |       0.344 |
+| S05          | KSSL -> BESB (clay)                            |   12 | 21.1   |    8142 |       6000 |         25.7   |      -13      |         0.042 |       0.319 |
+| S06          | KSSL -> Geocradle (clay)                       |   14 | 21.6   |    8161 |       1676 |         20.4   |      -11.4    |         0.047 |       0.201 |
+| S07          | KSSL -> LUCAS (pH)                             |   23 |  1.53  |    8356 |       6000 |          3.99  |        3.79   |         0.051 |       0.978 |
+| S08          | KSSL MIR -> NEON soils scanned at WCRC (SOC)   |   21 |  2.74  |   12004 |        333 |          4.09  |        1.37   |         0.052 |       0.138 |
+| S09          | KSSL MIR -> ICRAF-ISRIC (clay)                 |   20 | 13     |   12006 |       3738 |         12.4   |       -0.243  |         0.054 |       0.228 |
+| S10          | KSSL MIR -> AfSIS-1 (clay)                     |   15 | 13     |   12000 |       1896 |         20.3   |      -14.1    |         0.061 |       0.586 |
+| S11          | KSSL MIR -> AfSIS-1 (pH)                       |   23 |  1.19  |   12005 |       1904 |          0.65  |        0.356  |         0.053 |       0.062 |
+| S12          | KSSL MIR -> CAF (clay)                         |   22 | 12.7   |   12001 |        494 |         18.9   |        0.2    |         0.056 |       0.498 |
+| S13          | Tablets instrument 1 -> instrument 2 (API)     |    5 |  7.83  |     155 |        460 |          6.3   |       -1.73   |         0.035 |       0.122 |
+| S14-moisture | Corn m5 -> mp6 (4 properties) (moisture)       |    5 |  0.37  |      50 |         30 |          1.81  |       -1.77   |         0.067 |       1     |
+| S14-oil      | Corn m5 -> mp6 (4 properties) (oil)            |   13 |  0.1   |      50 |         30 |          0.257 |        0.235  |         0.067 |       0.9   |
+| S14-protein  | Corn m5 -> mp6 (4 properties) (protein)        |   10 |  0.193 |      50 |         30 |          1.49  |       -1.48   |         0.067 |       1     |
+| S14-starch   | Corn m5 -> mp6 (4 properties) (starch)         |   17 |  0.192 |      50 |         30 |          1.38  |        1.35   |         0.067 |       1     |
+| S15-moisture | Corn m5 -> mp5 (4 properties) (moisture)       |    3 |  0.279 |      50 |         30 |          1.39  |       -1.37   |         0.067 |       1     |
+| S15-oil      | Corn m5 -> mp5 (4 properties) (oil)            |    3 |  0.165 |      50 |         30 |          0.116 |        0.0477 |         0.067 |       0.167 |
+| S15-protein  | Corn m5 -> mp5 (4 properties) (protein)        |    8 |  0.248 |      50 |         30 |          0.918 |       -0.899  |         0.067 |       1     |
+| S15-starch   | Corn m5 -> mp5 (4 properties) (starch)         |   14 |  0.233 |      50 |         30 |          2.22  |        2.2    |         0.067 |       1     |
+
+**Table 2.** Pre-registered comparison of AV-A with each monitor over the 19 harmful units at b = 0.05. Δ = RMD(AV-A) − RMD(comparator), in samples; negative values favour AV-A. HL, Hodges–Lehmann estimate with bootstrap 95 % CI. p, two-sided Wilcoxon signed-rank, Holm-adjusted. r, matched-pairs rank-biserial correlation (positive favours AV-A).
+
+| Comparator                           | Error control                                   |   Mean RMD | AV-A better/tie/worse   | HL Δ (95 % CI)   | p (Holm)   | r     |
+|:-------------------------------------|:------------------------------------------------|-----------:|:------------------------|:-----------------|:-----------|:------|
+| AV-A (proposed)                      | anytime-valid                                   |        741 | –                       | –                | –          | –     |
+| AV-U (uniform)                       | anytime-valid                                   |        733 | 7/0/12                  | 4 (-7 to 19)     | 0.675      | -0.22 |
+| B1 periodic binomial                 | invalid (no multiplicity control)               |        641 | 8/0/11                  | 93 (-17 to 205)  | 0.675      | -0.33 |
+| B2 Bonferroni binomial               | valid only for the planned number of looks      |        784 | 10/0/9                  | -49 (-79 to 5)   | 0.675      | 0.37  |
+| B3 p-chart                           | valid only for the planned horizon              |        784 | 10/0/9                  | -49 (-79 to 5)   | 0.675      | 0.37  |
+| B4 CUSUM (oracle horizon)            | valid only at the known horizon (2,000; oracle) |        597 | 0/0/19                  | 121 (54 to 210)  | <0.001     | -1.00 |
+| B4-50k CUSUM                         | valid up to 50,000 samples                      |        777 | 15/3/1                  | -33 (-50 to -20) | <0.001     | 0.97  |
+| B5 EWMA (oracle horizon)             | valid only at the known horizon (2,000; oracle) |        595 | 0/0/19                  | 122 (72 to 200)  | <0.001     | -1.00 |
+| B6 Q/T² CUSUM (label-free)           | label-free (does not test H0)                   |         16 | 0/0/18                  | 773 (216 to 884) | <0.001     | -1.00 |
+| B7 conformal martingale (label-free) | label-free (does not test H0)                   |         27 | 0/0/19                  | 788 (295 to 934) | <0.001     | -1.00 |
+
+**Table 3.** Ablation at b = 0.10 (7 harmful units; mean restricted delay in samples; maximum pre-change false-alarm rate).
+
+| Variant                                                 |   Mean RMD |   Mean power |   Max pre-change FA |
+|:--------------------------------------------------------|-----------:|-------------:|--------------------:|
+| π_min = b/8                                             |        503 |         0.75 |               0     |
+| Full method (adaptive, IPW, discounted aGRAPA γ = 0.90) |        506 |         0.74 |               0     |
+| Hedge over 5 discounts                                  |        508 |         0.74 |               0     |
+| π_min = b/2                                             |        510 |         0.74 |               0     |
+| Proxy: bagged spread only                               |        511 |         0.74 |               0     |
+| Proxy: Q only                                           |        516 |         0.73 |               0     |
+| Proxy: T² + Q                                           |        519 |         0.72 |               0     |
+| Proxy: T² only                                          |        519 |         0.72 |               0     |
+| Random proxy                                            |        536 |         0.72 |               0     |
+| Uniform sampling                                        |        537 |         0.72 |               0     |
+| Discount 0.98 (pre-registered value)                    |        554 |         0.73 |               0     |
+| Mixture over fixed bets                                 |        569 |         0.72 |               0.033 |
+| Undiscounted aGRAPA                                     |        588 |         0.72 |               0     |
+| Doubly robust increment                                 |        745 |         0.71 |               0     |
+| Uniform + doubly robust                                 |        749 |         0.7  |               0     |
+
+# Figure captions
+
+![](../figures/fig1_workflow.png){width=16cm}
+
+**Fig. 1.** AV-OPV workflow. Every routine spectrum is predicted and diagnosed. A reference analysis is taken with a known probability $\pi_t$, which may depend on the diagnostics. Each reference result updates a betting e-process, which alarms when its wealth reaches 1/α.
+
+![](../figures/fig2_validity.png){width=16cm}
+
+**Fig. 2.** False-alarm control. (a) False-alarm rate over 2,000 in-control samples at the boundary of H₀ (exceedance rate exactly p₀) for each of 21 units (dots; 1,000 streams each) and the mean (bar). The periodic binomial test exceeds α. (b) Cumulative false-alarm rate over 20,000 samples (mean of 13 units). Charts calibrated for 2,000 samples (dashed) lose control. The e-process does not depend on the horizon.
+
+![](../figures/fig3_delay.png){width=16cm}
+
+**Fig. 3.** Restricted mean detection delay after the change (500 in-domain, then 1,500 target samples; b = 0.05) for the harmful units, ordered by target exceedance rate p₁. 1,500 means not detected.
+
+![](../figures/fig4_specificity.png){width=16cm}
+
+**Fig. 4.** Probability of an alarm within a 2,000-sample stream in benign units (S01, S11) and in units barely above p₀ (S02, S03, S13). Label-free monitors (Q/T² CUSUM; conformal test martingale) alarm on spectral change regardless of prediction quality. In S13 the Q/T² alarms occurred before the change.
+
+![](../figures/fig5_adaptive_budget.png){width=16cm}
+
+**Fig. 5.** (a) Ratio of restricted mean delays, adaptive over uniform sampling (b = 0.10), for acceptance limits at the 90th, 95th and 99th percentiles of validation errors (p₀ = 0.20, 0.10, 0.02). Grey lines: harmful units. Blue: median. (b) Mean restricted delay versus reference budget.
+
+![](../figures/fig6_error_analysis.png){width=16cm}
+
+**Fig. 6.** Error analysis. (a) Proxy discrimination (AUC) on the target domain against the variance ratio of the adaptive to the uniform IPW estimator (below 1 means adaptive sampling is more efficient). (b) Share of exceedances removed by subtracting the mean target bias, against |bias|/λ. Bias-driven failures are invisible to spectral diagnostics.

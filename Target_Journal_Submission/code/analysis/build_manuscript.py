@@ -1,0 +1,194 @@
+"""Build the manuscript from manuscript/manuscript_template.md:
+fills {{number}} placeholders from results/manuscript_numbers.json (fails on any missing key), numbers citations in
+order of first appearance (Elsevier numbered style) from supplementary/literature/verified_refs.json, inserts tables
+built from results files, and exports Markdown, DOCX (pandoc) and PDF (LibreOffice)."""
+import os, re, sys, json, subprocess, shutil
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+import pandas as pd
+from avopv.utils import PATHS, SUB
+
+MS = os.path.join(SUB, "manuscript"); os.makedirs(MS, exist_ok=True)
+N = json.load(open(os.path.join(PATHS["results"], "manuscript_numbers.json")))
+REFS = {r["key"]: r for r in json.load(open(os.path.join(SUB, "supplementary", "literature", "verified_refs.json")))}
+VOLPAGE = {"holm1979": ("6", "65-70"), "demsar2006": ("7", "1-30")}   # bibliographic details missing from the metadata record
+PRINT_YEAR = {"waudbysmith2024betting": 2024, "workman2018transfer": 2018, "orgiazzi2018lucas": 2018}   # print-volume year (Crossref 'issued' = online)
+GREY = {
+    "ville1939": "J. Ville, Étude critique de la notion de collectif, Gauthier-Villars, Paris, 1939.",
+    "usp1220": "United States Pharmacopeia, General Chapter <1220> Analytical Procedure Life Cycle, USP–NF, United States Pharmacopeial Convention, Rockville, MD, official 1 May 2022.",
+    "ichq14": "International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use, ICH Q14: Analytical Procedure Development, Step 4, 2023.",
+    "ichq2r2": "International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use, ICH Q2(R2): Validation of Analytical Procedures, Step 4, 2023.",
+    "idrc2002shootout": "International Diffuse Reflectance Conference 2002 shootout data set (pharmaceutical tablets), distributed by Eigenvector Research, https://eigenvector.com/wp-content/uploads/2019/06/nir_shootout_2002.mat_.zip (accessed 23 December 2026).",
+    "corn_cargill": "Corn NIR data set (Cargill; instruments m5, mp5, mp6), distributed by Eigenvector Research, https://eigenvector.com/wp-content/uploads/2019/06/corn.mat_.zip (accessed 23 December 2026).",
+}
+
+
+def initials(given):
+    parts = re.split(r"[\s]+", given.strip()); out = []
+    for p in parts:
+        if not p: continue
+        sub = p.split("-"); out.append("-".join(s[0] + "." for s in sub if s and s[0].isalpha()) if not p.endswith(".") or len(p) > 2 else p)
+    return " ".join(out)
+
+
+def author_str(a):
+    if len(a) == 2 and a[1]:
+        fam, giv = a
+        return f"{initials(giv)} {fam}"
+    name = a[0].strip(); bits = name.split()
+    return name if len(bits) == 1 else f"{initials(' '.join(bits[:-1]))} {bits[-1]}"
+
+
+def fmt_ref(key):
+    if key in GREY: return GREY[key]
+    r = REFS[key]; au = [author_str(tuple(a)) for a in (r.get("authors") or [])]
+    if key == "pn2027talanta": au = ["P.N. Bhargav Teja", "D.M. S"]   # Crossref stores given/family swapped for these names
+    au = [(" ".join(w.capitalize() for w in x.split(" ")) if x.isupper() else x) for x in au]
+    a = ", ".join(au[:6]) + (", et al." if len(au) > 6 else "")
+    yr = PRINT_YEAR.get(key, r.get("year")); title = r.get("title", "").rstrip(".")
+    if title.isupper(): title = title.capitalize()
+    cont = (r.get("container") or "").strip()
+    doi = (r.get("doi") or "").lower(); typ = r.get("type")
+    if r.get("status") == "verified_arxiv":
+        return f"{a}, {title}, {cont} (preprint), {yr}. https://arxiv.org/abs/{cont.split(':')[1]}"
+    if typ == "book" or (not cont and doi):
+        return f"{a}, {title}, {r.get('publisher', 'Springer')}, {yr}. https://doi.org/{doi}"
+    if doi.startswith("10.48550/arxiv"):
+        return f"{a}, {title}, in: {cont_name(cont)}, {yr}. https://doi.org/{doi}"
+    if cont.lower() in ("neural information processing systems", "international conference on machine learning", "international conference on learning representations",
+                        "international conference on artificial intelligence and statistics", "proceedings of machine learning research"):
+        return f"{a}, {title}, in: {cont_name(cont)}, {yr}." + (f" https://doi.org/{doi}" if doi else "")
+    vol = r.get("volume"); pg = r.get("page") or r.get("article_number"); iss = r.get("issue")
+    if key in VOLPAGE: vol, pg = VOLPAGE[key]
+    s = f"{a}, {title}, {cont}"
+    if vol: s += f" {vol}"
+    s += f" ({yr})"
+    if pg: s += f" {pg}".replace("-", "–")
+    s += "."
+    if doi: s += f" https://doi.org/{doi}"
+    return s
+
+
+def cont_name(c):
+    m = {"neural information processing systems": "Advances in Neural Information Processing Systems (NeurIPS)",
+         "international conference on machine learning": "Proceedings of the International Conference on Machine Learning (ICML)",
+         "international conference on learning representations": "International Conference on Learning Representations (ICLR)",
+         "international conference on artificial intelligence and statistics": "Proceedings of the International Conference on Artificial Intelligence and Statistics (AISTATS)",
+         "proceedings of machine learning research": "Proceedings of the Symposium on Conformal and Probabilistic Prediction with Applications, PMLR"}
+    return m.get(c.lower(), c)
+
+
+def cite(text):
+    order = []
+    def rep(m):
+        keys = [k.strip().lstrip("@") for k in m.group(1).split(";")]
+        nums = []
+        for k in keys:
+            if k not in REFS and k not in GREY: raise KeyError(f"unverified citation {k}")
+            if k not in order: order.append(k)
+            nums.append(order.index(k) + 1)
+        nums = sorted(set(nums)); out = []; i = 0
+        while i < len(nums):
+            j = i
+            while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1: j += 1
+            out.append(f"{nums[i]}–{nums[j]}" if j - i >= 2 else ", ".join(str(n) for n in nums[i:j + 1])); i = j + 1
+        return "[" + ", ".join(out) + "]"
+    text = re.sub(r"\[(@[^\]]+)\]", rep, text)
+    refs = "\n".join(f"[{i + 1}] {fmt_ref(k)}\n" for i, k in enumerate(order))
+    return text, refs, order
+
+
+def tables():
+    sc = pd.read_csv(os.path.join(PATHS["results"], "scenarios.csv"))
+    t1 = sc[["unit", "label", "n_lv", "lam", "n_cal", "n_tgt", "rmsep_tgt", "bias_tgt", "rate_in", "rate_tgt"]].copy()
+    t1.columns = ["Unit", "Transfer (property)", "LV", "λ", "n cal", "n target", "RMSEP target", "Bias target", "p in-domain", "p₁ target"]
+    t1["Transfer (property)"] = t1["Transfer (property)"] + [f" ({p})" if k == "corn" else "" for k, p in zip(sc.kind, sc.prop)]
+    for c in ["λ", "RMSEP target", "Bias target"]: t1[c] = t1[c].map(lambda v: f"{v:.3g}")
+    for c in ["p in-domain", "p₁ target"]: t1[c] = t1[c].map(lambda v: f"{v:.3f}")
+    st = pd.read_csv(os.path.join(SUB, "tables", "table_main_tests.csv")); mm = json.load(open(os.path.join(PATHS["results"], "metrics.json")))["main_mean_rmd_harmful"]
+    name = {"AV-U": "AV-U (uniform)", "B1-binom": "B1 periodic binomial", "B2-binom-bonf": "B2 Bonferroni binomial", "B3-pchart": "B3 p-chart",
+            "B4-cusum": "B4 CUSUM (oracle horizon)", "B4-cusum-50k": "B4-50k CUSUM", "B5-ewma": "B5 EWMA (oracle horizon)", "B6-QT2-cusum": "B6 Q/T² CUSUM (label-free)", "B7-CTM": "B7 conformal martingale (label-free)"}
+    t2 = pd.DataFrame({"Comparator": st.comparator.map(name), "Error control": st.comparator_error_control,
+                       "Mean RMD": st.comparator.map(lambda m: f"{mm[m]:.0f}"),
+                       "AV-A better/tie/worse": [f"{a}/{b}/{c}" for a, b, c in zip(st.n_ref_better, st.n_ties, st.n_ref_worse)],
+                       "HL Δ (95 % CI)": [f"{h:.0f} ({round(l)} to {round(u)})" for h, l, u in zip(st.hl_diff, st.hl_ci_lo, st.hl_ci_hi)],
+                       "p (Holm)": st.holm_p.map(lambda p: "<0.001" if p < 0.001 else f"{p:.3f}"), "r": st.rank_biserial.map(lambda v: f"{v:.2f}")})
+    t2 = pd.concat([pd.DataFrame([{"Comparator": "AV-A (proposed)", "Error control": "anytime-valid", "Mean RMD": f"{mm['AV-A']:.0f}", "AV-A better/tie/worse": "–", "HL Δ (95 % CI)": "–", "p (Holm)": "–", "r": "–"}]), t2])
+    ab = pd.read_csv(os.path.join(SUB, "tables", "table_ablation.csv"))
+    desc = {"AV-A": "Full method (adaptive, IPW, discounted aGRAPA γ = 0.90)", "AV-U": "Uniform sampling", "AV-A-DR": "Doubly robust increment",
+            "AV-U-DR": "Uniform + doubly robust", "AV-A-cum": "Undiscounted aGRAPA", "AV-A-mix": "Mixture over fixed bets", "AV-A-hedge": "Hedge over 5 discounts",
+            "AV-A-g98": "Discount 0.98 (pre-registered value)", "AV-A-pimin8": "π_min = b/8", "AV-A-pimin2": "π_min = b/2", "AV-A-gT2": "Proxy: T² only",
+            "AV-A-gQ": "Proxy: Q only", "AV-A-gSpread": "Proxy: bagged spread only", "AV-A-gT2Q": "Proxy: T² + Q", "AV-A-gRandom": "Random proxy"}
+    t3 = pd.DataFrame({"Variant": ab.method.map(desc), "Mean RMD": ab.rmd_mean.map(lambda v: f"{v:.0f}"), "Mean power": ab.power_mean.map(lambda v: f"{v:.2f}"),
+                       "Max pre-change FA": ab.fa_pre_max.map(lambda v: f"{v:.3f}")})
+    return {k: v.to_markdown(index=False) for k, v in {"TABLE1": t1, "TABLE2": t2, "TABLE3": t3}.items()}
+
+
+def main():
+    tpl = open(os.path.join(MS, "manuscript_template.md")).read()
+    missing = sorted({m for m in re.findall(r"\{\{(.+?)\}\}", tpl) if m not in N and m not in ("REFERENCES", "TABLE1", "TABLE2", "TABLE3")})
+    if missing: raise KeyError(f"numbers missing: {missing}")
+    txt = re.sub(r"\{\{(.+?)\}\}", lambda m: N[m.group(1)] if m.group(1) in N else m.group(0), tpl)
+    for k, v in tables().items(): txt = txt.replace("{{" + k + "}}", v)
+    txt, refs, order = cite(txt); txt = txt.replace("{{REFERENCES}}", refs)
+    # figures: embed after captions
+    figs = {"Fig. 1.": "fig1_workflow", "Fig. 2.": "fig2_validity", "Fig. 3.": "fig3_delay", "Fig. 4.": "fig4_specificity", "Fig. 5.": "fig5_adaptive_budget", "Fig. 6.": "fig6_error_analysis"}
+    for cap, f in figs.items():
+        txt = txt.replace(f"**{cap}**", f"![](../figures/{f}.png){{width=16cm}}\n\n**{cap}**", 1)
+    open(os.path.join(MS, "manuscript.md"), "w").write(txt)
+    json.dump(order, open(os.path.join(MS, "citation_order.json"), "w"), indent=1)
+    # abstract word count
+    ab = txt.split("# Abstract", 1)[1].split("**Keywords", 1)[0]; nw = len(re.findall(r"\S+", re.sub(r"\$[^$]*\$", "x", ab)))
+    print("abstract words:", nw, "| references:", len(order))
+    return nw
+
+
+if __name__ == "__main__":
+    main()
+
+
+CSS = """
+body { font-family: 'DejaVu Serif', serif; font-size: 10.5pt; line-height: 1.45; max-width: 17cm; margin: auto; }
+h1 { font-size: 13pt; margin-top: 1.2em; } h2 { font-size: 11.5pt; } h1.title { font-size: 16pt; text-align: center; }
+table { border-collapse: collapse; font-size: 7.6pt; width: 100%; margin: 0.6em 0 1.2em 0; }
+th, td { border-top: 0.5px solid #999; border-bottom: 0.5px solid #999; padding: 2px 4px; text-align: left; vertical-align: top; }
+img { max-width: 100%; } p { text-align: justify; } math { font-size: 105%; }
+@page { size: A4; margin: 2cm; }
+"""
+
+
+def postprocess_docx(path):
+    from docx import Document
+    from docx.shared import Pt
+    d = Document(path)
+    for t in d.tables:
+        t.autofit = True
+        for row in t.rows:
+            for cell in row.cells:
+                for p in cell.paragraphs:
+                    for r in p.runs: r.font.size = Pt(7.5)
+    for p in d.paragraphs:
+        for r in p.runs:
+            if r.font.size is None and p.style.name in ("Normal", "Body Text", "First Paragraph", "Compact"): r.font.size = Pt(11)
+    d.save(path)
+
+
+def export(name="manuscript"):
+    subprocess.run(["pandoc", f"{name}.md", "-o", f"{name}.docx", "--resource-path", MS], cwd=MS, check=True)
+    postprocess_docx(os.path.join(MS, f"{name}.docx"))
+    open(os.path.join(MS, "_style.css"), "w").write(CSS)
+    subprocess.run(["pandoc", f"{name}.md", "-s", "--mathml", "--embed-resources", "--css", "_style.css", "--metadata", "lang=en",
+                    "-o", f"{name}.html", "--resource-path", MS], cwd=MS, check=True)
+    js = f"""const {{ chromium }} = require('playwright');
+(async () => {{ const b = await chromium.launch(); const p = await b.newPage();
+  await p.goto('file://{os.path.join(MS, name + '.html')}'); await p.waitForTimeout(500);
+  await p.pdf({{ path: '{os.path.join(MS, name + '.pdf')}', format: 'A4', margin: {{ top: '2cm', bottom: '2cm', left: '2cm', right: '2cm' }},
+    displayHeaderFooter: true, headerTemplate: '<span></span>',
+    footerTemplate: "<div style='font-size:8px;width:100%;text-align:center'><span class='pageNumber'></span></div>" }});
+  await b.close(); }})();"""
+    jsf = os.path.join(MS, "_print.js"); open(jsf, "w").write(js)
+    subprocess.run(["node", jsf], check=True); os.remove(jsf)
+    os.remove(os.path.join(MS, f"{name}.html")); os.remove(os.path.join(MS, "_style.css"))
+
+
+if __name__ == "__main__":
+    export()

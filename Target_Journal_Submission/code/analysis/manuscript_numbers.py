@@ -1,0 +1,160 @@
+"""Extract every number quoted in the manuscript from the machine-generated result files into
+results/manuscript_numbers.json (formatted strings). The manuscript template refers to these keys only."""
+import os, sys, json
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+import numpy as np, pandas as pd
+from avopv.utils import PATHS, save_json
+
+R, T = PATHS["results"], PATHS["tables"]
+S = json.load(open(os.path.join(R, "statistics.json"))); M = json.load(open(os.path.join(R, "metrics.json")))
+rd = lambda n: pd.read_csv(os.path.join(R, n)); tb = lambda n: pd.read_csv(os.path.join(T, n))
+N = {}
+f0 = lambda x: f"{x:,.0f}"; f1 = lambda x: f"{x:.1f}"; f2 = lambda x: f"{x:.2f}"; f3 = lambda x: f"{x:.3f}"
+pct = lambda x, d=1: f"{100 * x:.{d}f}"
+pv = lambda p: "< 0.001" if p < 0.001 else f"{p:.3f}"
+
+import yaml
+with open(os.path.join(os.path.dirname(__file__), "..", "config", "default.yaml")) as fh: CFG = yaml.safe_load(fh)
+N.update(budget_pct=f"{100 * CFG['budget']:.0f}", alpha_pct=f"{100 * CFG['alpha']:.0f}", p0=f"{CFG['p0']:.2f}", gamma=f"{CFG['monitor']['discount']:.2f}",
+         R_main=f0(CFG["replications"]["main"]), R_val=f0(CFG["replications"]["validity"]), seed=str(CFG["seed"]))
+sc = rd("scenarios.csv"); harm = sc[sc.rate_tgt > 0.10]; ben = sc[sc.rate_tgt <= 0.10]
+N.update(n_units=str(len(sc)), n_harm=str(len(harm)), n_benign=str(len(ben)), benign_units=", ".join(ben.unit),
+         n_ossl=str(sc.kind.isin(["visnir", "mir"]).sum()), rate_min=f3(harm.rate_tgt.min()), rate_max=f3(harm.rate_tgt.max()),
+         nlv_min=str(sc.n_lv.min()), nlv_max=str(sc.n_lv.max()), ncal_ossl_min=f0(sc[sc.kind.isin(["visnir", "mir"])].n_cal.min()),
+         ncal_ossl_max=f0(sc[sc.kind.isin(["visnir", "mir"])].n_cal.max()), ntgt_min=f0(sc.n_tgt.min()), ntgt_max=f0(sc.n_tgt.max()),
+         rate_in_min=f3(sc[sc.kind.isin(["visnir", "mir", "tablets"])].rate_in.min()), rate_in_max=f3(sc[sc.kind.isin(["visnir", "mir", "tablets"])].rate_in.max()))
+for u in ("S01", "S11", "S02", "S03", "S08", "S13", "S04"):
+    N[f"rate_{u}"] = f3(sc.set_index("unit").loc[u, "rate_tgt"])
+# validity
+vp = tb("table_validity_pooled.csv").set_index(["null", "method"])
+for m in ("AV-A", "AV-U", "AV-A-hedge", "AV-A-mix", "AV-A-DR", "B1-binom", "B2-binom-bonf", "B3-pchart", "B4-cusum", "B4-cusum-50k", "B5-ewma"):
+    k = m.replace("-", "_")
+    r = vp.loc[("iid_boundary", m)]; N[f"v_{k}"] = pct(r.fa_pooled, 2); N[f"v_{k}_ci"] = f"{pct(r.ci_lo, 2)}–{pct(r.ci_hi, 2)}"
+    r = vp.loc[("nonstationary_boundary", m)]; N[f"vns_{k}"] = pct(r.fa_pooled, 2)
+vt = tb("table_validity.csv").set_index(["null", "method"])
+for m in ("AV-A", "AV-U", "B4-cusum", "B5-ewma", "B1-binom"):
+    N[f"vmax_{m.replace('-', '_')}"] = pct(vt.loc[("iid_boundary", m)].fa_max, 1)
+N["v_streams"] = f0(vp.loc[("iid_boundary", "AV-A")].n_streams)
+lh = tb("table_long_horizon_pooled.csv").set_index(["method", "horizon"])
+for m in ("AV-A", "AV-U", "B1-binom", "B3-pchart", "B4-cusum", "B4-cusum-2k", "B4-cusum-50k", "B5-ewma", "B5-ewma-2k", "B6-QT2-cusum", "B7-CTM"):
+    for hz in (2000, 20000):
+        r = lh.loc[(m, hz)]; k = m.replace("-", "_"); N[f"lh_{k}_{hz}"] = pct(r.fa_pooled, 1); N[f"lh_{k}_{hz}_ci"] = f"{pct(r.ci_lo, 1)}–{pct(r.ci_hi, 1)}"
+N["lh_streams"] = f0(lh.loc[("AV-A", 20000)].n_streams); N["lh_units"] = str(int(lh.loc[("AV-A", 20000)].n_streams / 200))
+lhu = rd("exp_long_horizon_summary.csv"); g = lhu[(lhu.method == "AV-A") & (lhu.horizon == 20000)]
+N["lh_AV_A_unitmax"] = pct(g.fa.max(), 1); N["lh_AV_A_units_above"] = str(int((g.fa > 0.05).sum()))
+# main
+main = rd("exp_main_summary.csv")
+N["fa_pre_AV_max"] = f3(main[main.method.isin(["AV-A", "AV-U"])].fa_pre.max())
+lf = main[main.method.isin(["B6-QT2-cusum", "B7-CTM"])]
+N["fa_pre_B6_S13"] = f2(main[(main.method == "B6-QT2-cusum") & (main.scenario == "S13")].fa_pre.iloc[0])
+N["fa_pre_B6_S01"] = f2(main[(main.method == "B6-QT2-cusum") & (main.scenario == "S01")].fa_pre.iloc[0])
+N["fa_pre_B7_S01"] = f2(main[(main.method == "B7-CTM") & (main.scenario == "S01")].fa_pre.iloc[0])
+N["fa_pre_B7_S06"] = f2(main[(main.method == "B7-CTM") & (main.scenario == "S06")].fa_pre.iloc[0])
+N["fa_pre_B6_S06"] = f2(main[(main.method == "B6-QT2-cusum") & (main.scenario == "S06")].fa_pre.iloc[0])
+mm = M["main_mean_rmd_harmful"]; mr = M["main_median_refs_to_detect_harmful"]
+for m in ("AV-A", "AV-U", "B1-binom", "B3-pchart", "B4-cusum", "B4-cusum-50k", "B5-ewma", "B6-QT2-cusum", "B7-CTM"):
+    N[f"rmd_{m.replace('-', '_')}"] = f0(mm[m]); N[f"refs_{m.replace('-', '_')}"] = f0(mr[m])
+for r in S["main_AV-A_vs_baselines_rmd"]:
+    k = r["comparator"].replace("-", "_")
+    N[f"t_{k}_better"] = str(r["n_ref_better"]); N[f"t_{k}_worse"] = str(r["n_ref_worse"]); N[f"t_{k}_ties"] = str(r["n_ties"])
+    N[f"t_{k}_hl"] = f0(r["hl_diff"]); N[f"t_{k}_ci"] = f"{round(r['hl_ci_lo'])} to {round(r['hl_ci_hi'])}"; N[f"t_{k}_p"] = pv(r["holm_p"]); N[f"t_{k}_rb"] = f2(r["rank_biserial"])
+ws = {r["comparator"]: r for r in S["within_scenario_counts"]}
+for c in ("AV-U", "B4-cusum-50k", "B4-cusum"):
+    N[f"ws_{c.replace('-', '_')}_faster"] = str(ws[c]["sig_faster"]); N[f"ws_{c.replace('-', '_')}_slower"] = str(ws[c]["sig_slower"])
+pw = main.set_index(["scenario", "method"]).power
+for u in ("S04", "S05", "S06", "S08", "S09", "S13"):
+    for m in ("AV-A", "AV-U", "B4-cusum", "B4-cusum-50k"): N[f"pw_{u}_{m.replace('-', '_')}"] = f2(pw.loc[(u, m)])
+av = main[(main.method == "AV-A")].merge(sc[["unit", "rate_tgt"]], left_on="scenario", right_on="unit")
+lg = av[av.rate_tgt >= 0.5]; N["large_rmd_min"] = f0(lg.rmd.min()); N["large_rmd_max"] = f0(lg.rmd.max())
+N["large_refs_min"] = f0(lg.refs_to_detect_median.min()); N["large_refs_max"] = f0(lg.refs_to_detect_median.max())
+md_ = av[(av.rate_tgt >= 0.2) & (av.rate_tgt < 0.5)]; N["mod_rate_min"] = f2(md_.rate_tgt.min()); N["mod_rate_max"] = f2(md_.rate_tgt.max())
+N["mod_pw_min"] = f2(md_.power.min()); N["mod_pw_max"] = f2(md_.power.max())
+nb = av[(av.rate_tgt > 0.10) & (av.rate_tgt < 0.13)]; N["nb_units"] = ", ".join(nb.scenario); N["nb_pw_max"] = f2(nb.power.max())
+# fixed-sample size to distinguish p1 = 0.12 from p0 = 0.10 (one-sided alpha 0.05, power 0.8)
+from scipy.stats import norm
+p0_, p1_ = 0.10, 0.12; za, zb = norm.ppf(0.95), norm.ppf(0.8)
+N["n_fixed_012"] = f"{(za * np.sqrt(p0_ * (1 - p0_)) + zb * np.sqrt(p1_ * (1 - p1_))) ** 2 / (p1_ - p0_) ** 2:,.0f}"
+N["lh_AV_A_unitmax_k"] = str(int(round(g.fa.max() * 200)))
+# specificity
+sp = tb("table_specificity.csv").set_index(["scenario", "method"])
+for u in ("S01", "S11"):
+    for m in ("AV-A", "AV-U", "B4-cusum", "B6-QT2-cusum", "B7-CTM"): N[f"sp_{u}_{m.replace('-', '_')}"] = f2(sp.loc[(u, m)].alarm_any)
+for u in ("S02", "S03"):
+    for m in ("B6-QT2-cusum", "B7-CTM", "AV-A", "B4-cusum"): N[f"pw_{u}_{m.replace('-', '_')}"] = f2(pw.loc[(u, m)])
+N["rmd_B6_harm_median"] = f0(main[(main.method == "B6-QT2-cusum") & main.scenario.isin(harm.unit)].rmd.median())
+N["rmd_B7_harm_median"] = f0(main[(main.method == "B7-CTM") & main.scenario.isin(harm.unit)].rmd.median())
+# budget
+bt = tb("table_budget.csv").set_index(["b", "method"])
+for bb in (0.02, 0.05, 0.1, 0.2):
+    for m in ("AV-A", "AV-U", "B4-cusum", "B4-cusum-50k"): N[f"b{int(bb*100)}_{m.replace('-', '_')}"] = f0(bt.loc[(bb, m)].rmd_mean)
+for bb, v in S["budget_AV-A_vs_AV-U"].items():
+    for r in v:
+        k = f"bt{int(float(bb)*100)}_{r['comparator'].replace('-', '_')}"
+        N[k + "_better"] = str(r["n_ref_better"]); N[k + "_worse"] = str(r["n_ref_worse"]); N[k + "_n"] = str(r["n_scenarios"]); N[k + "_p"] = pv(r["holm_p"]); N[k + "_hl"] = f0(r["hl_diff"])
+# ablation
+ab = {r["method"]: r for r in M["ablation"]}
+for m in ab: N[f"ab_{m.replace('-', '_')}"] = f0(ab[m]["rmd_mean"])
+N["ab_n_units"] = str(len(rd("exp_ablation_summary.csv").scenario.unique()))
+for r in S["ablation_AV-A_vs_variants"]:
+    k = f"abt_{r['comparator'].replace('-', '_')}"; N[k + "_better"] = str(r["n_ref_better"]); N[k + "_worse"] = str(r["n_ref_worse"]); N[k + "_hl"] = f0(r["hl_diff"]); N[k + "_p"] = pv(r["holm_p"]); N[k + "_praw"] = pv(r["wilcoxon_p"])
+N["ab_mix_fa_max"] = f3(ab["AV-A-mix"]["fa_pre_max"])
+# limit quantile
+for r in S["limit_quantile_AV-A_vs"]:
+    k = f"lq{int(round(r['lam_q']*100))}_{r['comparator'].replace('-', '_')}"
+    N[k + "_better"] = str(r["n_ref_better"]); N[k + "_worse"] = str(r["n_ref_worse"]); N[k + "_n"] = str(r["n_scenarios"]); N[k + "_hl"] = f0(r["hl_diff"]); N[k + "_ci"] = f"{round(r['hl_ci_lo'])} to {round(r['hl_ci_hi'])}"; N[k + "_p"] = pv(r["holm_p"])
+lim = rd("exp_robustness_limit.csv"); pv_ = lim[lim.rate_tgt > lim.p0].pivot_table(index=["scenario", "lam_q"], columns="method", values="rmd").reset_index()
+med = (pv_["AV-A"] / pv_["AV-U"]).groupby(pv_.lam_q).median()
+for q, v in med.items(): N[f"lq{int(round(q*100))}_ratio_med"] = f2(v)
+N["lim_fa_max"] = f3(lim[lim.method.isin(["AV-A", "AV-U"])].fa_pre.max())
+# alpha
+al = pd.DataFrame(M["alpha"]).set_index(["alpha", "method"])
+for a in (0.01, 0.05, 0.1):
+    for m in ("AV-A", "B4-cusum", "B4-cusum-50k"): N[f"al{int(a*100)}_{m.replace('-', '_')}"] = f0(al.loc[(a, m)].rmd_mean)
+# HGB
+hg = tb("table_hgb.csv").set_index(["scenario", "method"])
+for u in ("S04", "S08", "S09", "S13"):
+    N[f"hgb_rate_{u}"] = f3(hg.loc[(u, "AV-A")].rate_tgt)
+    for m in ("AV-A", "AV-U", "B4-cusum", "B4-cusum-50k"): N[f"hgb_{u}_{m.replace('-', '_')}"] = f0(hg.loc[(u, m)].rmd)
+N["hgb_fa_max"] = f3(hg.fa_pre.max())
+# multi-property
+mu = tb("table_multiproperty.csv")
+for sid in ("S14", "S15"):
+    g = mu[mu.scenario == sid]
+    N[f"mp_{sid}_fwer"] = pct(g[(g.stream == "boundary_null") & g.setting.str.startswith("Bonf")].fwer.iloc[0], 1)
+    N[f"mp_{sid}_unc"] = pct(g[(g.stream == "boundary_null") & g.setting.str.startswith("per")].fwer.iloc[0], 1)
+    N[f"mp_{sid}_delay"] = f0(g[g.stream == "change"].delay_median.iloc[0]); N[f"mp_{sid}_power"] = f2(g[g.stream == "change"].power.iloc[0])
+# long pre / detector
+lp = {r["method"]: r for r in M["longpre"]}
+for m in lp: N[f"lp_{m.replace('-', '_')}"] = f0(lp[m]["rmd_mean"])
+for r in S["longpre_detector_vs_test"]:
+    k = f"lpt_{r['comparator'].replace('-', '_')}"; N[k + "_better"] = str(r["n_ref_better"]); N[k + "_n"] = str(r["n_scenarios"]); N[k + "_hl"] = f0(r["hl_diff"]); N[k + "_p"] = pv(r["holm_p"])
+# compute
+cp = rd("exp_compute.csv").set_index("method").microseconds_per_sample
+N["state_AVA"] = str(rd("exp_compute.csv").set_index("method").state_floats["AV-A (test)"]); N["us_AVA"] = f0(cp["AV-A (test)"]); N["us_hedge"] = f0(cp["AV-A-hedge"]); N["us_cusum"] = f1(cp["B4 Bernoulli CUSUM"]); N["us_pls"] = f0(cp.iloc[-1])
+# error analysis
+e = rd("exp_error_analysis.csv").set_index("unit")
+for u in ("S04", "S05", "S10", "S08", "S01", "S02", "S03", "S09", "S12", "S06", "S13"):
+    N[f"auc_{u}"] = f2(e.loc[u, "proxy_auc"]); N[f"vr_{u}"] = f2(e.loc[u, "var_ratio_adaptive"]); N[f"bias_{u}"] = f2(e.loc[u, "bias_over_lambda"])
+    N[f"biasshare_{u}"] = pct(1 - e.loc[u, "rate_after_bias_removal"] / e.loc[u, "rate_tgt"], 0)
+    N[f"pdu_{u}"] = f0(e.loc[u, "pred_delay_uniform"]) if np.isfinite(e.loc[u, "pred_delay_uniform"]) else "∞"
+    N[f"pda_{u}"] = f0(e.loc[u, "pred_delay_adaptive"]) if np.isfinite(e.loc[u, "pred_delay_adaptive"]) else "∞"
+eh = e[e.harmful & e.proxy_auc.notna() & (e.rate_tgt < 0.95)]
+N["auc_min"] = f2(eh.proxy_auc.min()); N["auc_max"] = f2(eh.proxy_auc.max()); N["vr_min"] = f2(eh.var_ratio_adaptive.min()); N["vr_max"] = f2(eh.var_ratio_adaptive.max())
+N["vro_min"] = f2(eh.var_ratio_oracle.min()); N["vro_max"] = f2(eh.var_ratio_oracle.max())
+sp_ = S["varratio_vs_gain_spearman_b005"]; N["rho_vr"] = f2(sp_["rho"]); N["rho_vr_p"] = pv(sp_["p"]); N["rho_vr_n"] = str(sp_["n"])
+N["n_bias_dominated"] = str(int(((eh.rate_after_bias_removal / eh.rate_tgt) < 0.75).sum())); N["n_eh"] = str(len(eh))
+# synthetic design / horizon
+ds = rd("design_study_synthetic_summary.csv")
+for r in ds.itertuples():
+    N[f"ds_{r.mode}_{r.bet}{'' if pd.isna(r.gamma) else '_' + str(r.gamma)}"] = f0(r.rmd)
+N["ds_null_fa_max"] = f3(ds.max_null_fa.max())
+hs = rd("horizon_synthetic.csv")
+fa = hs[(hs.part == "false_alarm") & (hs.q_in == 0.10)].set_index(["method", "horizon"]).value
+for (m, h), v in fa.items(): N[f"hs_{m}_{h}"] = pct(v, 1)
+dl = hs[hs.part == "delay"].set_index(["method", "p1"]).value
+for (m, p), v in dl.items(): N[f"hsd_{m}_{p}"] = f0(v)
+key = lambda m: m.replace("(", "").replace(")", "").replace("=", "").replace(",", "").replace(" ", "_").replace("-", "_")
+for k in [k for k in N if k.startswith(("hs_", "hsd_"))]: N[key(k)] = N.pop(k)
+# leakage
+la = rd("leakage_audit.csv"); N["leak_overlap_total"] = str(int(la[[c for c in la.columns if c.startswith("overlap")]].fillna(0).values.sum())); N["leak_neardup_total"] = str(int(la.n_target_near_dup_same_y.sum()))
+save_json(N, os.path.join(R, "manuscript_numbers.json")); print(len(N), "numbers")
