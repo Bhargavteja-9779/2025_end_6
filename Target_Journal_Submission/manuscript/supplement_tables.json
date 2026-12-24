@@ -1,0 +1,19 @@
+{
+ "table_rep_units": "Table S1",
+ "table_rep3_units": "Table S2",
+ "table_validity_pooled": "Table S3",
+ "table_long_horizon_pooled": "Table S4",
+ "table_main_rmd": "Table S5",
+ "table_main_tests": "Table S6",
+ "table_specificity": "Table S7",
+ "table_budget": "Table S8",
+ "table_error_analysis": "Table S9",
+ "table_multiproperty": "Table S10",
+ "table_x_delay": "Table S11",
+ "table_x_refnoise": "Table S12",
+ "table_x_temporal_pooled": "Table S13",
+ "table_x_planning": "Table S14",
+ "table_iso_corrected": "Table S15",
+ "table_iso_pools": "Table S16",
+ "table_rep3_chrono_strata": "Table S17"
+}

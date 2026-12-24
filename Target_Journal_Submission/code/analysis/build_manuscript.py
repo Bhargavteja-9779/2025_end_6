@@ -169,8 +169,20 @@ def tables():
     return {k: v.to_markdown(index=False) for k, v in {"TABLE1": t1, "TABLE2": t2, "TABLE3": t4, "TABLE4": t3, "TABLE5": t5, "TABLE6": t6}.items()}
 
 
+def ts_order(tpl, names):
+    """Supplementary tables are numbered in order of first citation ({{TS:name}}) in the main text; uncited ones follow."""
+    cited = []
+    for n in re.findall(r"\{\{TS:(.+?)\}\}", tpl):
+        if n not in names: raise KeyError(f"unknown supplementary table {n}")
+        if n not in cited: cited.append(n)
+    return {n: i for i, n in enumerate(cited + [n for n in names if n not in cited], 1)}
+
+
 def main():
     tpl = open(os.path.join(MS, "manuscript_template.md")).read()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from build_supplement import TABLES
+    tso = ts_order(tpl, [t[0] for t in TABLES]); tpl = re.sub(r"\{\{TS:(.+?)\}\}", lambda m: f"S{tso[m.group(1)]}", tpl)
     missing = sorted({m for m in re.findall(r"\{\{(.+?)\}\}", tpl) if m not in N and m not in ("REFERENCES", "TABLE1", "TABLE2", "TABLE3", "TABLE4", "TABLE5", "TABLE6")})
     if missing: raise KeyError(f"numbers missing: {missing}")
     txt = re.sub(r"\{\{(.+?)\}\}", lambda m: N[m.group(1)] if m.group(1) in N else m.group(0), tpl)

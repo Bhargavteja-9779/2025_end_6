@@ -49,6 +49,7 @@ Resampling to a common grid (vis-NIR 400–2496 nm step 4; MIR 600–4000 cm⁻�
 
 ## Leakage audit (OSSL scenarios)
 Near-duplicates = target spectra closer to a calibration spectrum than the 0.1 % quantile of validation→calibration nearest-neighbour distances **and** with a reference value within 1 %.
+
 | scenario   | reproduces_stored_pools   |   sites_cal |   sites_val |   sites_indomain |   overlap_cal_val |   overlap_cal_indomain |   overlap_val_indomain |   overlap_cal_target_sites |   n_target_near_dup_same_y |
 |:-----------|:--------------------------|------------:|------------:|-----------------:|------------------:|-----------------------:|-----------------------:|---------------------------:|---------------------------:|
 | S01        | True                      |        2151 |         545 |              904 |                 0 |                      0 |                      0 |                          0 |                          0 |

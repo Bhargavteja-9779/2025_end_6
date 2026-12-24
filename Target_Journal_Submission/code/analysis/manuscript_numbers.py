@@ -258,6 +258,7 @@ if os.path.exists(os.path.join(R, "replication3_statistics.json")):
     for key in ("D1", "S4"):
         for r in Q[key]:
             k = f"r3{key.lower()}_{K(r['method'])}"; N[k] = pct(r["fa"], 2); N[k + "_hi"] = pct(r["hi"], 2); N[k + "_lo"] = pct(r["lo"], 2); N[k + "_max"] = pct(r["max_unit"], 1); N[k + "_n"] = f0(r["n"])
+            N[k + "_1"] = pct(r["fa"], 1); N[k + "_lo1"] = pct(r["lo"], 1); N[k + "_hi1"] = pct(r["hi"], 1)
     for c in ("D1_pass", "D2_pass", "D3_pass", "S4_B10_exceeds_alpha"): N[f"r3_{c}"] = {True: "confirmed", False: "not confirmed"}[Q[c]]
     def tst(prefix, r):
         k = f"{prefix}_{K(r['comparator'])}"
