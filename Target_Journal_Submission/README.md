@@ -12,9 +12,9 @@ Target_Journal_Submission/
 ├── cover_letter/        cover_letter.docx / .md (placeholders for author details and disclosure)
 ├── supplementary/       data_documentation.md; planning_bound.md (derivation S1); literature/ (literature matrix, novelty map, verified_refs.json, verification script)
 ├── journal_selection/   selected_journal.md, journal_comparison.md, journal_verification.md, evidence/
-├── REVIEW/              review_01–14.md, claim_evidence_audit.md, citation_audit.md, rejection_risk_report.md, final_audit.md
+├── REVIEW/              review_01–15.md, claim_evidence_audit.md, citation_audit.md, rejection_risk_report.md, final_audit.md
 ├── results/             raw and summary results, statistics.json, metrics.json, manuscript_numbers.json, leakage audit
-└── code/                avopv package, experiments (PREREGISTRATION.md, PREREGISTRATION_2.md + replication_units.csv (study 2), PREREGISTRATION_3.md + replication3_units.csv (study 3), DEVIATIONS.md, review_additions.py, replication.py, replication3.py), scripts/build_replication.py, build_replication3.py, analysis scripts, run_all.py, tests
+└── code/                avopv package, experiments (PREREGISTRATION.md, PREREGISTRATION_2.md + replication_units.csv (study 2), PREREGISTRATION_3.md + replication3_units.csv (study 3), DEVIATIONS.md, review_additions.py, replication.py, replication3.py, iso_corrected.py), scripts/build_replication.py, build_replication3.py, analysis scripts, run_all.py, tests
 ```
 
 ## Rebuild everything

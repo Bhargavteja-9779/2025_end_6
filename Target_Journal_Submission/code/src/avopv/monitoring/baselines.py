@@ -208,19 +208,27 @@ def run_pr_tracking(E, U, b, p0, alpha, v_opt=None, c=1.0):
     return {"alarm": alarm, "refs_at_alarm": refs, "refs_total": S.sum(1), "rho": rho}
 
 
-def run_iso_check(err, U, b, sep_val, n_val, m=20, alpha=0.05, mark=None):
+def run_iso_check(err, U, b, sep_val, n_val, m=20, alpha=0.05, mark=None, spend=False, parts=("bias", "sep")):
     """B10 (PREREGISTRATION_3.md): ISO 12099-type routine check. After every m reference analyses, alarm if
     |batch bias| > t(1-alpha/2, m-1) * SEP_val / sqrt(m) or SEP_batch^2 > SEP_val^2 * F(1-alpha, m-1, n_val-1).
-    No correction for repeated checks (routine practice)."""
+    No correction for repeated checks (routine practice).
+    spend=True (B10-spend, exploratory D21): check k uses alpha_k = alpha * 6 / (pi^2 k^2), split equally between the
+    bias and the SEP test; sum_k alpha_k = alpha, so by the union bound P(any false alarm) <= alpha for any number of
+    checks when the batch errors are normal with the validation bias (0) and SEP."""
     from scipy.stats import t as tdist, f as fdist
-    R, T = err.shape; S = U < b
-    tb = tdist.ppf(1 - alpha / 2, m - 1) * sep_val / np.sqrt(m); fu = sep_val ** 2 * fdist.ppf(1 - alpha, m - 1, n_val - 1)
+    R, T = err.shape; S = U < b; K = max(T // m + 1, 1)
+    if spend:
+        ak = alpha * 6 / (np.pi ** 2 * np.arange(1, K + 1) ** 2)
+        tb = tdist.ppf(1 - ak / 4, m - 1) * sep_val / np.sqrt(m); fu = sep_val ** 2 * fdist.ppf(1 - ak / 2, m - 1, n_val - 1)
+    else:
+        tb = np.full(K, tdist.ppf(1 - alpha / 2, m - 1) * sep_val / np.sqrt(m)); fu = np.full(K, sep_val ** 2 * fdist.ppf(1 - alpha, m - 1, n_val - 1))
     alarm = np.full(R, -1); refs = np.full(R, -1.0); total = S.sum(1).astype(float)
     for r in range(R):
         ti = np.flatnonzero(S[r]); e = err[r, ti]; nb = len(e) // m
         if nb == 0: continue
         eb = e[: nb * m].reshape(nb, m); bias = eb.mean(1); sep2 = eb.var(1, ddof=1)
-        hit = np.flatnonzero((np.abs(bias) > tb) | (sep2 > fu))
+        hb = (np.abs(bias) > tb[:nb]) if "bias" in parts else np.zeros(nb, bool); hs = (sep2 > fu[:nb]) if "sep" in parts else np.zeros(nb, bool)
+        hit = np.flatnonzero(hb | hs)
         if len(hit): k = hit[0]; alarm[r] = ti[(k + 1) * m - 1]; refs[r] = (k + 1) * m
     out = {"alarm": alarm, "refs_at_alarm": refs, "refs_total": total}
     if mark is not None: out["refs_mark"] = S[:, : mark + 1].sum(1)

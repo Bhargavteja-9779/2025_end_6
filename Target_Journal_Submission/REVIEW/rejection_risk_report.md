@@ -1,4 +1,4 @@
-# Rejection-risk report (Talanta), after review round 14
+# Rejection-risk report (Talanta), after review round 15
 
 | Risk | Status after round 12 | Residual |
 |---|---|---|
@@ -9,6 +9,7 @@
 | Non-independent units | **Removed**: cluster-level tests post hoc in study 2 and pre-registered in study 3 (21/21 clusters). The secondary AV-A claim is not significant per calibration (study 2), and this is stated. | Low. |
 | Practical deployment (late results, noisy reference lab, no usable tool) | **Removed/addressed** in round 14: guarantee unchanged with late results used in order (Exp-X6); reference-lab noise quantified and recommendation added (Exp-X7); tested `avopv_monitor.py`. | Low. |
 | Length (≈ 8,500 words, 6 tables, 9 figures) | Not changed; can be shortened on the editor's request by moving §4.6 to the supplement. | Low–medium (editorial). |
+| ISO 12099-type baseline is a straw man (uncorrected) | **Removed** in round 15: multiplicity-corrected check B10-spend, valid under normal errors (3.1 %) but 56.5 % false alarms on real in-control data because the SEP F-test reacts to heavy-tailed errors; faster in 32/46 harmful units, reported. | Low. |
 | No practitioner (ISO 12099) baseline | **Removed**: B10 routine check, pre-registered; 92.6 % false alarms over 20,000 in-control samples; 0.69 alarm probability in benign units. | Low. |
 | Real time order on one library only | **Removed**: second data set (mango, real scan dates). Local lot effects found and reported; e-process alarms only where H0 is locally violated (exploratory stratification D18). | Low–medium: the stratification is post hoc. |
 | Ablation too small | **Removed**: 19-unit ablation; most component effects significant after Holm. | Low. |

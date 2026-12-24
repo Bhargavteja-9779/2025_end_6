@@ -212,6 +212,18 @@ if "x_refnoise" in M:
         k = "rn_" + str(int(round(r["k"] * 100))); N[k + "_exc"] = pct(r["exceed_mean"], 1); N[k + "_exc_max"] = pct(r["exceed_max"], 1)
         N[k + "_alarm"] = pct(r["alarm_mean"], 1); N[k + "_alarm_max"] = pct(r["alarm_max"], 1); N[k + "_nover"] = str(r["n_over_p0"])
     N["rn_alarm_max_inctrl"] = pct(M["x_refnoise_alarm_max_inctrl"], 1); N["rn_n_inctrl"] = str(M["x_refnoise_n_inctrl"]); N["rn_n"] = str(M["x_refnoise_n"])
+if os.path.exists(os.path.join(R, "iso_statistics.json")):
+    I = json.load(open(os.path.join(R, "iso_statistics.json"))); tb = {r["method"]: r for r in I["table"]}
+    N.update(iso_ideal_unc=pct(I["ideal"]["B10-iso12099"]["fa"], 1), iso_ideal_spend=pct(I["ideal"]["B10-iso-spend"]["fa"], 1),
+             iso_ideal_spend_hi=pct(I["ideal"]["B10-iso-spend"]["hi"], 1), iso_ideal_n=f0(I["ideal"]["B10-iso-spend"]["n"]),
+             iso_long_spend=pct(tb["B10-iso-spend"]["fa_long"], 1), iso_long_spend_lo=pct(tb["B10-iso-spend"]["fa_long_lo"], 1),
+             iso_long_spend_hi=pct(tb["B10-iso-spend"]["fa_long_hi"], 1), iso_rmd_spend=f0(tb["B10-iso-spend"]["rmd_harmful"]),
+             iso_benign_spend=f2(tb["B10-iso-spend"]["alarm_benign"]), iso_chrono_spend=pct(tb["B10-iso-spend"]["chrono"], 1),
+             iso_random_spend=pct(tb["B10-iso-spend"]["random"], 1), iso_bias=pct(I["B10-iso-spend-bias"]["fa"], 1), iso_sep=pct(I["B10-iso-spend-sep"]["fa"], 1),
+             iso_vs_better=str(I["vs_spend_all"]["better"]), iso_vs_worse=str(I["vs_spend_all"]["worse"]), iso_vs_n=str(I["vs_spend_all"]["n"]),
+             iso_vs_med=f0(I["vs_spend_all"]["median"]), iso_vs_mango_worse=str(I["vs_spend_mango"]["worse"]), iso_vs_mango_n=str(I["vs_spend_mango"]["n"]),
+             iso_pools=str(I["pools"]["n"]), iso_exc_min=pct(I["pools"]["exceed_min"], 1), iso_exc_max=pct(I["pools"]["exceed_max"], 1),
+             iso_kurt_max=f0(I["pools"]["kurt_max"]), iso_units_gt_alpha=str(I["spend_fa_long_units_gt_alpha"]))
 if os.path.exists(os.path.join(R, "fig8_example.json")):
     for k, v in json.load(open(os.path.join(R, "fig8_example.json"))).items(): N[f"ex_{k}"] = f1(v) if isinstance(v, float) else str(v)
     N["ex_alarm_lab_after"] = str(int(N["ex_alarm_lab"]) - 500); N["ex_alarm_ava_after"] = str(int(N["ex_alarm_ava"]) - 500)

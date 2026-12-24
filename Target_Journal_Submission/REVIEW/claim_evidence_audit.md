@@ -49,6 +49,9 @@ Every quantitative statement in the manuscript is a placeholder filled from `res
 | The monitor cannot separate reference-lab noise from calibration failure | tables/table_x_refnoise.csv | k = 1: exceedance 18.7 %, alarms 36.4 %; ≤ 0.5 % where exceedance ≤ p0 | Supported (exploratory D20) |
 | avopv_monitor.py implements the published procedure | test_user_monitor_matches_package; Fig. 8 stream reproduced (alarm 819) | exact match | Supported |
 
+| Corrected routine check valid under normal errors but not on real errors | table_iso_corrected.csv; iso_statistics.json | 3.1 % (ideal) vs 56.5 % (real in-control); SEP test 53.6 %, bias 11.1 % | Supported (exploratory D21) |
+| Corrected routine check faster but non-specific | iso_statistics.json | faster in 32/46 harmful; benign alarm 0.33; mango real order 65.5 % | Supported (exploratory D21) |
+
 Claims removed or weakened during review: 'several tens of thousands' → 'between 10,000 and 50,000' (round 9); 'clay and pH' → 'clay' (round 9); abstract condition for the 12/12 result added (round 9). No claim of state-of-the-art accuracy is made.
 
 Round 11: the abstract claim of faster detection than the long-horizon CUSUM now carries its dependence on the discount; 'close to useless' softened to 'of little use'.

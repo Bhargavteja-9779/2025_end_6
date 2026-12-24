@@ -38,6 +38,9 @@ def main():
         if a.mode == "quick": t["build_replication3_mango"] = sh(["scripts/build_replication3.py", "--quick", "--mango"], env)
     t["replication3"] = sh(["experiments/replication3.py", a.mode], env)
     t["replication3_stats"] = sh(["analysis/replication3_stats.py"], env)
+    # exploratory D21: multiplicity-corrected ISO 12099-type check on the study-3 streams (registered seeds)
+    t["iso_corrected"] = sh(["experiments/iso_corrected.py", a.mode], env)
+    t["iso_stats"] = sh(["analysis/iso_stats.py"], env)
     if a.mode == "full":
         t["leakage_audit"] = sh(["scripts/audit_leakage.py"], env)
         t["statistics"] = sh(["analysis/make_statistics.py"], env)

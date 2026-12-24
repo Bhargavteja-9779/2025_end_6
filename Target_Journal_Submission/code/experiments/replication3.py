@@ -18,7 +18,7 @@ def bundles():
     return {os.path.basename(f)[:-4]: load_bundle(f) for f in sorted(glob.glob(os.path.join(PROC, "T*.npz")))}
 
 
-def chrono(b, R, T=2000):
+def chrono(b, R, T=2000, methods=None, write_windows=True):
     """S6: mango in-domain pool in date order (random start, random order within a day) versus random order."""
     meta = pd.read_csv(os.path.join(PROC, "mango_indomain_meta.csv"), parse_dates=["date"]); n = len(meta)
     assert n == len(b["pools"]["indomain"]["y"])
@@ -33,9 +33,9 @@ def chrono(b, R, T=2000):
     exw = b["pools"]["indomain"]["exceed"]
     win = pd.DataFrame([dict(order=o, rep=r, window_rate=float(exw[ix[r]].mean()), max_roll200=float(pd.Series(exw[ix[r]]).rolling(200).mean().max()))
                         for o, ix in (("chronological", idx_c), ("random", idx_r)) for r in range(R)])
-    win.to_csv(os.path.join(PATHS["results"], "rep3_chrono_windows.csv"), index=False)
+    if write_windows: win.to_csv(os.path.join(PATHS["results"], "rep3_chrono_windows.csv"), index=False)
     for lab, idx in (("chronological", idx_c), ("random", idx_r)):
-        d = run_methods(b, CFG, CHRONO, R, CFG["budget"], W, 0, 0, stream_override=(idx, U, th)); d["order"] = lab; dfs.append(d)
+        d = run_methods(b, CFG, methods or CHRONO, R, CFG["budget"], W, 0, 0, stream_override=(idx, U, th)); d["order"] = lab; dfs.append(d)
     ex = b["pools"]["indomain"]["exceed"][np.lexsort((np.zeros(n), days))[:vn]]
     info = dict(n=n, n_dated=vn, n_days=int(len(np.unique(days[ok]))), rate=float(b["pools"]["indomain"]["exceed"].mean()),
                 max_rolling200_rate=float(pd.Series(ex).rolling(200).mean().max()), first=str(meta.date.min())[:10], last=str(meta.date.max())[:10])

@@ -133,3 +133,11 @@ def test_user_monitor_matches_package():
     first = int(out.index[out.alarm == 1][0]) if out.alarm.any() else -1
     assert first == int(ref["alarm"][0])
     assert abs(mon.plan(0.1, 0.3, 0.05, 0.05)["bound_references"] - np.log(20) / (0.3 * np.log(3) + 0.7 * np.log(0.7 / 0.9))) < 1e-9
+
+
+def test_iso_check_spending_valid_uncorrected_not():
+    from avopv.monitoring import baselines as bl
+    rng = np.random.default_rng(5); err = rng.normal(0, 1, (1500, 10000)); U = rng.random((1500, 10000))
+    fa_s = (bl.run_iso_check(err, U, 0.05, 1.0, 10 ** 6, spend=True)["alarm"] >= 0).mean()
+    fa_u = (bl.run_iso_check(err, U, 0.05, 1.0, 10 ** 6)["alarm"] >= 0).mean()
+    assert fa_s <= 0.05 + 0.015 and fa_u > 0.5
