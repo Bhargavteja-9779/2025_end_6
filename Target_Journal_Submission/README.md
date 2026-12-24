@@ -12,7 +12,7 @@ Target_Journal_Submission/
 ├── cover_letter/        cover_letter.docx / .md (placeholders for author details and disclosure)
 ├── supplementary/       data_documentation.md; planning_bound.md (derivation S1); literature/ (literature matrix, novelty map, verified_refs.json, verification script)
 ├── journal_selection/   selected_journal.md, journal_comparison.md, journal_verification.md, evidence/
-├── REVIEW/              review_01–16.md, claim_evidence_audit.md, citation_audit.md, rejection_risk_report.md, final_audit.md
+├── REVIEW/              review_01–17.md, claim_evidence_audit.md, citation_audit.md, rejection_risk_report.md, final_audit.md
 ├── results/             raw and summary results, statistics.json, metrics.json, manuscript_numbers.json, leakage audit
 └── code/                avopv package, experiments (PREREGISTRATION.md, PREREGISTRATION_2.md + replication_units.csv (study 2), PREREGISTRATION_3.md + replication3_units.csv (study 3), DEVIATIONS.md, review_additions.py, replication.py, replication3.py, iso_corrected.py), scripts/build_replication.py, build_replication3.py, analysis scripts, run_all.py, tests
 ```
@@ -24,7 +24,7 @@ pip install -r requirements.txt
 python run_all.py --mode full --download     # data, scenarios, experiments, study-2 and study-3 replications, statistics, figures
 python analysis/manuscript_numbers.py        # extract every number quoted in the paper
 python analysis/build_manuscript.py          # manuscript.md / .docx / .pdf (needs pandoc and Node Playwright for the PDF)
-python analysis/build_supplement.py          # supplementary_material.md / .docx / .pdf (Notes S1–S4, Tables S1–S17)
+python analysis/build_supplement.py          # supplementary_material.md / .docx / .pdf (Notes S1–S5, Tables S1–S17)
 python analysis/check_submission.py          # manuscript/submission_checklist.md (format checks from the built files)
 ```
 `python run_all.py --mode quick` is a smoke test (about 6 min) and writes only to `results/quick_run/`.

@@ -26,7 +26,7 @@ The statistical building blocks (betting e-processes, inverse-probability weight
 
 [Disclosure to be completed by the authors: the manuscript cites P.N. Bhargav Teja and S. Divya Meena, Talanta 314 (2027) 130941. If any author of the present manuscript is an author of that article, state it here. Explain that the earlier work concerns conformal prediction intervals and this one concerns sequential verification with reference analyses, with no overlapping results.]
 
-The submission comprises the manuscript (6 tables, 9 figures), highlights, a graphical abstract and Supplementary material (Notes S1–S4: planning bounds, data and splits, the three pre-registrations and the deviation log, use of the monitoring script; Tables S1–S17).
+The submission comprises the manuscript (6 tables, 9 figures), highlights, a graphical abstract and Supplementary material (Notes S1–S5: planning bounds, data and splits, the three pre-registrations and the deviation log, use of the monitoring script, extended results; Tables S1–S17).
 
 The manuscript has not been published and is not under consideration elsewhere. All authors approved the submission. The authors declare no competing interests. Generative AI assistance is declared in the manuscript.
 

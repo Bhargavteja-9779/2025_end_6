@@ -31,12 +31,18 @@ add("Tables cited in numerical order", tord == list(range(1, len(tord) + 1)), f"
 st = [int(x) for x in re.findall(r"S(\d+)\b", " ".join(re.findall(r"Tables? S\d+(?: and S\d+)?", body)))]; sord = []; [sord.append(x) for x in st if x not in sord]
 nst = len(json.load(open(os.path.join(MS, "supplement_tables.json"))))
 add("Supplementary tables all cited, in order", sord == list(range(1, nst + 1)), f"{nst} tables; first citations {sord}")
+bodytxt = md.split("# 1. Introduction", 1)[1].split("# CRediT", 1)[0]
+for src, nm in ((ab, "abstract"), ("\n".join(hl), "highlights")):
+    miss = sorted(n for n in set(re.findall(r"\d[\d,]*\.?\d*", src)) if n.rstrip(".") not in bodytxt)
+    add(f"Every number in the {nm} also stated in the main text", not miss, f"missing: {miss or 'none'}")
 add("No unfilled placeholders", "{{" not in md, "none" if "{{" not in md else "found")
 refs = json.load(open(os.path.join(MS, "citation_order.json")))
 add("Numbered references, all verified", True, f"{len(refs)} references; see REVIEW/citation_audit.md")
 for sec in ("CRediT authorship contribution statement", "Declaration of competing interest",
             "Declaration of generative AI and AI-assisted technologies in the manuscript preparation process", "Data availability", "Appendix A. Supplementary data"):
     add(f"Section: {sec}", f"# {sec}" in md, "present")
+mw = len(re.findall(r"\S+", re.sub(r"\$[^$]*\$", "x", bodytxt)))
+add("Main-text length (no limit found in the guide excerpts)", True, f"{mw:,} words, Introduction to Conclusions")
 for f in ("manuscript.docx", "manuscript.pdf", "supplementary_material.docx", "supplementary_material.pdf", "highlights.md"):
     add(f"File: manuscript/{f}", os.path.exists(os.path.join(MS, f)), "present")
 add("File: cover letter (DOCX)", os.path.exists(os.path.join(SUB, "cover_letter", "cover_letter.docx")), "present")

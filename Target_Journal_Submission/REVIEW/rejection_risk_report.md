@@ -1,4 +1,4 @@
-# Rejection-risk report (Talanta), after review round 16
+# Rejection-risk report (Talanta), after review round 17
 
 | Risk | Status after round 12 | Residual |
 |---|---|---|
@@ -8,7 +8,7 @@
 | Generalisation (sources, matrices) | **Removed**: study 2 (40 KSSL-source units) and study 3 (46 LUCAS/ICRAF-source units and 24 mango season × instrument units), both pre-registered; 70 of 75 harmful units faster, none slower. | Low: archival data only; one fruit data set. |
 | Non-independent units | **Removed**: cluster-level tests post hoc in study 2 and pre-registered in study 3 (21/21 clusters). The secondary AV-A claim is not significant per calibration (study 2), and this is stated. | Low. |
 | Practical deployment (late results, noisy reference lab, no usable tool) | **Removed/addressed** in round 14: guarantee unchanged with late results used in order (Exp-X6); reference-lab noise quantified and recommendation added (Exp-X7); tested `avopv_monitor.py`. | Low. |
-| Length (≈ 9,100 words, 6 tables, 9 figures) | Detail moved to a generated Supplementary material (Notes S1–S4, Tables S1–S17); §4.6 can move there on request. | Low–medium (editorial). |
+| Length (now 8,477 words, 6 tables, 9 figures) | Round 17 moved secondary results verbatim to Note S5; main text −664 words with no result removed. Further cuts (e.g. §4.6) possible on the editor's request. | Low. |
 | Internal inconsistencies / desk-reject on format | **Removed** in round 16: full read-through (mango-exclusion sentence, 'prospectively', ordering, formats) and an automated submission checklist (21/21 checks pass). | Low. |
 | ISO 12099-type baseline is a straw man (uncorrected) | **Removed** in round 15: multiplicity-corrected check B10-spend, valid under normal errors (3.1 %) but 56.5 % false alarms on real in-control data because the SEP F-test reacts to heavy-tailed errors; faster in 32/46 harmful units, reported. | Low. |
 | No practitioner (ISO 12099) baseline | **Removed**: B10 routine check, pre-registered; 92.6 % false alarms over 20,000 in-control samples; 0.69 alarm probability in benign units. | Low. |

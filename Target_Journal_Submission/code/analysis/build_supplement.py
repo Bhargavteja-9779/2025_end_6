@@ -73,6 +73,17 @@ def leak_narrow(text):
     return text if blk is None else text[:blk.start()] + "\n" + nt.to_markdown(index=False) + "\n" + text[blk.end():]
 
 
+def notes_s5():
+    """Note S5 (extended results) from manuscript/supplement_notes_template.md, filled like the main text."""
+    tpl = open(os.path.join(MS, "supplement_notes_template.md")).read()
+    N = json.load(open(os.path.join(PATHS["results"], "manuscript_numbers.json")))
+    tso = bm.ts_order(open(os.path.join(MS, "manuscript_template.md")).read(), [t[0] for t in TABLES])
+    tpl = re.sub(r"\{\{TS:(.+?)\}\}", lambda m: f"S{tso[m.group(1)]}", tpl)
+    missing = sorted(set(re.findall(r"\{\{(.+?)\}\}", tpl)) - set(N))
+    if missing: raise KeyError(f"numbers missing in Note S5: {missing}")
+    return re.sub(r"\{\{(.+?)\}\}", lambda m: N[m.group(1)], tpl)
+
+
 def main():
     out = [f"---\ntitle: \"Supplementary material\"\nsubtitle: \"{TITLE}\"\n---\n",
            "This supplement is generated from the result files of the code package (`code/analysis/build_supplement.py`). Section and table numbers refer to the main text unless prefixed with S.\n",
@@ -87,7 +98,7 @@ def main():
            "python avopv_monitor.py draw   --n 2000 --budget 0.05 --seed 12345 --out schedule.csv\n"
            "python avopv_monitor.py update --data results.csv --lam 20.4 --p0 0.10 --alpha 0.05 --out monitor.csv\n```\n\n"
            "The input table has one row per routine sample in measurement order, with columns `sample`, `prediction` and `reference` (empty when the sample was not selected). The output adds the exceedance indicator, the wealth, the anytime-valid p-value and the alarm flag. Late reference results are used in sampling order (Section 4.5).\n",
-           "\n# Supplementary tables\n"]
+           "\n" + notes_s5(), "\n# Supplementary tables\n"]
     tso = bm.ts_order(open(os.path.join(MS, "manuscript_template.md")).read(), [t[0] for t in TABLES])
     for name, cap, cols, ren, ff, q in sorted(TABLES, key=lambda t: tso[t[0]]):
         out += [f"**Table S{tso[name]}.** {cap}\n", tab(name, cols, ren, ff, **(q or {})), "\n"]
