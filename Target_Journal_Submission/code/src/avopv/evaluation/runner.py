@@ -31,6 +31,9 @@ AV_VARIANTS = {   # name -> kwargs for run_av (proxy field used for sampling giv
     "AV-A-pimin2": dict(policy="adaptive", estimator="ipw", bet="agrapa_disc", pi_min_factor=0.5),
     "AV-A-det": dict(policy="adaptive", estimator="ipw", bet="agrapa_disc", mode="detector"),
     "AV-U-det": dict(policy="uniform", estimator="ipw", bet="agrapa_disc", mode="detector"),
+    # D22: e-CUSUM detectors with threshold A = 50,000 (ARL0 >= 50,000 samples) instead of 1/alpha
+    "AV-A-det50k": dict(policy="adaptive", estimator="ipw", bet="agrapa_disc", mode="detector", det_A=50000),
+    "AV-U-det50k": dict(policy="uniform", estimator="ipw", bet="agrapa_disc", mode="detector", det_A=50000),
     "AV-A-g98": dict(policy="adaptive", estimator="ipw", bet="agrapa_disc", discount=0.98),
     "AV-U-g98": dict(policy="uniform", estimator="ipw", bet="agrapa_disc", discount=0.98),
     "AV-A-hedge": dict(policy="adaptive", estimator="ipw", bet="hedge"),
@@ -75,7 +78,8 @@ def run_methods(bundle, cfg, methods, R, b, pre, post, seed, alpha=None, p0=None
                     g = gather(pools, idx, fld); c0m = float(np.mean(np.sqrt(val[fld])))
             else:
                 g = gather(pools, idx, "g"); c0m = c0
-            res = ep.run_av(E, g, U, p0, alpha, b, bet_clip=cfg["monitor"]["bet_clip"],
+            det_A = kw.pop("det_A", None)   # detector threshold A (alarm at M_t >= A); default 1/alpha
+            res = ep.run_av(E, g, U, p0, (1.0 / det_A) if det_A else alpha, b, bet_clip=cfg["monitor"]["bet_clip"],
                             c0=c0m, spend_window=cfg["monitor"]["spend_window"], mark=mark,
                             **{"pi_min_factor": cfg["monitor"]["pi_min_factor"], "discount": cfg["monitor"]["discount"], **kw})
         elif m == "B1-binom":
