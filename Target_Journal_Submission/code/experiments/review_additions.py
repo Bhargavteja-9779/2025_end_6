@@ -70,6 +70,7 @@ def exp_x_temporal(B, R, T=2000):
     dfs = []; info = []
     cases = [((sid, SCENARIOS[sid]["prop"]), "indomain") for sid in ("S01", "S02", "S03", "S04", "S05", "S06", "S07")] + [(("S01", "soc"), "target")]
     for i, (key, which) in enumerate(cases):
+        if key not in B: continue   # quick mode builds only some calibrations; seeds stay tied to the case index
         b = B[key]; P = b["pools"]; pool = P[which]; n = len(pool["y"])
         dates = _scan_dates(key[0], which); assert len(dates) == n
         ok = ~pd.isna(dates); rng = np.random.default_rng(CFG["seed"] + 4242 + i)

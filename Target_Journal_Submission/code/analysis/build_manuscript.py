@@ -193,6 +193,11 @@ def main():
     for cap, f in figs.items():
         txt = txt.replace(f"**{cap}**", f"![](../figures/{f}.png){{width=16cm}}\n\n**{cap}**", 1)
     open(os.path.join(MS, "manuscript.md"), "w").write(txt)
+    # highlights: from a template, filled from the same numbers; Elsevier limit 85 characters each
+    hl = re.sub(r"\{\{(.+?)\}\}", lambda m: N[m.group(1)], open(os.path.join(MS, "highlights_template.md")).read())
+    long_ = [l for l in hl.splitlines() if l.startswith("- ") and len(l) - 2 > 85]
+    if long_: raise ValueError(f"highlights over 85 characters: {long_}")
+    open(os.path.join(MS, "highlights.md"), "w").write(hl)
     json.dump(order, open(os.path.join(MS, "citation_order.json"), "w"), indent=1)
     # abstract word count
     ab = txt.split("# Abstract", 1)[1].split("**Keywords", 1)[0]; nw = len(re.findall(r"\S+", re.sub(r"\$[^$]*\$", "x", ab)))

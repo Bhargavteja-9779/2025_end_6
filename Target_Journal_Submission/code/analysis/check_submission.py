@@ -33,7 +33,7 @@ nst = len(json.load(open(os.path.join(MS, "supplement_tables.json"))))
 add("Supplementary tables all cited, in order", sord == list(range(1, nst + 1)), f"{nst} tables; first citations {sord}")
 bodytxt = md.split("# 1. Introduction", 1)[1].split("# CRediT", 1)[0]
 for src, nm in ((ab, "abstract"), ("\n".join(hl), "highlights")):
-    miss = sorted(n for n in set(re.findall(r"\d[\d,]*\.?\d*", src)) if n.rstrip(".") not in bodytxt)
+    miss = sorted(n for n in set(re.findall(r"\d[\d,]*\.?\d*", src)) if n.rstrip(".,") not in bodytxt)
     add(f"Every number in the {nm} also stated in the main text", not miss, f"missing: {miss or 'none'}")
 add("No unfilled placeholders", "{{" not in md, "none" if "{{" not in md else "found")
 refs = json.load(open(os.path.join(MS, "citation_order.json")))

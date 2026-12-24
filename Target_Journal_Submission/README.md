@@ -27,6 +27,10 @@ python analysis/build_manuscript.py          # manuscript.md / .docx / .pdf (nee
 python analysis/build_supplement.py          # supplementary_material.md / .docx / .pdf (Notes S1–S5, Tables S1–S17)
 python analysis/check_submission.py          # manuscript/submission_checklist.md (format checks from the built files)
 ```
+`--download` fetches about 2.5 GB of public data and checks every file against `code/data/checksums.json` (31 files). The study-1 monitoring experiments took about 10 min on four CPU cores; calibration builds and the two replications add to this, and each run writes its step timings to `results/run_info_*.json`.
+
+The DOCX/PDF builds need pandoc (3.1.3 used) and Node.js with Playwright (22.24 / 1.63 used); everything else is in `requirements.txt`.
+
 `python run_all.py --mode quick` is a smoke test (about 6 min) and writes only to `results/quick_run/`.
 
 ## Using AV-OPV in a laboratory
