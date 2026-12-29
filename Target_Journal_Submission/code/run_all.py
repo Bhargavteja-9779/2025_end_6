@@ -41,6 +41,9 @@ def main():
     # exploratory D21: multiplicity-corrected ISO 12099-type check on the study-3 streams (registered seeds)
     t["iso_corrected"] = sh(["experiments/iso_corrected.py", a.mode], env)
     t["iso_stats"] = sh(["analysis/iso_stats.py"], env)
+    # exploratory D22-D25 (internal review round 1): detector threshold, gradual drift, tablet limit, analyses of stored results
+    t["round1_additions"] = sh(["experiments/round1_additions.py", a.mode], env)
+    t["round1_stats"] = sh(["analysis/round1_stats.py"], env)
     if a.mode == "full":
         t["leakage_audit"] = sh(["scripts/audit_leakage.py"], env)
         t["statistics"] = sh(["analysis/make_statistics.py"], env)

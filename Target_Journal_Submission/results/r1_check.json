@@ -1,0 +1,21 @@
+{
+ "boundary_AV-A": {
+  "n": 52,
+  "max_abs_diff": 0.0
+ },
+ "longpre": {
+  "n": 44,
+  "methods": [
+   "AV-A",
+   "AV-A-det",
+   "AV-U-det",
+   "B4-cusum-50k"
+  ],
+  "max_abs_diff": 0.0
+ },
+ "timings_s": {
+  "d22": 41.619325160980225,
+  "d23": 36.80517554283142,
+  "d24": 0.43452024459838867
+ }
+}

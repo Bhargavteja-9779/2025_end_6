@@ -141,3 +141,23 @@ def test_iso_check_spending_valid_uncorrected_not():
     fa_s = (bl.run_iso_check(err, U, 0.05, 1.0, 10 ** 6, spend=True)["alarm"] >= 0).mean()
     fa_u = (bl.run_iso_check(err, U, 0.05, 1.0, 10 ** 6)["alarm"] >= 0).mean()
     assert fa_s <= 0.05 + 0.015 and fa_u > 0.5
+
+
+def test_det50k_threshold_applied_on_every_call():
+    """D22: the det_A entry must survive repeated calls (run_methods works on a copy of the variant dict), and the
+    A = 50,000 detector must alarm less often than the 1/alpha detector on the same streams (rate 0.14 > p0)."""
+    from avopv.evaluation.runner import run_methods, AV_VARIANTS
+    import yaml
+    cfg = yaml.safe_load(open(os.path.join(os.path.dirname(__file__), "..", "config", "default.yaml")))
+    rng = np.random.default_rng(3)
+    def pool(n, rate):
+        a = rng.random(n) < rate
+        return {"y": np.zeros(n), "abs_err": a.astype(float) * 2.0, "g": rng.uniform(0.05, 0.3, n), "err": np.zeros(n), "q": np.ones(n), "t2": np.ones(n)}
+    bundle = {"lambda": 1.0, "pools": {"indomain": pool(3000, 0.14), "target": pool(3000, 0.14), "validation": pool(200, 0.05)}}
+    out = []
+    for k in range(3):   # several "units"
+        d = run_methods(bundle, cfg, ["AV-U-det", "AV-U-det50k"], 100, 0.05, 3000, 0, seed=10 + k)
+        out.append(d.groupby("method").alarm.apply(lambda s: (s >= 0).mean()))
+        assert AV_VARIANTS["AV-U-det50k"]["det_A"] == 50000
+    for r in out:
+        assert r["AV-U-det50k"] < r["AV-U-det"]

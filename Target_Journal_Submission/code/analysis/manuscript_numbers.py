@@ -283,6 +283,38 @@ if os.path.exists(os.path.join(R, "replication3_statistics.json")):
         N["r23_harm"] = str(Q2["n_harmful"] + Q["n_harmful"]); N["r23_units"] = str(Q2["n_units"] + Q["n_units"])
     sp = Q["S6_pool"]; N.update(r3c_days=str(int(sp["n_days"])), r3c_roll=pct(sp["max_rolling200_rate"], 1), r3c_rate=pct(sp["rate"], 1), r3c_n=f0(sp["n_dated"]),
                                 r3c_first=sp["first"], r3c_last=sp["last"])
+if os.path.exists(os.path.join(R, "round1_statistics.json")):   # internal review round 1, exploratory D22-D25
+    O = json.load(open(os.path.join(R, "round1_statistics.json")))
+    db = {(r["method"], r["horizon"]): r for r in O["det_boundary"]}
+    for m in ("AV-A-det", "AV-U-det", "AV-A-det50k", "AV-U-det50k"):
+        r = db[(m, 20000)]; k = f"r1_det_{K(m)}"; N[k] = pct(r["fa"], 1); N[k + "_ci"] = f"{pct(r['lo'], 1)}–{pct(r['hi'], 1)}"; N[k + "_hi"] = pct(r["hi"], 2)
+        N[k + "_2000"] = pct(db[(m, 2000)]["fa"], 1); N[k + "_n"] = f0(r["n"])
+    lt = {r["comparator"]: r for r in O["det_longpre_tests"]}; N["r1_det_lp_n"] = str(O["det_longpre_n"])
+    for m in ("AV-A-det50k", "AV-U-det50k", "AV-A-det", "AV-U-det"):
+        r = lt[m]; k = f"r1_lp_{K(m)}"; N[k + "_faster"] = str(r["n_ref_worse"]); N[k + "_slower"] = str(r["n_ref_better"]); N[k + "_ties"] = str(r["n_ties"])
+        N[k + "_hl"] = f0(abs(r["hl_diff"])); N[k + "_p"] = pv(r["holm_p"])
+    dt = {r["method"]: r for r in O["det_table"]}
+    for m in dt: N[f"r1_lp_rmd_{K(m)}"] = f0(dt[m]["rmd_mean"])
+    for key, pre in (("ramp_23", "r1_ramp23"), ("ramp_1", "r1_ramp1"), ("ramp_AV_A_all", "r1_rampA")):
+        for r in O[key]:
+            k = f"{pre}_{K(r['comparator'])}"; N[k + "_better"] = str(r["n_ref_better"]); N[k + "_ties"] = str(r["n_ties"]); N[k + "_worse"] = str(r["n_ref_worse"])
+            N[k + "_n"] = str(r["n_scenarios"]); N[k + "_hl"] = f0(r["hl_diff"]); N[k + "_ci"] = f"{round(r['hl_ci_lo'])} to {round(r['hl_ci_hi'])}"; N[k + "_p"] = pv(r["holm_p"])
+    rt = pd.DataFrame(O["ramp_table"])
+    for (s_, m), r in rt.set_index(["study", "method"]).iterrows(): N[f"r1_ramp_pw_{s_}_{K(m)}"] = f2(r.power_mean); N[f"r1_ramp_rmd_{s_}_{K(m)}"] = f0(r.rmd_mean)
+    N["r1_ramp_fapre_max"] = f3(O["ramp_fa_pre_max"])
+    tl = O["tablet"]; N.update(r1_tab_lam=f1(tl["lam"]), r1_tab_lam_prereg=f1(tl["lam_prereg"]), r1_tab_rate=f3(tl["rate_tgt"]), r1_tab_rate_in=f3(tl["rate_in"]),
+                               r1_tab_B4=f2(tl["alarm_any"]["B4-cusum"]), r1_tab_avmax=f2(max(tl["alarm_any"][m] for m in ("AV-A", "AV-U", "AV-U-lab", "B4-cusum-50k", "B9-PR-CMEB"))))
+    for c in ("B4-cusum-50k", "B9-PR-CMEB"):
+        r = O[f"d25a_{c}"]; k = f"r1_sz_{K(c)}"
+        for f in ("n", "sig_faster", "sig_slower", "faster_ge20", "faster_lt20", "ties", "slower", "both_power_lt02", "ulab_power_lt02"): N[f"{k}_{f}"] = str(r[f])
+        N[k + "_gain_med"] = f1(r["refs_gain_median"]); N[k + "_gain_max"] = f1(r["refs_gain_max"]); N[k + "_pw_ulab"] = f2(r["power_mean_ulab"]); N[k + "_pw_comp"] = f2(r["power_mean_comp"])
+    for r in O["d25b"]:
+        k = f"r1_corn{2 if r['clustering'].startswith('two') else 1}_{K(r['reference'])}"
+        N[k + "_n"] = str(r["n"]); N[k + "_better"] = str(r["better"]); N[k + "_worse"] = str(r["worse"]); N[k + "_ties"] = str(r["ties"]); N[k + "_hl"] = f0(r["hl"]); N[k + "_p"] = pv(r["holm_p"])
+    N["r1_corn_n"] = str(O["d25b_n_corn_harm"])
+    c = O["d25c_summary"]; N.update(r1_pl_n=str(c["n"]), r1_pl_rmin=f1(c["ratio_mean_min"]), r1_pl_rmax=f1(c["ratio_mean_max"]), r1_pl_medmin=f1(c["ratio_median_min"]),
+                                    r1_pl_medmax=f1(c["ratio_median_max"]), r1_pl_p1min=f2(c["p1_min"]), r1_pl_p1max=f2(c["p1_max"]), r1_pl_nmid=str(c["n_mid"]),
+                                    r1_pl_midmin=f1(c["mid_ratio_mean_min"]), r1_pl_midmax=f1(c["mid_ratio_mean_max"]))
 tot = 0.0
 for f in os.listdir(R):
     if f.startswith("run_info_full"): tot += sum(json.load(open(os.path.join(R, f)))["timings_s"].values())
